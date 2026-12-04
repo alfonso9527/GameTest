@@ -245,6 +245,38 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 .skillUnlock{padding:6px 9px;border:1px solid #456071;background:#132330;color:#a9bdca;font-size:12px}
 .skillUnlock.unlocked{color:#83dfcc;border-color:#487b78}
 .passiveUnlockPreview{color:#92b7f1}
+
+#cultivationFitInner #cultivationPanel.additionalPanel{gap:clamp(5px,1vh,10px)}
+.addHeader,.addUnlock,.addSlotHead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.addHeader strong{font-size:clamp(20px,3vh,30px);color:#e9c578}
+.addPreviewButton,.addUnlock button{padding:6px 10px;font-size:12px;min-height:30px}
+.addNotice,.addMuted{font-size:11px;color:#a9bdca;margin:0;line-height:1.4}
+.addSteps,.addPreviewRanks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.addPreviewRanks{grid-template-columns:repeat(6,minmax(0,1fr))}
+.addPreviewRanks button{padding:5px;min-height:27px;font-size:12px}
+.addPreviewRanks button[aria-pressed=true]{border-color:#83dfcc;color:#83dfcc;background:#294754}
+.addStep{display:flex;flex-direction:column;text-align:center;gap:3px;border:1px solid #405769;background:#152430;padding:6px 2px;color:#8fa4b3;font-size:10px}
+.addStep strong{font-size:12px}.addStep.done{color:#83dfcc;border-color:#568c86;background:#213d45}
+.addUnlock{font-size:12px;color:#b9cad6}.addUnlock button:disabled{opacity:.4}
+.addPowers{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:center;padding:7px;border:1px solid #405769;background:#192b38;font-size:12px}
+.addPowers .addMuted{grid-column:1/-1}
+.addSlotGrid{display:grid;gap:5px}
+.addSlot{background:#192b38;border:1px solid #456071;padding:7px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5px;min-width:0}
+.addSlot.locked{border-color:#344654;background:#142430}
+.addSlotHead{grid-column:1/-1;font-size:11px;color:#a9bdca}.addKey{font-size:18px;color:#83dfcc}
+.addNative{grid-column:1/-1;color:#e9c578;font-size:11px}
+.addSelect{min-width:0;width:100%;padding:5px;color:#dcebf3;background:#10202c;border:1px solid #456071;font-size:12px;border-radius:3px}
+.addSlot .addSelect{grid-column:1/-1}
+.addSelect:disabled{opacity:.55}
+.addStats{display:flex;gap:8px;justify-content:space-between;grid-column:1/-1;color:#83dfcc;font-size:11px}
+.addStats span:last-child{color:#e9c578}
+.addCheck{display:flex;align-items:center;gap:4px;font-size:11px;color:#c9dae4;min-width:0}
+.addCheck input{width:14px;height:14px;flex:none;accent-color:#83dfcc}
+.addCurrent{font-size:11px;color:#e9c578;text-align:right;overflow-wrap:anywhere}
+.addTotal{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.addTotal>div{background:#142430;border:1px solid #456071;padding:7px;display:flex;flex-direction:column;gap:3px}
+.addTotal small,.addTotal span{font-size:10px;color:#a9bdca}
+.addTotal strong{font-size:clamp(18px,3vh,26px);color:#83dfcc}.addTotal>div:last-child strong{color:#e9c578}
 </style></head>
 <body><header><div><small class="eyebrow">BORDER DEFENSE / COMMAND NETWORK</small><h1>邊境防線</h1></div><div id="identity" class="identity" hidden><span>指揮官 <strong id="headerName"></strong></span><button id="resetAdmProgress" type="button" hidden>重置培養</button><button id="logout" type="button">登出</button></div></header>
 <main>
@@ -253,7 +285,7 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 <p id="msg" class="statusLine" role="status" aria-live="polite"></p><p class="notice">本機測試帳號：資料僅存在目前瀏覽器，沒有伺服器身分驗證或跨裝置同步。請使用專用測試密碼，不要使用任何真實帳號的密碼。清除網站資料會刪除本機帳號。</p></section>
 <section id="lobby" class="lobbyShell" hidden><div class="welcome"><div><small class="eyebrow">COMMAND LOBBY</small><h2>指揮中心</h2><div class="accountId" id="accountId"></div></div><span class="muted">本機測試模式</span></div>
 <article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 五波防禦戰</p><a href="game.html?v=7.24" class="btn primary">進入作戰</a></div></article>
-<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.29</p></section>
+<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.30</p></section>
 <section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><div id="cultivationFitViewport"><div id="cultivationFitInner"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div></div></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
 </main><div id="routeCurtain" aria-hidden="true"><div class="scan"></div><div class="routeLabel" id="routeLabel">COMMAND CENTER</div></div>
 <script src="cultivation-stats.js?v=1"></script><script>
@@ -441,16 +473,117 @@ function renderSkillPanel(character,panel,progress){
  select(selectedSkillByCharacter.get(character.id)||slots[0].key);
 }
 
+
+const ADD_SLOTS=[{key:'U',rank:1},{key:'I',rank:3},{key:'O',rank:5}];
+const additionalPreview=new Map(),additionalPreviewMode=new Set();
+function additionalState(p,id){
+ const raw=p.additional?.[id]||{},rank=Number.isInteger(raw.rank)?Math.max(0,Math.min(5,raw.rank)):0;
+ const copies=Number.isSafeInteger(raw.copies)&&raw.copies>=0?raw.copies:0;
+ const slots={};
+ for(const {key} of ADD_SLOTS){const v=raw.slots?.[key];if(v&&typeof v.id==='string')slots[key]={id:v.id,useSkill:v.useSkill===true}}
+ return {rank,copies,slots};
+}
+function attachmentEligible(p,owned,host,id,state,key){
+ if(!owned.includes(id)||id===host||!Object.hasOwn(CHARACTER_BASE_STATS,id))return false;
+ const req=ADD_SLOTS.find(x=>x.key===key);if(!req||state.rank<req.rank)return false;
+ const c=characterProgress(p,id);
+ return c.level===120&&c.tier===4&&!Object.entries(state.slots).some(([k,v])=>k!==key&&v.id===id);
+}
+function attachmentTotals(p,owned,host,state){
+ const base=numericStats(host,characterProgress(p,host));let hp=0,attack=0;
+ for(const {key} of ADD_SLOTS){const v=state.slots[key];if(v&&attachmentEligible(p,owned,host,v.id,state,key)){const b=numericStats(v.id,characterProgress(p,v.id));hp+=b.hp;attack+=b.attack}}
+ return {base,hp,attack,totalHP:base.hp+hp,totalAttack:base.attack+attack};
+}
+function applyAdditional(p,owned,id,action){
+ if(!owned.includes(id))throw Error('未持有此角色');
+ const state=additionalState(p,id);
+ if(action.type==='unlock'){
+  if(state.rank>=5||state.copies<1)throw Error('重複角色不足或已達附加上限');
+  state.rank++;state.copies--;
+ }else if(action.type==='equip'){
+  const req=ADD_SLOTS.find(x=>x.key===action.key);if(!req||state.rank<req.rank)throw Error('附加槽未解鎖');
+  if(!action.id)delete state.slots[action.key];
+  else{if(!attachmentEligible(p,owned,id,action.id,state,action.key))throw Error('不符合附加資格');state.slots[action.key]={id:action.id,useSkill:false}}
+ }else if(action.type==='toggle'){
+  const v=state.slots[action.key];if(!v||!attachmentEligible(p,owned,id,v.id,state,action.key))throw Error('未裝配合格角色');
+  v.useSkill=action.value===true;
+ }else throw Error('未知操作');
+ if(!p.additional)p.additional={};p.additional[id]=state;
+ return state;
+}
+function renderAdditionalPanel(character,panel,user,progress){
+ const id=character.id,owned=ownedCharacters(user),previewKey=user.id+':'+id,preview=additionalPreviewMode.has(previewKey);
+ let p=progress;
+ if(preview){
+  if(!additionalPreview.has(previewKey)){
+   const demo=JSON.parse(JSON.stringify(progress));
+   demo.additional={[id]:{rank:5,copies:0,slots:{}}};
+   for(const key of owned)if(key!==id)demo.characters[key]={level:120,tier:4};
+   additionalPreview.set(previewKey,demo);
+  }
+  p=additionalPreview.get(previewKey);
+ }
+ const state=additionalState(p,id),total=attachmentTotals(p,owned,id,state),isSpecial=id==='sun_wukong_great_sage';
+ const redraw=()=>renderCultivationPanel(character,{id:'additional'});
+ const act=action=>{
+  try{
+   if(preview)applyAdditional(p,owned,id,action);
+   else{
+    const now=currentUser();if(!now||now.id!==user.id||route().character?.id!==id)throw Error('登入或角色已變更');
+    const latest=loadProgress(now);applyAdditional(latest,ownedCharacters(now),id,action);
+    localStorage.setItem(PROGRESS_PREFIX+now.id,JSON.stringify(latest));
+   }
+   redraw();
+  }catch(e){$('cultivationMessage').textContent=e.message}
+ };
+ const E=skillElement;
+ const header=E('div','addHeader');header.append(E('strong','','附加 '+state.rank+' / 5'));
+ const toggle=E('button','addPreviewButton',preview?'返回實際資料':'介面預覽');toggle.type='button';toggle.onclick=()=>{if(preview)additionalPreviewMode.delete(previewKey);else additionalPreviewMode.add(previewKey);redraw()};header.append(toggle);panel.append(header);
+ panel.append(E('p','addNotice',preview?'預覽模式：可模擬附加階級及滿級素材角色，不會保存或影響正式進度。':'透過重複角色解鎖附加。技能裝配與能力值加成獨立。'));
+ if(preview){const row=E('div','addPreviewRanks');for(let rank=0;rank<=5;rank++){const b=E('button','',String(rank));b.type='button';b.setAttribute('aria-pressed',String(state.rank===rank));b.onclick=()=>{const v=additionalState(p,id);v.rank=rank;for(const {key,rank:r} of ADD_SLOTS)if(rank<r)delete v.slots[key];p.additional[id]=v;redraw()};row.append(b)}panel.append(row)}
+ const steps=E('div','addSteps');for(let rank=1;rank<=5;rank++){const slot=ADD_SLOTS.find(x=>x.rank===rank),b=E('div','addStep '+(rank<=state.rank?'done':''));b.append(E('strong','','附加 '+rank),E('span','',rank<=state.rank?'已解鎖':'未解鎖'),E('small','',slot?slot.key+' 槽':'特殊能力'));b.title='專屬特殊能力 '+rank+'（待設定）';steps.append(b)}panel.append(steps);
+ const unlock=E('div','addUnlock');unlock.append(E('span','','重複角色：'+state.copies+' 個'));
+ const next=E('button','primary',state.rank===5?'已達上限':'解鎖附加 '+(state.rank+1));next.type='button';next.disabled=state.rank===5||state.copies<1||preview;next.onclick=()=>act({type:'unlock'});unlock.append(next);panel.append(unlock);
+ const powers=E('div','addPowers');powers.append(E('strong','','專屬特殊能力'));
+ const powerSelect=E('select','addSelect');powerSelect.setAttribute('aria-label','選擇附加特殊能力');for(let rank=1;rank<=5;rank++){const o=E('option','','附加 '+rank+' · '+(rank<=state.rank?'已解鎖':'未解鎖'));o.value=String(rank);powerSelect.append(o)}const powerDetail=E('span','addMuted','特殊能力 1：效果待設定');powerSelect.onchange=()=>{powerDetail.textContent='特殊能力 '+powerSelect.value+'：效果待設定'};powers.append(powerSelect,powerDetail);panel.append(powers);
+ const slotGrid=E('div','addSlotGrid');
+ for(const {key,rank} of ADD_SLOTS){
+  const ready=state.rank>=rank,v=state.slots[key],valid=v&&attachmentEligible(p,owned,id,v.id,state,key);
+  const native=isSpecial?getSkillSlots(id).find(x=>x.key===key)?.name:null;
+  const card=E('div','addSlot '+(ready?'':'locked')),top=E('div','addSlotHead');
+  top.append(E('strong','addKey',key),E('span','',ready?'已解鎖':'附加 '+rank+' 解鎖'));card.append(top);
+  if(native)card.append(E('span','addNative','原生技能：'+native+'（不需附加）'));
+  const select=E('select','addSelect');select.setAttribute('aria-label',key+' 附加角色');select.disabled=!ready;
+  const none=E('option','','未裝配角色');none.value='';select.append(none);
+  for(const other of CHARACTER_CATALOG.filter(x=>owned.includes(x.id)&&x.id!==id)){
+   const cp=characterProgress(p,other.id),eligible=attachmentEligible(p,owned,id,other.id,state,key);
+   const reason=cp.level!==120||cp.tier!==4?'需 Lv.120／四階':Object.entries(state.slots).some(([k,a])=>k!==key&&a.id===other.id)?'已裝配於其他槽':!ready?'附加槽未解鎖':'';
+   const o=E('option','',other.name+' · Lv.'+cp.level+(reason?'（'+reason+'）':''));o.value=other.id;o.disabled=!eligible;select.append(o);
+  }
+  select.value=valid?v.id:'';select.onchange=()=>act({type:'equip',key,id:select.value});card.append(select);
+  const contribution=valid?numericStats(v.id,characterProgress(p,v.id)):{hp:0,attack:0};
+  const nums=E('div','addStats');nums.append(E('span','','體力 +'+contribution.hp.toLocaleString()),E('span','','攻擊 +'+contribution.attack.toLocaleString()));card.append(nums);
+  const label=E('label','addCheck'),check=E('input');check.type='checkbox';check.checked=!!(valid&&v.useSkill);check.disabled=!valid;check.onchange=()=>act({type:'toggle',key,value:check.checked});label.append(check,E('span','','使用附加角色的 K 技能'));card.append(label);
+  const actual=valid&&v.useSkill?getSkillSlots(v.id).find(x=>x.key==='K')?.name:native||'空槽';
+  card.append(E('div','addCurrent','目前技能：'+actual));slotGrid.append(card);
+ }
+ panel.append(slotGrid);
+ const stats=E('div','addTotal');for(const [label,base,bonus,end] of [['最終體力',total.base.hp,total.hp,total.totalHP],['最終攻擊力',total.base.attack,total.attack,total.totalAttack]]){const cell=E('div','');cell.append(E('small','',label),E('strong','',end.toLocaleString()),E('span','','基礎 '+base.toLocaleString()+' + '+bonus.toLocaleString()));stats.append(cell)}panel.append(stats);
+ panel.append(E('small','addMuted','附加資格：已持有、Lv.120、四階；不可附加自身或在同一角色重複裝配。能力加成不包含來源角色的附加加成。'));
+ queueCultivationFit();
+}
+
 function renderCultivationPanel(character,tab,message=''){
  queueCultivationFit();
  const user=currentUser(),panel=$('cultivationPanel'),placeholder=$('cultivationPlaceholder');
- panel.replaceChildren();panel.classList.toggle('levelPanel',tab.id==='level');panel.classList.toggle('breakthroughPanel',tab.id==='breakthrough');panel.classList.toggle('skillPanel',tab.id==='skill');$('cultivationMessage').textContent=message;
- const active=tab.id==='level'||tab.id==='breakthrough'||tab.id==='skill';panel.hidden=!active;placeholder.hidden=active;
+ panel.replaceChildren();panel.classList.toggle('levelPanel',tab.id==='level');panel.classList.toggle('breakthroughPanel',tab.id==='breakthrough');panel.classList.toggle('skillPanel',tab.id==='skill');panel.classList.toggle('additionalPanel',tab.id==='additional');$('cultivationMessage').textContent=message;
+ const active=tab.id==='level'||tab.id==='breakthrough'||tab.id==='skill'||tab.id==='additional';panel.hidden=!active;placeholder.hidden=active;
  let p,c;try{p=loadProgress(user);c=characterProgress(p,character.id)}catch{$('cultivationLevel').textContent='資料讀取失敗';$('cultivationMessage').textContent='無法讀取培養資料。';return}
  const cap=TIER_CAPS[c.tier],maxed=c.tier===4&&c.level===120;
  $('cultivationLevel').textContent='Lv. '+c.level+' · 第 '+c.tier+' 階';
  if(!active)return;
  if(tab.id==='skill'){renderSkillPanel(character,panel,c);return;}
+ if(tab.id==='additional'){renderAdditionalPanel(character,panel,user,p);return;}
  if(tab.id==='level'){
  const summary=document.createElement('div');summary.className='progressSummary';
  const title=document.createElement('strong');title.textContent='Lv. '+c.level+' / '+cap;summary.append(title);
@@ -516,7 +649,7 @@ let mode='login',busy=false;
 function setMode(next){if(busy)return;mode=next;const register=mode==='register';$('loginTab').setAttribute('aria-selected',String(!register));$('registerTab').setAttribute('aria-selected',String(register));$('confirmGroup').hidden=!register;$('confirmPassword').required=register;$('password').autocomplete=register?'new-password':'current-password';$('submit').textContent=register?'建立帳號並登入':'登入指揮中心';$('password').value='';$('confirmPassword').value='';$('msg').textContent=''}
 let shownRoute=null,routeTimer=0,curtainTimer=0,pendingRoute=null;
 function route(){const user=currentUser(),[pageId,characterId,tabId]=location.hash.slice(1).split('/');const page=user?sections.find(x=>x.id===pageId):null;const character=page?.id==='training'?selectedCharacter(user,characterId):null;const tab=character?(CULTIVATION_TABS.find(t=>t.id===tabId)||CULTIVATION_TABS[0]):null;return {user,page,character,tab,key:user?user.id+':'+(page?.id||'lobby')+(character?'/'+character.id+'/'+tab.id:''):'login'}}
-function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.29':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training;$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
+function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.30':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training;$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
 function clearTransition(){clearTimeout(routeTimer);clearTimeout(curtainTimer);pendingRoute=null;const c=$('routeCurtain');c.style.transition='none';c.classList.remove('cover','exit');void c.offsetWidth;c.style.transition=''}
 function render(){const state=route();if(pendingRoute===state.key)return;if(shownRoute===null||!state.user){clearTransition();renderNow(state,false);return}if(shownRoute===state.key){if(pendingRoute)clearTransition();return}if(state.character&&shownRoute?.startsWith(state.user.id+':training/'+state.character.id+'/')){clearTransition();renderNow(state,true);return}clearTransition();pendingRoute=state.key;const c=$('routeCurtain');$('routeLabel').textContent=state.character?state.character.name+' / CULTIVATION':state.page?state.page.name+' / '+state.page.code:'指揮中心 / COMMAND LOBBY';c.classList.add('cover');routeTimer=setTimeout(()=>{if(route().key!==state.key){pendingRoute=null;render();return}renderNow(state,true);c.classList.remove('cover');c.classList.add('exit');curtainTimer=setTimeout(clearTransition,350)},420)}
 function go(id){if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}render()}
