@@ -1,127 +1,58 @@
 <!DOCTYPE html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>邊境防線</title><style>
-*{box-sizing:border-box}body{margin:0;background:#10151e;color:#e5edf8;font:15px 'Courier New',monospace}header,main{max-width:1200px;margin:auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #344155}h1{margin:0;font-size:24px;letter-spacing:4px}small{color:#91a5be}button{background:#26374c;color:white;border:1px solid #51647b;padding:9px 14px;border-radius:5px;cursor:pointer}button:hover{background:#3c526d}button:disabled{opacity:.4;cursor:default}.hud{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:12px}.hud b{font-size:22px;color:#70e5e1}.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:14px}canvas{width:100%;display:block;background:#171f2b;border:1px solid #42536a;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges}aside{background:#1b2533;padding:15px;border:1px solid #344155}#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.unit{text-align:left;min-height:110px;border-top:4px solid var(--c)}.unit.active{outline:2px solid #72e5e1;background:#344c60}.unit strong{display:block;font-size:17px}.unit span{display:block;color:#aabed3;font-size:12px;margin-top:5px}.controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:180px}.dirs button{padding:8px}.status{min-height:44px;color:#8de5da}p{line-height:1.6}#overlay{position:fixed;inset:0;background:#0b111acc;display:none;place-items:center;z-index:3}#overlay>div{background:#243448;padding:35px;text-align:center;border:1px solid #65809e;max-width:90%}@media(max-width:800px){.layout{grid-template-columns:1fr}#cards{grid-template-columns:repeat(3,1fr)}header,main{padding:10px}}
-
-#cards .unit{touch-action:none;user-select:none;cursor:grab}#cards .unit:active{cursor:grabbing}.layout{position:relative}#battle{position:relative}#actionRing{position:absolute;inset:0;pointer-events:none}#actionRing button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border-radius:8px;background:#182638ee;white-space:nowrap;padding:8px}#actionRing button:disabled{opacity:.5}#dragGhost{position:fixed;pointer-events:none;z-index:10;padding:12px;background:#203448e8;border:2px solid #70e5e1;display:none}#mode{color:#f6d78e;font-weight:bold} .unit.locked{opacity:.5}#cards{grid-template-columns:repeat(5,minmax(0,1fr))}
-.unit{position:relative;overflow:hidden;padding:0 8px 9px;background:linear-gradient(145deg,#27394a,#17212e)}.unit .portrait{display:block;width:100%;height:92px;object-fit:contain;background:#182432;pointer-events:none;margin-bottom:5px}.unit strong{font-size:14px}#dragGhost{padding:3px;border-radius:6px}#dragGhost img{width:62px;display:block}#dragGhost span{display:block;text-align:center}canvas{background:#111b27} .cardHp{height:6px;background:#10151e;border:1px solid #40556a}.cardHp i{display:block;height:100%;background:#70e5a1}.unit.active{opacity:.85} #battle.bulletTime{outline:2px solid #a5e9ff;box-shadow:0 0 14px #70d8ff44}#bulletNotice{position:absolute;top:12px;right:12px;z-index:2;pointer-events:none;background:#102a39df;color:#b9efff;border:1px solid #78bdd8;padding:6px 10px;font-weight:bold}#bulletNotice[hidden]{display:none}#cards{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
-/* Responsive touch controls: no keyboard required. */
-#touchMove,#touchActions,#touchHint,#cancelPlacement{display:none}
-#touchMove,#touchActions{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#joystick{width:108px;height:108px;border-radius:50%;border:2px solid #5e91a5;background:radial-gradient(circle,#223b4d,#132330);position:relative;touch-action:none;flex:none;padding:0;display:grid;place-items:center}
-#joystick:before{content:"";position:absolute;inset:13px;border-radius:50%;border:1px dashed #5e91a5}
-#stickKnob{width:42px;height:42px;background:#83dfcc;border:3px solid #d0fff5;border-radius:50%;box-shadow:0 0 15px #83dfcc55;pointer-events:none}
-.touchButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.touchButtons button{min-height:48px;min-width:58px;padding:8px;touch-action:none;font-weight:bold}
-.touchButtons button[data-active=true]{background:#83dfcc;color:#122330}
-#touchHint{font-size:12px;color:#a6c8d8;margin:6px 0}
-#cards .unit.selected{outline:2px solid #83dfcc;background:#294754}
-#cards .unit strong{overflow-wrap:anywhere}
+/* A fixed viewport, independent of document content height. */
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#10151e;color:#e5edf8;font:15px system-ui,sans-serif}
+body{position:fixed;inset:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:#e5edf8;background:#26374c;border:1px solid #51647b;border-radius:5px;padding:8px 12px;cursor:pointer}button:disabled{opacity:.4;cursor:default}small{color:#91a5be}a{color:#9de6df}
+#gameApp{position:fixed;inset:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));max-width:1700px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;min-width:0;gap:8px;border-bottom:1px solid #344155;padding-bottom:5px}header h1{font-size:20px;letter-spacing:2px;margin:0}header small{font-size:11px}header>div:last-child{display:flex;align-items:center;gap:6px;white-space:nowrap}header a{margin:0!important}
+main{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;gap:6px;overflow:hidden}
+.hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:center}.hud div{font-size:13px;min-width:0}.hud b{font-size:20px;color:#70e5e1;margin-left:4px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,21vw,300px);grid-template-rows:minmax(0,1fr);gap:10px;min-width:0;min-height:0;overflow:hidden}
+.layout>section{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(86px,19vh,156px);gap:8px;min-width:0;min-height:0;overflow:hidden}
+#battleSlot{grid-row:1;grid-column:1;position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;background:#111b27}
+#battle{position:relative;width:0;height:0;flex:none;max-width:100%;max-height:100%}
+canvas{display:block;width:100%;height:100%;background:#111b27;outline:1px solid #42536a;touch-action:none;image-rendering:pixelated}
+#actionRing{position:absolute;inset:0;pointer-events:none}#actionRing button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap}
+#battle.bulletTime{outline:2px solid #a5e9ff;box-shadow:0 0 14px #70d8ff44}#bulletNotice{position:absolute;top:5px;right:5px;pointer-events:none;background:#102a39df;color:#b9efff;border:1px solid #78bdd8;padding:4px 7px;font-weight:bold;font-size:12px}
+#cards{grid-row:2;grid-column:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-width:0;min-height:0;overflow:hidden}
+#cards .unit{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;min-height:0;padding:0 5px 4px;text-align:left;border-top:3px solid var(--c);overflow:hidden;background:linear-gradient(145deg,#27394a,#17212e);touch-action:none;user-select:none;cursor:grab}
+#cards .unit .portrait{display:block;flex:1 1 0;min-height:0;height:0;width:100%;object-fit:contain;background:#182432;pointer-events:none}
+#cards .unit strong{flex:none;font-size:clamp(11px,1.7vh,15px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#cards .unit span{flex:none;font-size:11px;color:#aabed3}#cards .unit span:first-of-type,#cards .unit span:last-child{display:none}
+.cardHp{display:block;height:5px;background:#10151e;border:1px solid #40556a}.cardHp i{display:block;height:100%;background:#70e5a1}
+#cards .unit.selected,#cards .unit.active{outline:2px solid #83dfcc;outline-offset:-2px;background:#294754}
+aside{display:flex;flex-direction:column;min-height:0;min-width:0;gap:9px;overflow:hidden;background:#1b2533;border:1px solid #344155;padding:12px}
+aside .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}aside .controls button{min-width:0;min-height:36px;padding:6px;font-size:14px}
+#mode{color:#f6d78e;font-weight:bold;overflow-wrap:anywhere}#info{font-size:13px}
+#status{flex:0 0 2.8em;min-height:2.8em;margin:0;line-height:1.4;font-size:13px;color:#8de5da;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#desktopHelp{line-height:1.45;font-size:12px;overflow:hidden}#retreat{grid-column:1/-1}
+#touchMove,#touchActions,#touchHint,#mobileRetreat,#cancelPlacement{display:none}
+#touchMove,#touchActions{touch-action:none;user-select:none;-webkit-user-select:none}
+#joystick{width:100px;height:100px;border-radius:50%;border:2px solid #5e91a5;background:radial-gradient(circle,#223b4d,#132330);position:relative;touch-action:none;padding:0;display:grid;place-items:center}
+#joystick:before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px dashed #5e91a5}
+#stickKnob{width:36px;height:36px;background:#83dfcc;border:3px solid #d0fff5;border-radius:50%;pointer-events:none}
+.touchButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;max-width:180px}.touchButtons button{min-height:42px;min-width:0;padding:5px;font-weight:bold;touch-action:none}.touchButtons button[data-active=true]{background:#83dfcc;color:#122330}
+#overlay{position:fixed;inset:0;background:#0b111acc;display:none;place-items:center;z-index:20}#overlay>div{background:#243448;padding:24px;text-align:center;border:1px solid #65809e;max-width:90%}#dragGhost{position:fixed;pointer-events:none;z-index:10;padding:3px;background:#203448e8;border:2px solid #70e5e1;display:none;border-radius:6px}#dragGhost img{width:62px;display:block}
+[hidden]{display:none!important}
+@media (max-height:650px) and (min-width:801px) and (pointer:fine){#gameApp{gap:4px}header h1{font-size:17px}header small{font-size:10px}header button{padding:5px 8px}.hud b{font-size:17px}aside{padding:8px;gap:6px}#desktopHelp{font-size:11px;line-height:1.25}}
+@media (max-height:480px) and (min-width:801px) and (pointer:fine){#desktopHelp{display:none}#cards .unit span:nth-of-type(2){display:none}aside .controls button{min-height:28px;padding:3px;font-size:12px}}
 @media (pointer:coarse),(max-width:800px){
- body{overscroll-behavior:none}header,main{padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
- header{gap:6px;flex-wrap:wrap}header h1{font-size:18px;letter-spacing:2px}header small{font-size:10px}header a,header button{font-size:12px}
- .hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:6px 0 8px}.hud div{min-width:0;font-size:10px;line-height:1.35}.hud b{display:block;font-size:15px}
- .layout{grid-template-columns:minmax(0,1fr);gap:8px}.layout>section{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
- #battle{grid-column:1/-1;min-width:0}canvas{aspect-ratio:5/3;width:100%;height:auto}
- #touchMove,#touchActions{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
- #touchHint{display:block;grid-column:1/-1}#cards{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
- #cards .unit{min-width:0;padding:0 4px 5px;min-height:0}#cards .unit .portrait{height:68px}#cards .unit strong{font-size:12px}#cards .unit span{font-size:10px;margin-top:3px}
- #cancelPlacement:not([hidden]){display:inline-block;min-height:40px;grid-column:1/-1}
- aside{padding:10px}aside .controls{margin:6px 0}aside button{min-height:42px}aside .status{min-height:0;margin:6px 0}
- #desktopHelp{display:none}#bulletNotice{top:4px;right:4px;font-size:10px;padding:4px}
+ #gameApp{gap:4px;padding:max(4px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
+ header h1{font-size:15px;letter-spacing:1px}header small{font-size:9px}header a,header button{font-size:11px}header button{padding:4px 6px}
+ main{gap:4px}.hud{gap:3px}.hud div{font-size:10px}.hud b{font-size:13px;display:block;margin:0}
+ .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px}
+ .layout>section{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto clamp(54px,12vh,86px);gap:4px}
+ #battleSlot{grid-column:1/-1;grid-row:1}#touchMove{grid-column:1;grid-row:2}#touchActions{grid-column:2;grid-row:2}#touchMove,#touchActions{display:flex;align-items:center;justify-content:center}#touchMove>small,#touchActions>small{display:none}
+ #joystick{width:clamp(70px,17vh,100px);height:clamp(70px,17vh,100px)}
+ #cards{grid-column:1/-1;grid-row:3;gap:3px}#cards .unit{padding:0 2px 3px;border-top-width:2px}#cards .unit strong{font-size:10px;line-height:1.1}#cards .unit span:nth-of-type(2){display:none}#cards .unit .cardHp{height:4px}
+ aside{padding:4px;gap:3px}aside>small,aside>#mode,aside>#info,aside>.controls:last-of-type{display:none}aside .controls{display:flex;gap:3px}aside .controls button{flex:1 1 0;min-height:32px;white-space:nowrap;font-size:11px;padding:4px 2px}#mobileRetreat,#cancelPlacement:not([hidden]){display:block}#status{font-size:10px;line-height:1.2;min-height:2.4em;flex-basis:2.4em}
 }
-@media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
- .layout>section{grid-template-columns:110px minmax(0,1fr) 120px;gap:6px;align-items:center}
- #battle{grid-column:2;grid-row:1;width:min(100%,calc((100dvh - 105px)*5/3));justify-self:center}
- #touchMove{grid-column:1;grid-row:1}#touchActions{grid-column:3;grid-row:1}
- #joystick{width:96px;height:96px}#stickKnob{width:36px;height:36px}
- .touchButtons{gap:4px}.touchButtons button{min-width:48px;min-height:42px;padding:5px;font-size:12px}
- #cards{grid-template-columns:repeat(6,minmax(0,1fr))}#cards .unit .portrait{height:50px}
- #touchHint{margin:0}header,main{padding-top:4px;padding-bottom:4px}
+@media (orientation:landscape) and (max-height:600px) and (pointer:coarse),(orientation:landscape) and (max-height:600px) and (max-width:800px){
+ .layout>section{grid-template-columns:clamp(70px,13vw,110px) minmax(0,1fr) clamp(90px,17vw,145px);grid-template-rows:minmax(0,1fr) 44px}
+ #battleSlot{grid-column:2;grid-row:1}#touchMove{grid-column:1;grid-row:1}#touchActions{grid-column:3;grid-row:1}#cards{grid-column:1/-1;grid-row:2}
+ #cards .unit{display:grid;grid-template-columns:clamp(22px,5vw,40px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 4px;align-items:center;gap:2px}#cards .unit .portrait{grid-row:1/3;height:100%;width:100%;min-height:0}#cards .unit .cardHp{grid-column:2}#joystick{width:clamp(64px,24vh,96px);height:clamp(64px,24vh,96px)}.touchButtons button{min-height:36px;font-size:11px}
+ aside{flex-direction:row;align-items:center}aside .controls{flex:0 0 auto}aside .controls button{min-height:30px;padding:4px 6px}#status{flex:1 1 0;min-width:0}
 }
-
-#battleSlot{display:contents}#mobileRetreat{display:none}
-@media (pointer:coarse),(max-width:800px){
- html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
- header{flex:0 0 auto;width:100%;min-height:34px;padding-top:3px;padding-bottom:3px;flex-wrap:nowrap}header h1{font-size:15px;letter-spacing:1px}header small{font-size:9px}header a{margin-right:4px!important}header button{padding:5px 7px}
- main{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;margin:0 auto;padding-top:4px;padding-bottom:4px}
- .hud{flex:0 0 auto;margin:0 0 4px;gap:4px}.hud b{font-size:13px;overflow-wrap:anywhere}.hud div{font-size:10px}
- .layout{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px}
- .layout>section{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:4px;align-items:center}
- #battleSlot{display:grid;grid-column:1/-1;grid-row:1;min-width:0;min-height:0;width:100%;height:100%;container-type:size;place-items:center}
- #battle{width:min(100cqw,calc(100cqh * 5 / 3));max-width:100%;min-width:0;grid-column:auto;grid-row:auto}
- canvas{display:block;width:100%;height:auto;aspect-ratio:5/3}
- #touchMove{grid-column:1;grid-row:2}#touchActions{grid-column:2;grid-row:2}
- #touchMove>small,#touchActions>small,#touchHint{display:none}
- #joystick{width:clamp(72px,17dvh,104px);height:clamp(72px,17dvh,104px)}#stickKnob{width:34px;height:34px}
- .touchButtons{gap:4px;width:100%;max-width:170px}.touchButtons button{min-width:0;min-height:40px;padding:6px;font-size:13px}
- #cards{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;align-items:stretch}
- #cards .unit{min-height:0;padding:0 2px 3px;border-top-width:2px;min-width:0}
- #cards .unit .portrait{height:clamp(24px,7dvh,52px);margin-bottom:2px}
- #cards .unit strong{font-size:9px;line-height:1.1;min-height:2.2em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- #cards .unit span{font-size:9px;margin-top:2px}#cards .unit span:nth-of-type(1),#cards .unit span:nth-of-type(2),#cards .unit span:last-child{display:none}
- #cards .unit .cardHp{height:4px}
- aside{flex:0 0 auto;min-width:0;padding:4px;display:flex;flex-direction:column;gap:3px}
- aside>small,aside>#mode,aside>#info,aside>.controls:last-of-type{display:none}
- aside .controls{display:flex;flex-wrap:nowrap;gap:3px;margin:0}aside .controls button{flex:1 1 auto;min-width:0;min-height:32px;padding:4px 2px;font-size:11px;white-space:nowrap}
- #mobileRetreat{display:inline-block}#cancelPlacement:not([hidden]){display:inline-block;min-height:32px}#cancelPlacement[hidden]{display:none}
- aside .status{margin:0;font-size:10px;line-height:1.25;min-height:1.25em;overflow-wrap:anywhere}
-}
-@media (orientation:landscape) and (max-height:600px) and ((pointer:coarse) or (max-width:950px)){
- .layout>section{grid-template-columns:clamp(72px,13vw,110px) minmax(0,1fr) clamp(90px,17vw,145px);grid-template-rows:minmax(0,1fr) auto;gap:4px}
- #battleSlot{grid-column:2;grid-row:1}#touchMove{grid-column:1;grid-row:1}#touchActions{grid-column:3;grid-row:1}
- #cards{grid-column:1/-1;grid-row:2}#cards .unit{display:grid;grid-template-columns:clamp(22px,5vw,44px) minmax(0,1fr);align-items:center;column-gap:3px;text-align:left}
- #cards .unit .portrait{grid-row:1/3;height:clamp(22px,11dvh,40px);margin:0}#cards .unit strong{font-size:10px;min-height:0}#cards .unit .cardHp{grid-column:2}
- #joystick{width:clamp(65px,25dvh,96px);height:clamp(65px,25dvh,96px)}.touchButtons button{min-height:36px;font-size:11px}
- aside{flex-direction:row;align-items:center}aside .controls{flex:0 0 auto}aside .controls button{min-height:30px;padding:4px 7px}aside .status{flex:1}
-}
-
-/* Single viewport on desktop as well as mobile; stable rows prevent layout shifts. */
-html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-body{height:100dvh;min-height:0;display:flex;flex-direction:column}
-header{flex:0 0 auto;width:100%;min-width:0}
-main{flex:1 1 0;min-height:0;min-width:0;width:100%;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
-.hud{flex:0 0 auto}
-.layout{flex:1 1 0;min-height:0;min-width:0}
-#battleSlot{display:grid;min-width:0;min-height:0;container-type:size;place-items:center;overflow:hidden}
-#battle{width:min(100cqw,calc(100cqh * 5 / 3));max-width:100%;min-width:0}
-canvas{width:100%;height:auto;aspect-ratio:5/3;display:block}
-#cards{min-width:0;min-height:0;grid-template-columns:repeat(6,minmax(0,1fr))}
-#cards .unit{min-width:0;min-height:0;overflow:hidden}
-#cards .unit strong{overflow-wrap:anywhere}
-#status{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-@media (min-width:801px) and (pointer:fine){
- header,main{max-width:1500px;padding-left:clamp(10px,1.5vw,20px);padding-right:clamp(10px,1.5vw,20px)}
- header{padding-top:8px;padding-bottom:8px;gap:10px}header h1{font-size:clamp(18px,2vw,24px)}
- main{padding-top:8px;padding-bottom:8px}
- .hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 8px}.hud div{font-size:13px}.hud b{font-size:clamp(16px,2.4vh,22px)}
- .layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,20vw,250px);grid-template-rows:minmax(0,1fr);gap:10px}
- .layout>section{display:grid;min-width:0;min-height:0;grid-template-rows:minmax(0,1fr) clamp(70px,19dvh,148px);gap:8px;align-items:stretch}
- #battleSlot{grid-column:1;grid-row:1;width:100%;height:100%}
- #cards{grid-column:1;grid-row:2;gap:6px;margin:0;height:100%;align-items:stretch}
- #cards .unit{display:flex;flex-direction:column;padding:0 5px 4px;min-width:0;min-height:0;gap:2px}
- #cards .unit .portrait{flex:1 1 0;min-height:0;width:100%;height:0;margin:0;object-fit:contain}
- #cards .unit strong{flex:none;font-size:clamp(10px,1.5vh,14px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- #cards .unit span{flex:none;font-size:11px;margin:0}#cards .unit span:first-of-type,#cards .unit span:last-child{display:none}
- #cards .unit .cardHp{height:5px}
- aside{min-height:0;min-width:0;padding:clamp(6px,1.5vh,15px);display:flex;flex-direction:column;gap:6px;overflow:hidden}
- aside .controls{margin:0;gap:5px}aside .controls button{padding:7px 10px;min-height:34px}
- #info,#mode{font-size:13px}#status{flex:0 0 2.6em;min-height:2.6em;max-height:2.6em;margin:0;font-size:12px;line-height:1.3}
- #desktopHelp{font-size:clamp(10px,1.65vh,13px);line-height:1.35;overflow:hidden}
- #cancelPlacement,#mobileRetreat,#touchMove,#touchActions,#touchHint{display:none}
-}
-@media (min-width:801px) and (pointer:fine) and (max-height:540px){
- header h1{font-size:16px}header small{font-size:10px}header{padding-top:3px;padding-bottom:3px}main{padding-top:4px;padding-bottom:4px}.hud{margin-bottom:4px}.layout>section{grid-template-rows:minmax(0,1fr) 70px;gap:4px}
- #cards .unit span:nth-of-type(2){display:none}aside .controls button{min-height:30px;padding:4px 7px}#desktopHelp{display:none}
-}
-@media (pointer:coarse),(max-width:800px){
- #cards{grid-template-columns:repeat(6,minmax(0,1fr))}
- aside .status{height:2.5em;min-height:2.5em;max-height:2.5em;line-height:1.25}
- #cancelPlacement[hidden]{display:inline-block!important;visibility:hidden;pointer-events:none}
-}
-@media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
- .layout>section{grid-template-rows:minmax(0,1fr) 46px}
- aside .status{height:2.5em;min-height:2.5em;max-height:2.5em}
-}
-</style><header><div><small>TACTICAL DEFENSE / TD-01 · V7.13</small><h1>邊境防線</h1></div><div><a href="index.html" style="color:#9de6df;margin-right:12px">返回大廳</a><button id="full">全螢幕</button></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div><div>部署 <b id="count">0/1</b></div></div><div class="layout"><section><div id="battleSlot"><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="cards"></div></section><aside><small>戰術指揮</small><div class="controls"><button id="start">開始作戰</button><button id="pause">暫停</button><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能<br>U / I / O：保留<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><button onclick="reset()">再次作戰</button></div></div>
+</style><body><div id="gameApp"><header><div><small>TACTICAL DEFENSE / TD-01 · V7.14</small><h1>邊境防線</h1></div><div><a href="index.html" style="color:#9de6df;margin-right:12px">返回大廳</a><button id="full">全螢幕</button></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div><div>部署 <b id="count">0/1</b></div></div><div class="layout"><section><div id="battleSlot"><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="cards"></div></section><aside><small>戰術指揮</small><div class="controls"><button id="start">開始作戰</button><button id="pause">暫停</button><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能<br>U / I / O：保留<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main></div><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><button onclick="reset()">再次作戰</button></div></div>
 <div id="dragGhost"></div><script>const portraits=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2Q2YTY1ZiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNkNmE2NWYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNkOWM0YTQiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNkOWM0YTQiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTcgMjdMMjMgMTIgMjggMzAiIGZpbGw9IiNkOWM0YTQiLz48cGF0aCBkPSJNMjkgNTBMMzkgNDlNNDkgNDlMNTkgNTAiIHN0cm9rZT0iIzM1MzM0MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjM1IiBjeT0iNTQiIHJ4PSIzIiByeT0iNCIgZmlsbD0iI2Q2YTY1ZiIvPjxlbGxpcHNlIGN4PSI1NCIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiNkNmE2NWYiLz48cGF0aCBkPSJNNDAgNjVRNDQgNjcgNDggNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ExNmU2YSIvPjxwYXRoIGQ9Ik0yNyA3Nkw0NCA5MCA2MSA3NiA2OSAxMDVIMTlaIiBmaWxsPSIjZDZhNjVmIi8+PHBhdGggZD0iTTQ0IDkwVjEwNU0yNyA3NkwxOSAxMDVNNjEgNzZMNjkgMTA1IiBzdHJva2U9IiMyNDMyNDQiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iIzc1OWVkNiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiM3NTllZDYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiMzNDQ2NWQiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiMzNDQ2NWQiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTQgMzRWMTdINzBWMzQiIGZpbGw9IiM1MjY3ODMiIHN0cm9rZT0iI2E5YzZlNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiM3NTllZDYiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjNzU5ZWQ2Ii8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iIzc1OWVkNiIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iIzY4Y2JiMCIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiM2OGNiYjAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNlN2U5ZGMiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNlN2U5ZGMiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTggMzFMMjQgNyAzNyAyM001OCAyNEw3MiA4IDczIDM1IiBmaWxsPSIjZTdlOWRjIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiM2OGNiYjAiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjNjhjYmIwIi8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iIzY4Y2JiMCIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2FkODlkZiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNhZDg5ZGYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiM2NTUxOGUiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiM2NTUxOGUiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTQgMzBMNDMgNCA3NSAzMFoiIGZpbGw9IiMzNDI5NDQiIHN0cm9rZT0iI2FkODlkZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiNhZDg5ZGYiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjYWQ4OWRmIi8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iI2FkODlkZiIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2U2OGZhNiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNlNjhmYTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNjODkxYTIiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNjODkxYTIiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMzQgMTdINTRWMjlIMzRaIiBmaWxsPSIjZjNlOGU1Ii8+PHBhdGggZD0iTTQ0IDE5VjI3TTQwIDIzSDQ4IiBzdHJva2U9IiNlNjhmYTYiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yOSA1MEwzOSA0OU00OSA0OUw1OSA1MCIgc3Ryb2tlPSIjMzUzMzQyIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMzUiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjZTY4ZmE2Ii8+PGVsbGlwc2UgY3g9IjU0IiBjeT0iNTQiIHJ4PSIzIiByeT0iNCIgZmlsbD0iI2U2OGZhNiIvPjxwYXRoIGQ9Ik00MCA2NVE0NCA2NyA0OCA2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTE2ZTZhIi8+PHBhdGggZD0iTTI3IDc2TDQ0IDkwIDYxIDc2IDY5IDEwNUgxOVoiIGZpbGw9IiNlNjhmYTYiLz48cGF0aCBkPSJNNDQgOTBWMTA1TTI3IDc2TDE5IDEwNU02MSA3Nkw2OSAxMDUiIHN0cm9rZT0iIzI0MzI0NCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+","assets/characters/sun_wukong_great_sage/portrait.webp"],callSigns=["曙光", "壁壘", "青羽", "星紋", "白鈴","齊天大聖孫悟空"],hairColors=["#d9c4a4", "#34465d", "#e7e9dc", "#65518e", "#c891a2","#967347"];
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),W=90,H=90;
 const path=[[0,2],[1,2],[2,2],[3,2],[3,3],[4,3],[5,3],[6,3],[6,2],[7,2],[8,2],[9,2]],ground=new Set(path.map(p=>p.join(','))),high=new Set();
@@ -279,5 +210,9 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])atk.addEve
 $('touchDodge').onclick=()=>dodge();$('touchSkill').onclick=()=>attack('K');$('touchUltimate').onclick=()=>attack('L');
 window.addEventListener('blur',clearTouchControls);window.addEventListener('orientationchange',()=>{clearTouchControls();cancelDrag()});document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTouchControls()});
 
+function fitBattle(){const slot=$('battleSlot'),battle=$('battle'),w=slot.clientWidth,h=slot.clientHeight;if(!w||!h)return;const scale=Math.min(w/900,h/540);battle.style.width=Math.floor(900*scale)+'px';battle.style.height=Math.floor(540*scale)+'px';}
+if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(fitBattle);observer.observe($('battleSlot'))}
+window.addEventListener('resize',fitBattle);window.visualViewport?.addEventListener('resize',fitBattle);document.addEventListener('fullscreenchange',fitBattle);fitBattle();
+
 let last=performance.now();function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused&&!ended)tick(dt*timeScale());draw();refresh+=dt;if(refresh>.15){ui();refresh=0}requestAnimationFrame(loop)}reset();requestAnimationFrame(loop);
-</script></html>
+</script></body></html>
