@@ -131,6 +131,66 @@ body{overflow-x:hidden}main{min-width:0}input{font-size:16px}.characterInfo smal
  .levelPanel{gap:5px}.levelPanel .statRow{min-height:30px;padding:3px 6px;gap:4px}.levelPanel .statRow dt{font-size:13px;gap:5px}.levelPanel .statRow dd{font-size:14px}.statIcon{width:22px;height:22px}.statIcon svg{width:19px;height:19px}
  .levelPanel .characterStats h4,.abilityRadar h4{font-size:13px}.abilityRadar{min-height:150px;padding:6px}.abilityRadar svg{min-height:110px;flex-basis:110px}.levelPanel .cultivationActions button{min-height:38px;font-size:13px}
 }
+
+/* Cultivation is a self-contained screen, not a scrollable document or panel. */
+html.cultivationOpen,body.cultivationOpen{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body.cultivationOpen{position:fixed;inset:0;min-height:0;height:100dvh;display:flex;flex-direction:column}
+body.cultivationOpen>header{flex:0 0 auto;min-width:0}
+body.cultivationOpen>main{flex:1 1 0;min-height:0;min-width:0;width:100%;display:flex;flex-direction:column;margin:0 auto;padding-top:8px;padding-bottom:8px;overflow:hidden}
+body.cultivationOpen #module{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;gap:6px}
+body.cultivationOpen .moduleHeader{flex:none}
+body.cultivationOpen #moduleDescription{display:none}
+body.cultivationOpen #cultivation{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+body.cultivationOpen .cultivationLayout{flex:1 1 0;min-height:0;min-width:0;margin:0;align-items:stretch;overflow:hidden}
+body.cultivationOpen .cultivationNav{min-height:0;min-width:0;position:static;display:flex;flex-direction:column;gap:clamp(3px,1vh,8px);overflow:hidden}
+body.cultivationOpen .cultivationNav button{flex:0 1 auto;min-height:0;overflow:hidden}
+body.cultivationOpen .cultivationProfile{display:flex;flex-direction:column;min-height:0;min-width:0;max-width:none;align-self:stretch;overflow:hidden}
+body.cultivationOpen .cultivationProfile img{flex:1 1 0;min-height:0;height:0;width:100%;max-height:none;aspect-ratio:auto;object-fit:contain}
+body.cultivationOpen .cultivationProfile .characterInfo{flex:none}
+body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-height:0;min-width:0;height:100%;overflow:hidden;padding:clamp(8px,1.7vh,22px)}
+#cultivationFitViewport{position:relative;flex:1 1 0;min-height:0;min-width:0;width:100%;overflow:hidden}
+#cultivationFitInner{position:absolute;top:0;left:0;width:100%;display:flex;flex-direction:column;transform-origin:top left;box-sizing:border-box;gap:0}
+#cultivationFitInner>.eyebrow{display:block;flex:none}
+#cultivationFitInner>h3{flex:none;margin:3px 0 8px}
+#cultivationFitInner #cultivationPanel{flex:1 0 auto;min-height:0;display:flex;flex-direction:column}
+#cultivationFitInner #cultivationPanel.levelPanel{gap:clamp(4px,1vh,10px)}
+#cultivationFitInner .levelPanel .characterStats{flex:none}
+#cultivationFitInner .abilityRadar{flex:1 0 auto}
+#cultivationFitInner .abilityRadar svg{height:0;flex:1 0 112px;min-height:112px;max-height:260px}
+#cultivationFitInner .cultivationActions{flex:none}
+#cultivationFitInner .cultivationActions button{min-width:0;white-space:normal}
+#cultivationFitInner #cultivationPlaceholder{flex:1 0 auto;min-height:0;margin:0;padding:12px}
+#cultivationFitInner #cultivationMessage{flex:none;min-height:0;margin:4px 0 0}
+#cultivationFitInner #cultivationMessage:empty{display:none}
+@media(min-width:900px) and (min-height:650px){
+ #cultivationFitInner .levelPanel .statRow{min-height:clamp(38px,5.5vh,56px)}
+ #cultivationFitInner .abilityRadar svg{flex-basis:128px;min-height:128px}
+}
+@media(max-height:650px){
+ #cultivationFitInner>.eyebrow{display:none}
+ #cultivationFitInner>h3{margin:0 0 5px}
+ #cultivationFitInner .abilityRadar{min-height:116px}
+ #cultivationFitInner .abilityRadar svg{flex-basis:82px;min-height:82px}
+ #cultivationFitInner .levelPanel .statRow{min-height:28px;padding:3px 8px}
+ #cultivationFitInner .levelPanel .progressSummary{padding:6px 10px;margin:0}
+ #cultivationFitInner .levelPanel .cultivationActions button{min-height:34px}
+}
+@media(max-width:899px) and (orientation:portrait){
+ body.cultivationOpen .cultivationLayout{grid-template-columns:clamp(70px,20vw,100px) minmax(0,1fr);grid-template-rows:minmax(0,.31fr) minmax(0,1fr);gap:5px}
+ body.cultivationOpen .cultivationNav{grid-column:1;grid-row:1/3}
+ body.cultivationOpen .cultivationProfile{grid-column:2;grid-row:1;max-width:none;flex-direction:row;align-items:center}
+ body.cultivationOpen .cultivationProfile img{height:100%;width:45%;max-width:45%;flex:none}
+ body.cultivationOpen .cultivationProfile .characterInfo{min-width:0;flex:1;border:0;padding:6px}
+ body.cultivationOpen .cultivationContent{grid-column:2;grid-row:2;padding:6px}
+}
+@media(orientation:landscape) and (max-height:650px){
+ body.cultivationOpen .cultivationLayout{grid-template-columns:clamp(64px,11vw,140px) minmax(0,1fr) minmax(0,45%);grid-template-rows:minmax(0,1fr);gap:6px}
+ body.cultivationOpen .cultivationNav{grid-column:1;grid-row:1}
+ body.cultivationOpen .cultivationProfile{grid-column:2;grid-row:1}
+ body.cultivationOpen .cultivationContent{grid-column:3;grid-row:1}
+ body.cultivationOpen .cultivationNav button{padding:clamp(3px,1.5vh,9px) 6px}
+ body.cultivationOpen .cultivationNav small{display:none}
+}
 </style></head>
 <body><header><div><small class="eyebrow">BORDER DEFENSE / COMMAND NETWORK</small><h1>邊境防線</h1></div><div id="identity" class="identity" hidden><span>指揮官 <strong id="headerName"></strong></span><button id="logout" type="button">登出</button></div></header>
 <main>
@@ -139,8 +199,8 @@ body{overflow-x:hidden}main{min-width:0}input{font-size:16px}.characterInfo smal
 <p id="msg" class="statusLine" role="status" aria-live="polite"></p><p class="notice">本機測試帳號：資料僅存在目前瀏覽器，沒有伺服器身分驗證或跨裝置同步。請使用專用測試密碼，不要使用任何真實帳號的密碼。清除網站資料會刪除本機帳號。</p></section>
 <section id="lobby" class="lobbyShell" hidden><div class="welcome"><div><small class="eyebrow">COMMAND LOBBY</small><h2>指揮中心</h2><div class="accountId" id="accountId"></div></div><span class="muted">本機測試模式</span></div>
 <article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 五波防禦戰</p><a href="game.html" class="btn primary">進入作戰</a></div></article>
-<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.14</p></section>
-<section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
+<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.15</p></section>
+<section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><div id="cultivationFitViewport"><div id="cultivationFitInner"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div></div></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
 </main><div id="routeCurtain" aria-hidden="true"><div class="scan"></div><div class="routeLabel" id="routeLabel">COMMAND CENTER</div></div>
 <script>
 'use strict';
@@ -224,7 +284,24 @@ function saveCultivation(user,id,action){
 const CULTIVATION_TABS=[{id:'level',name:'等級',code:'LEVEL',detail:'角色等級與經驗值介面。'},{id:'breakthrough',name:'突破',code:'BREAKTHROUGH',detail:'角色突破階段介面。'},{id:'skill',name:'技能',code:'SKILL',detail:'角色技能查看與培養介面。'},{id:'trait',name:'特質',code:'TRAIT',detail:'角色特質介面。'},{id:'additional',name:'附加',code:'ADDITIONAL',detail:'角色附加功能介面。'}];
 function selectedCharacter(user,id){if(!user||!id)return null;try{return ownedCharacters(user).includes(id)?CHARACTER_CATALOG.find(c=>c.id===id)||null:null}catch{return null}}
 
+
+let cultivationFitFrame=0;
+function chooseCultivationScale(fits){if(fits(1))return 1;let lo=0,hi=1;for(let i=0;i<10;i++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}return lo||1/1024}
+function fitCultivation(){
+ const frame=$('cultivationFitViewport'),inner=$('cultivationFitInner'),w=frame.clientWidth,h=frame.clientHeight;
+ if(!document.body.classList.contains('cultivationOpen')||w<2||h<2)return;
+ inner.style.transform='none';inner.style.minHeight='0';inner.style.height='auto';
+ const fits=scale=>{inner.style.width=(w/scale)+'px';return inner.scrollHeight*scale<=h-1&&inner.scrollWidth*scale<=w+0.5};
+ const scale=chooseCultivationScale(fits);
+ inner.style.width=(w/scale)+'px';inner.style.minHeight=((h-1)/scale)+'px';inner.style.transform='scale('+scale+')';
+ frame.dataset.fitScale=scale.toFixed(3);
+}
+function queueCultivationFit(){if(cultivationFitFrame)return;cultivationFitFrame=requestAnimationFrame(()=>{cultivationFitFrame=0;fitCultivation()})}
+if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(queueCultivationFit);observer.observe($('cultivationFitViewport'))}
+window.addEventListener('resize',queueCultivationFit);window.visualViewport?.addEventListener('resize',queueCultivationFit);document.fonts?.ready.then(queueCultivationFit);
+
 function renderCultivationPanel(character,tab,message=''){
+ queueCultivationFit();
  const user=currentUser(),panel=$('cultivationPanel'),placeholder=$('cultivationPlaceholder');
  panel.replaceChildren();panel.classList.toggle('levelPanel',tab.id==='level');$('cultivationMessage').textContent=message;
  const active=tab.id==='level'||tab.id==='breakthrough';panel.hidden=!active;placeholder.hidden=active;
@@ -271,7 +348,7 @@ let mode='login',busy=false;
 function setMode(next){if(busy)return;mode=next;const register=mode==='register';$('loginTab').setAttribute('aria-selected',String(!register));$('registerTab').setAttribute('aria-selected',String(register));$('confirmGroup').hidden=!register;$('confirmPassword').required=register;$('password').autocomplete=register?'new-password':'current-password';$('submit').textContent=register?'建立帳號並登入':'登入指揮中心';$('password').value='';$('confirmPassword').value='';$('msg').textContent=''}
 let shownRoute=null,routeTimer=0,curtainTimer=0,pendingRoute=null;
 function route(){const user=currentUser(),[pageId,characterId,tabId]=location.hash.slice(1).split('/');const page=user?sections.find(x=>x.id===pageId):null;const character=page?.id==='training'?selectedCharacter(user,characterId):null;const tab=character?(CULTIVATION_TABS.find(t=>t.id===tabId)||CULTIVATION_TABS[0]):null;return {user,page,character,tab,key:user?user.id+':'+(page?.id||'lobby')+(character?'/'+character.id+'/'+tab.id:''):'login'}}
-function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.14':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training;$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
+function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.15':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training;$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
 function clearTransition(){clearTimeout(routeTimer);clearTimeout(curtainTimer);pendingRoute=null;const c=$('routeCurtain');c.style.transition='none';c.classList.remove('cover','exit');void c.offsetWidth;c.style.transition=''}
 function render(){const state=route();if(pendingRoute===state.key)return;if(shownRoute===null||!state.user){clearTransition();renderNow(state,false);return}if(shownRoute===state.key){if(pendingRoute)clearTransition();return}if(state.character&&shownRoute?.startsWith(state.user.id+':training/'+state.character.id+'/')){clearTransition();renderNow(state,true);return}clearTransition();pendingRoute=state.key;const c=$('routeCurtain');$('routeLabel').textContent=state.character?state.character.name+' / CULTIVATION':state.page?state.page.name+' / '+state.page.code:'指揮中心 / COMMAND LOBBY';c.classList.add('cover');routeTimer=setTimeout(()=>{if(route().key!==state.key){pendingRoute=null;render();return}renderNow(state,true);c.classList.remove('cover');c.classList.add('exit');curtainTimer=setTimeout(clearTransition,350)},420)}
 function go(id){if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}render()}
