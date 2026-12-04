@@ -95,6 +95,42 @@ body{overflow-x:hidden}main{min-width:0}input{font-size:16px}.characterInfo smal
 @media (min-width:900px) and (min-height:480px) and (max-height:650px){
  .cultivationContent{padding:12px}.cultivationContent h3{margin:2px 0 6px}.progressSummary{padding:8px;margin-bottom:6px}.progressSummary strong{font-size:26px}.progressBar{margin:4px 0}.characterStats .tierHint,.tierHint{font-size:11px;margin:3px 0}.statRow{min-height:29px;padding:3px 0}.cultivationActions{padding-top:5px;margin-top:auto;gap:6px}.cultivationActions button{min-height:36px;padding:6px}.cultivationNav small{display:none}.tierRow{min-height:28px;padding:4px 8px}.materials{padding:5px}
 }
+
+/* Expanded five-stat presentation with a separate radar below the rows. */
+.levelPanel{display:flex;flex-direction:column;gap:8px}
+.levelPanel .characterStats{flex:0 0 auto;display:block;margin:0}
+.levelPanel .characterStats h4,.abilityRadar h4{font-size:15px;letter-spacing:1px;color:#b8cbd7;margin:0 0 6px}
+.levelPanel .characterStats dl{display:grid;gap:5px;margin:0}
+.levelPanel .statRow{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 12px;background:#192b38;border:1px solid #344c5d;border-radius:3px}
+.levelPanel .statRow dt{display:flex;align-items:center;gap:10px;font-size:16px;color:#d3e1ea}
+.levelPanel .statRow dd{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.statIcon{width:28px;height:28px;display:grid;place-items:center;flex:none}
+.statIcon svg{display:block;width:24px;height:24px}
+.abilityRadar{display:flex;flex-direction:column;flex:1 0 auto;min-height:156px;padding:8px 10px;border:1px solid #344c5d;background:#14232f;border-radius:3px}
+.abilityRadar svg{display:block;width:100%;height:0;flex:1 0 116px;min-height:116px;max-height:260px;overflow:visible}
+.radarNote{font-size:11px;line-height:1.3;color:#91a7b7;margin:2px 0 0;text-align:center}
+.levelPanel>.tierHint{margin:0;font-size:11px;line-height:1.25}
+.levelPanel .cultivationActions{margin:0;padding:0;gap:8px}
+.levelPanel .cultivationActions button{flex:1;min-height:42px;font-size:16px}
+@media (min-width:900px) and (min-height:480px){
+ #cultivationPanel.levelPanel{flex:1 0 auto;gap:clamp(5px,1vh,12px)}
+ .cultivationContent:has(.levelPanel:not([hidden])){padding:clamp(10px,1.7vh,22px)}
+ .cultivationContent:has(.levelPanel:not([hidden])) h3{margin:3px 0 6px}
+ .levelPanel .progressSummary{margin:0;padding:clamp(8px,1.3vh,16px)}
+ .levelPanel .progressSummary strong{font-size:clamp(25px,4vh,40px)}
+ .levelPanel .characterStats h4,.abilityRadar h4{font-size:clamp(14px,2.1vh,18px)}
+ .levelPanel .statRow{min-height:clamp(34px,5.2vh,56px);padding:clamp(4px,.8vh,9px) 12px}
+ .levelPanel .statRow dt{font-size:clamp(15px,2.1vh,20px)}.levelPanel .statRow dd{font-size:clamp(17px,2.4vh,24px)}
+ .levelPanel .cultivationActions button{min-height:clamp(38px,6vh,54px);font-size:clamp(15px,2.2vh,18px)}
+}
+@media (max-height:700px) and (min-width:900px){
+ #cultivationPanel.levelPanel{gap:5px}.levelPanel .characterStats dl{gap:3px}.levelPanel .statRow{min-height:30px;padding:3px 10px}.statIcon{width:24px;height:24px}.statIcon svg{width:21px;height:21px}
+ .levelPanel .progressSummary{padding:6px 10px}.levelPanel .progressBar{margin:4px 0 2px}.abilityRadar{padding:5px 8px;min-height:130px}.abilityRadar svg{flex-basis:96px;min-height:96px}.abilityRadar h4{margin-bottom:2px}.radarNote{font-size:10px}.levelPanel .cultivationActions button{min-height:36px}
+}
+@media(max-width:899px){
+ .levelPanel{gap:5px}.levelPanel .statRow{min-height:30px;padding:3px 6px;gap:4px}.levelPanel .statRow dt{font-size:13px;gap:5px}.levelPanel .statRow dd{font-size:14px}.statIcon{width:22px;height:22px}.statIcon svg{width:19px;height:19px}
+ .levelPanel .characterStats h4,.abilityRadar h4{font-size:13px}.abilityRadar{min-height:150px;padding:6px}.abilityRadar svg{min-height:110px;flex-basis:110px}.levelPanel .cultivationActions button{min-height:38px;font-size:13px}
+}
 </style></head>
 <body><header><div><small class="eyebrow">BORDER DEFENSE / COMMAND NETWORK</small><h1>邊境防線</h1></div><div id="identity" class="identity" hidden><span>指揮官 <strong id="headerName"></strong></span><button id="logout" type="button">登出</button></div></header>
 <main>
@@ -103,7 +139,7 @@ body{overflow-x:hidden}main{min-width:0}input{font-size:16px}.characterInfo smal
 <p id="msg" class="statusLine" role="status" aria-live="polite"></p><p class="notice">本機測試帳號：資料僅存在目前瀏覽器，沒有伺服器身分驗證或跨裝置同步。請使用專用測試密碼，不要使用任何真實帳號的密碼。清除網站資料會刪除本機帳號。</p></section>
 <section id="lobby" class="lobbyShell" hidden><div class="welcome"><div><small class="eyebrow">COMMAND LOBBY</small><h2>指揮中心</h2><div class="accountId" id="accountId"></div></div><span class="muted">本機測試模式</span></div>
 <article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 五波防禦戰</p><a href="game.html" class="btn primary">進入作戰</a></div></article>
-<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.13</p></section>
+<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.14</p></section>
 <section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
 </main><div id="routeCurtain" aria-hidden="true"><div class="scan"></div><div class="routeLabel" id="routeLabel">COMMAND CENTER</div></div>
 <script>
@@ -117,8 +153,37 @@ function ownedCharacters(user){const key=COLLECTION_PREFIX+user.id;let data=loca
 function showCollection(user){const grid=$('collectionGrid');grid.replaceChildren();$('collectionEmpty').hidden=true;let owned;try{owned=ownedCharacters(user)}catch{$('collectionCount').textContent='讀取失敗';$('collectionEmpty').textContent='無法讀取角色收藏，請確認本機儲存功能。';$('collectionEmpty').hidden=false;return}$('collectionCount').textContent='持有 '+owned.length+' / '+CHARACTER_CATALOG.length;$('collectionEmpty').textContent='尚未持有角色。';$('collectionEmpty').hidden=owned.length>0;for(const c of CHARACTER_CATALOG.filter(c=>owned.includes(c.id))){const card=document.createElement('div');card.className='characterCard';card.setAttribute('role','button');card.tabIndex=0;card.setAttribute('aria-label','培養 '+c.name);card.onclick=()=>go('training/'+c.id+'/level');card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}};card.style.setProperty('--character-color',c.color);const art=document.createElement('div');art.className='characterArt';const img=document.createElement('img');img.src=c.fullPortrait||c.portrait;img.alt=c.name;if(c.fullPortrait)img.style.objectFit='contain';const role=document.createElement('span');role.className='characterRole';role.textContent=c.role;art.append(img,role);const info=document.createElement('div');info.className='characterInfo';const id=document.createElement('small');id.textContent=c.id.toUpperCase();const name=document.createElement('h3');name.textContent=c.name;info.append(id,name);const level=document.createElement('span');level.className='cardLevel';try{const cp=characterProgress(loadProgress(user),c.id);level.textContent='Lv. '+cp.level+' · 第 '+cp.tier+' 階'}catch{level.textContent='培養資料讀取失敗'}info.append(level);card.append(art,info);grid.append(card)}}
 
 const CHARACTER_BASE_STATS={"vanguard":{"hp":1250,"attack":180,"attackInterval":0.42,"moveSpeed":235,"dodgeSpeed":780},"defender":{"hp":2400,"attack":140,"attackInterval":0.55,"moveSpeed":235,"dodgeSpeed":780},"sniper":{"hp":1000,"attack":190,"attackInterval":0.48,"moveSpeed":235,"dodgeSpeed":780},"caster":{"hp":1100,"attack":230,"attackInterval":0.65,"moveSpeed":235,"dodgeSpeed":780},"medic":{"hp":1350,"attack":150,"attackInterval":0.48,"moveSpeed":235,"dodgeSpeed":780},"sun_wukong_great_sage":{"hp":1700,"attack":220,"attackInterval":0.48,"moveSpeed":235,"dodgeSpeed":780}};
-function characterStats(id){const b=CHARACTER_BASE_STATS[id];if(!b)throw Error('角色能力資料不存在');return [['體力',String(b.hp)],['攻擊力',String(b.attack)],['攻擊速度',(1/b.attackInterval).toFixed(2)+' 次/秒'],['移動速度',b.moveSpeed+' px/s'],['閃避速度',b.dodgeSpeed+' px/s']]}
-function renderCharacterStats(id){const block=document.createElement('div');block.className='characterStats';const heading=document.createElement('h4');heading.textContent='角色能力值';block.append(heading);const list=document.createElement('dl');for(const [label,value] of characterStats(id)){const row=document.createElement('div');row.className='statRow';const name=document.createElement('dt');name.textContent=label;const number=document.createElement('dd');number.textContent=value;row.append(name,number);list.append(row)}block.append(list);const note=document.createElement('p');note.className='tierHint';note.textContent='目前顯示基礎戰鬥數值，等級成長規則尚未設定。';block.append(note);return block}
+
+const STAT_AXES=[
+ {key:'hp',label:'體力',unit:'',color:'#f09499',icon:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z'},
+ {key:'attack',label:'攻擊力',unit:'',color:'#efbc72',icon:'M14.5 17.5 3 6V3h3l11.5 11.5 M13 19l6-6 M16 16l5 5 M19 21l2-2'},
+ {key:'attackSpeed',label:'攻擊速度',unit:' 次/秒',color:'#e9d47e',icon:'M13 2 3 14h8l-1 8 11-12h-8l1-8Z'},
+ {key:'moveSpeed',label:'移動速度',unit:' px/s',color:'#83dfcc',icon:'M14 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4 M12 9l-3 5 4 3-2 5 M12 9l4 4 4-1 M9 14l-5 5 M12 9 7 9 4 12'},
+ {key:'dodgeSpeed',label:'閃避速度',unit:' px/s',color:'#90b9ff',icon:'M3 8h12a3 3 0 1 0-3-3 M2 12h18a3 3 0 1 1-3 3 M5 16h6a3 3 0 1 1-3 3'}
+];
+function numericStats(id){const b=CHARACTER_BASE_STATS[id];if(!b)throw Error('角色能力資料不存在');return {...b,attackSpeed:1/b.attackInterval}}
+function characterStats(id){const b=numericStats(id);return STAT_AXES.map(a=>[a.label,(a.key==='attackSpeed'?b[a.key].toFixed(2):String(b[a.key]))+a.unit])}
+const RADAR_REFERENCE=Object.fromEntries(STAT_AXES.map(a=>[a.key,Math.max(...Object.keys(CHARACTER_BASE_STATS).map(id=>numericStats(id)[a.key]))]));
+function radarValues(id){const b=numericStats(id);return STAT_AXES.map(a=>Math.max(0,Math.min(1,b[a.key]/(RADAR_REFERENCE[a.key]||1))))}
+function svgNode(tag,attrs={}){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));return el}
+function statIcon(axis){const icon=svgNode('svg',{viewBox:'0 0 24 24',width:24,height:24,fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});icon.append(svgNode('path',{d:axis.icon}));const box=document.createElement('span');box.className='statIcon';box.style.color=axis.color;box.append(icon);return box}
+function renderCharacterStats(id){
+ const block=document.createElement('div');block.className='characterStats';const heading=document.createElement('h4');heading.textContent='角色能力值';block.append(heading);
+ const list=document.createElement('dl');const values=characterStats(id);
+ STAT_AXES.forEach((axis,i)=>{const row=document.createElement('div');row.className='statRow';const name=document.createElement('dt');name.append(statIcon(axis),document.createTextNode(axis.label));const number=document.createElement('dd');number.textContent=values[i][1];row.append(name,number);list.append(row)});block.append(list);return block;
+}
+function renderRadar(id){
+ const block=document.createElement('div');block.className='abilityRadar';const title=document.createElement('h4');title.textContent='能力五維圖';block.append(title);
+ const values=radarValues(id),svg=svgNode('svg',{viewBox:'0 0 360 224',role:'img','aria-label':'五維能力圖：'+STAT_AXES.map((a,i)=>a.label+' '+Math.round(values[i]*100)+'%').join('、')});
+ const cx=180,cy=113,r=80,point=(i,k=1)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [cx+Math.cos(a)*r*k,cy+Math.sin(a)*r*k]},polygon=arr=>arr.map((v,i)=>point(i,v).map(n=>n.toFixed(2)).join(',')).join(' ');
+ for(const k of [.25,.5,.75,1])svg.append(svgNode('polygon',{points:polygon(Array(5).fill(k)),fill:k===1?'#192e3a':'none',stroke:'#456071','stroke-width':1, ...(k===1?{'fill-opacity':.7}:{})}));
+ // Draw the inner rings after the backdrop so they remain visible.
+ for(const k of [.25,.5,.75])svg.append(svgNode('polygon',{points:polygon(Array(5).fill(k)),fill:'none',stroke:'#456071','stroke-width':1}));
+ STAT_AXES.forEach((axis,i)=>{const [x,y]=point(i);svg.append(svgNode('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'#506a7b','stroke-width':1}));const [lx,ly]=point(i,1.27),label=svgNode('text',{x:lx,y:ly+4,'text-anchor':i===0?'middle':i<=2?'start':'end',fill:axis.color,'font-size':14,'font-weight':600});label.textContent=axis.label;svg.append(label)});
+ svg.append(svgNode('polygon',{points:polygon(values),fill:'#83dfcc','fill-opacity':.28,stroke:'#83dfcc','stroke-width':2.3,'stroke-linejoin':'round'}));
+ values.forEach((v,i)=>{const [x,y]=point(i,v);svg.append(svgNode('circle',{cx:x,cy:y,r:3.2,fill:STAT_AXES[i].color,stroke:'#132330','stroke-width':1}))});
+ block.append(svg);const note=document.createElement('p');note.className='radarNote';note.textContent='各軸以目前角色的最高基礎能力值為 100%，並非等級上限。';block.append(note);return block;
+}
 const TIER_CAPS=[30,70,90,120];
 const TIER_COSTS=[3,6,10];
 const STARTER_MATERIALS=30;
@@ -161,7 +226,7 @@ function selectedCharacter(user,id){if(!user||!id)return null;try{return ownedCh
 
 function renderCultivationPanel(character,tab,message=''){
  const user=currentUser(),panel=$('cultivationPanel'),placeholder=$('cultivationPlaceholder');
- panel.replaceChildren();$('cultivationMessage').textContent=message;
+ panel.replaceChildren();panel.classList.toggle('levelPanel',tab.id==='level');$('cultivationMessage').textContent=message;
  const active=tab.id==='level'||tab.id==='breakthrough';panel.hidden=!active;placeholder.hidden=active;
  let p,c;try{p=loadProgress(user);c=characterProgress(p,character.id)}catch{$('cultivationLevel').textContent='資料讀取失敗';$('cultivationMessage').textContent='無法讀取培養資料。';return}
  const cap=TIER_CAPS[c.tier-1],maxed=c.tier===4&&c.level===120;
@@ -174,8 +239,8 @@ function renderCultivationPanel(character,tab,message=''){
  const action=(label,key,disabled,primary=true)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;if(primary)b.className='primary';b.onclick=()=>{try{const now=currentUser();if(!now||now.id!==user.id||route().character?.id!==character.id)return;const result=saveCultivation(now,character.id,key);renderCultivationPanel(character,tab,result.message)}catch{$('cultivationMessage').textContent='保存失敗，請確認本機儲存功能。'}};return b};
  const buttons=document.createElement('div');buttons.className='cultivationActions';
  if(tab.id==='level'){
-  panel.append(renderCharacterStats(character.id));
-  const hint=document.createElement('p');hint.className='tierHint';hint.textContent=maxed?'已達最高等級。':c.level===cap?'已達本階上限，必須突破才能繼續升級。':'目前為測試升級模式，暫不消耗經驗材料。';panel.append(hint);
+  panel.append(renderCharacterStats(character.id),renderRadar(character.id));
+  const hint=document.createElement('p');hint.className='tierHint';hint.textContent=maxed?'已達最高等級。':c.level===cap?'已達本階上限，必須突破才能繼續升級。':'目前為基礎能力值；測試升級不消耗經驗材料，尚未設定能力成長。';panel.append(hint);
   buttons.append(action('升級 +1','level',c.level>=cap),action('升級 +10','level10',c.level>=cap));
   if(c.level===cap&&c.tier<4){const b=document.createElement('button');b.type='button';b.textContent='前往突破';b.onclick=()=>go('training/'+character.id+'/breakthrough');buttons.append(b)}
   panel.append(buttons);
@@ -206,7 +271,7 @@ let mode='login',busy=false;
 function setMode(next){if(busy)return;mode=next;const register=mode==='register';$('loginTab').setAttribute('aria-selected',String(!register));$('registerTab').setAttribute('aria-selected',String(register));$('confirmGroup').hidden=!register;$('confirmPassword').required=register;$('password').autocomplete=register?'new-password':'current-password';$('submit').textContent=register?'建立帳號並登入':'登入指揮中心';$('password').value='';$('confirmPassword').value='';$('msg').textContent=''}
 let shownRoute=null,routeTimer=0,curtainTimer=0,pendingRoute=null;
 function route(){const user=currentUser(),[pageId,characterId,tabId]=location.hash.slice(1).split('/');const page=user?sections.find(x=>x.id===pageId):null;const character=page?.id==='training'?selectedCharacter(user,characterId):null;const tab=character?(CULTIVATION_TABS.find(t=>t.id===tabId)||CULTIVATION_TABS[0]):null;return {user,page,character,tab,key:user?user.id+':'+(page?.id||'lobby')+(character?'/'+character.id+'/'+tab.id:''):'login'}}
-function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training;$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
+function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.14':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training;$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
 function clearTransition(){clearTimeout(routeTimer);clearTimeout(curtainTimer);pendingRoute=null;const c=$('routeCurtain');c.style.transition='none';c.classList.remove('cover','exit');void c.offsetWidth;c.style.transition=''}
 function render(){const state=route();if(pendingRoute===state.key)return;if(shownRoute===null||!state.user){clearTransition();renderNow(state,false);return}if(shownRoute===state.key){if(pendingRoute)clearTransition();return}if(state.character&&shownRoute?.startsWith(state.user.id+':training/'+state.character.id+'/')){clearTransition();renderNow(state,true);return}clearTransition();pendingRoute=state.key;const c=$('routeCurtain');$('routeLabel').textContent=state.character?state.character.name+' / CULTIVATION':state.page?state.page.name+' / '+state.page.code:'指揮中心 / COMMAND LOBBY';c.classList.add('cover');routeTimer=setTimeout(()=>{if(route().key!==state.key){pendingRoute=null;render();return}renderNow(state,true);c.classList.remove('cover');c.classList.add('exit');curtainTimer=setTimeout(clearTransition,350)},420)}
 function go(id){if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}render()}
