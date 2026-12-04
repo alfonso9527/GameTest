@@ -61,6 +61,40 @@ body{overflow-x:hidden}main{min-width:0}input{font-size:16px}.characterInfo smal
  .cultivationNav{grid-column:1;grid-row:1}.cultivationProfile{grid-column:2;grid-row:1;max-width:none}.cultivationContent{grid-column:3;grid-row:1}.cultivationProfile img{max-height:none}
  .cultivationNav button{min-height:32px}.cultivationNav small{display:none}.signedIn .moduleHeader h2{font-size:16px}.signedIn #moduleDescription{display:none}
 }
+
+/* Desktop cultivation: full-height layout without phone-sized typography. */
+@media (min-width:900px) and (min-height:480px){
+ body.signedIn{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0}
+ .signedIn>header{flex:0 0 auto;min-height:48px;padding:10px clamp(16px,3vw,48px);gap:12px;flex-wrap:nowrap}
+ .signedIn>header h1{font-size:22px;letter-spacing:2px;margin:0}.signedIn>header .eyebrow{display:none}.signedIn .identity{font-size:14px;gap:10px}.signedIn .identity button{font-size:14px;padding:8px 14px}
+ .signedIn>main{flex:1 1 0;min-height:0;width:100%;max-width:1600px;margin:0 auto;padding:10px clamp(16px,2vw,32px)}
+ .signedIn #lobby,.signedIn #module{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden;box-shadow:none}
+ .signedIn #module{padding:clamp(12px,2vh,22px)}
+ .moduleHeader{flex:none;gap:12px}.moduleHeader h2{font-size:clamp(21px,3vh,29px);margin:3px 0}.moduleHeader .eyebrow{font-size:11px;letter-spacing:2px}.moduleHeader button{font-size:14px;min-height:40px;padding:9px 16px}
+ .signedIn #moduleDescription{display:none}
+ #trainingCollection,#cultivation{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+ .cultivationLayout{flex:1;min-height:0;margin:0;display:grid;grid-template-columns:clamp(108px,11vw,165px) minmax(0,1fr) minmax(300px,44%);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:clamp(10px,1.5vw,24px)}
+ .cultivationNav{grid-column:1;grid-row:1;position:static;min-height:0;gap:8px}
+ .cultivationNav button{min-height:clamp(40px,7vh,62px);padding:10px 14px;font-size:clamp(15px,2vh,18px)}
+ .cultivationNav small{display:block;font-size:10px;letter-spacing:1px;margin-top:3px}
+ .cultivationProfile{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-self:stretch;max-width:none;min-height:0;width:100%}
+ .cultivationProfile img{width:100%;height:0;min-height:0;flex:1 1 0;aspect-ratio:auto;max-height:none;object-fit:contain}
+ .cultivationProfile .characterInfo{flex:none;padding:10px 14px;border-top-width:2px}
+ .cultivationProfile h3{font-size:clamp(16px,2.3vh,22px);margin:0 0 3px}.cultivationProfile p{font-size:13px;display:inline;margin-right:8px}#cultivationLevel{margin:0!important}
+ .cultivationContent{grid-column:3;grid-row:1;min-height:0;min-width:0;height:100%;display:flex;flex-direction:column;overflow:auto;padding:clamp(14px,2.4vh,26px)}
+ .cultivationContent>.eyebrow{display:block;font-size:11px;letter-spacing:2px}.cultivationContent h3{font-size:clamp(22px,3vh,30px);margin:5px 0 clamp(8px,1.5vh,16px);flex:none}
+ #cultivationPanel{flex:1 0 auto;min-height:0;display:flex;flex-direction:column}
+ .progressSummary{flex:none;padding:clamp(10px,1.9vh,20px);margin:0 0 clamp(10px,1.8vh,18px);font-size:14px}.progressSummary strong{font-size:clamp(28px,4vh,42px)}.progressBar{height:8px;margin:9px 0 3px}
+ .characterStats{flex:1 0 auto;display:flex;flex-direction:column;margin:0 0 8px}.characterStats h4{font-size:16px;margin:0 0 5px}.characterStats dl{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.statRow{flex:1;min-height:clamp(31px,5.5vh,57px);padding:clamp(5px,1.1vh,12px) 0;gap:12px}.statRow dt,.statRow dd{font-size:clamp(15px,2.2vh,20px)}
+ .characterStats .tierHint,.tierHint{font-size:12px;line-height:1.4;margin:6px 0}
+ .cultivationActions{flex:none;display:flex;gap:10px;margin-top:auto;padding-top:10px}.cultivationActions button{flex:1 1 0;min-height:clamp(40px,6vh,54px);font-size:clamp(15px,2vh,18px);padding:9px 10px}
+ .tierList{flex:1;display:flex;flex-direction:column;gap:7px;margin:0 0 8px}.tierRow{flex:1;align-items:center;min-height:34px;padding:8px 10px;font-size:14px}.materials{font-size:14px;padding:10px;margin:5px 0}.statusLine{font-size:12px;line-height:1.3;min-height:0;margin:5px 0 0}
+ .collectionGrid{flex:1;min-height:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:12px;overflow:auto}.collectionHead{margin:0;padding:6px 0}.collectionHead h3{font-size:19px}.collectionCount{font-size:14px}.characterCard{display:flex;flex-direction:column;min-height:0;box-shadow:none}.characterArt{flex:1;min-height:0;aspect-ratio:auto}.characterArt img{object-fit:contain}.characterInfo{padding:10px}.characterInfo h3{font-size:16px}.cardLevel{font-size:13px}.collectionNote{margin:0}
+ .welcome{margin:0}.welcome h2{font-size:26px}.command{min-height:0;margin:0;padding:16px}.command h2{font-size:26px}.menuGrid{flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}.menu{min-height:0;padding:12px;justify-content:center}.menu strong{font-size:22px}.footerNote{margin:0}
+}
+@media (min-width:900px) and (min-height:480px) and (max-height:650px){
+ .cultivationContent{padding:12px}.cultivationContent h3{margin:2px 0 6px}.progressSummary{padding:8px;margin-bottom:6px}.progressSummary strong{font-size:26px}.progressBar{margin:4px 0}.characterStats .tierHint,.tierHint{font-size:11px;margin:3px 0}.statRow{min-height:29px;padding:3px 0}.cultivationActions{padding-top:5px;margin-top:auto;gap:6px}.cultivationActions button{min-height:36px;padding:6px}.cultivationNav small{display:none}.tierRow{min-height:28px;padding:4px 8px}.materials{padding:5px}
+}
 </style></head>
 <body><header><div><small class="eyebrow">BORDER DEFENSE / COMMAND NETWORK</small><h1>邊境防線</h1></div><div id="identity" class="identity" hidden><span>指揮官 <strong id="headerName"></strong></span><button id="logout" type="button">登出</button></div></header>
 <main>
@@ -69,7 +103,7 @@ body{overflow-x:hidden}main{min-width:0}input{font-size:16px}.characterInfo smal
 <p id="msg" class="statusLine" role="status" aria-live="polite"></p><p class="notice">本機測試帳號：資料僅存在目前瀏覽器，沒有伺服器身分驗證或跨裝置同步。請使用專用測試密碼，不要使用任何真實帳號的密碼。清除網站資料會刪除本機帳號。</p></section>
 <section id="lobby" class="lobbyShell" hidden><div class="welcome"><div><small class="eyebrow">COMMAND LOBBY</small><h2>指揮中心</h2><div class="accountId" id="accountId"></div></div><span class="muted">本機測試模式</span></div>
 <article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 五波防禦戰</p><a href="game.html" class="btn primary">進入作戰</a></div></article>
-<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.12</p></section>
+<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.13</p></section>
 <section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
 </main><div id="routeCurtain" aria-hidden="true"><div class="scan"></div><div class="routeLabel" id="routeLabel">COMMAND CENTER</div></div>
 <script>
