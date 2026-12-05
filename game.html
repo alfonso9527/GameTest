@@ -132,7 +132,8 @@ aside .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6
 }
 #seaStaffButton{width:100%;margin:5px 0;padding:9px 8px;border-color:#c5a460;color:#ffe2a1;background:linear-gradient(120deg,#443b29,#222b33);text-align:left;font-size:13px}
 #seaStaffButton:disabled{opacity:.55}#seaStaffButton[hidden]{display:none}
-</style><body><div id="gameApp"><header><div><small>TACTICAL DEFENSE / TD-01 · V7.25</small><small id="battleStatsStatus" style="margin-left:8px;color:#83dfcc" role="status">讀取培養資料中</small><h1>邊境防線</h1></div><div><a href="index.html" style="color:#9de6df;margin-right:12px">返回大廳</a><button id="full">全螢幕</button></div><div id="mobileTopControls" hidden></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div><div>部署 <b id="count">0/1</b></div></div><div class="layout"><section><div id="battleSlot"><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="cards"></div></section><aside id="battleAside"><small>戰術指揮</small><div class="controls" id="battleToolbar"><button id="start">開始作戰</button><button id="pause">暫停</button><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><button type="button" id="seaStaffButton" hidden>U · 定海一棒</button><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能<br>U：定海一棒（悟空）<br>I / O：保留<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main></div><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><button onclick="reset()">再次作戰</button></div></div>
+#seaArtPanel{font-size:11px;color:#a9bdca;margin:4px 0;padding:6px;border:1px solid #405769}#seaArtPanel[hidden]{display:none}#seaArtPanel label{display:block;margin-top:5px}#seaArtPanel input{width:100%;min-width:0;font-size:10px}#seaArtPanel summary{cursor:pointer;color:#e9c578}
+</style><body><div id="gameApp"><header><div><small>TACTICAL DEFENSE / TD-01 · V7.26</small><small id="battleStatsStatus" style="margin-left:8px;color:#83dfcc" role="status">讀取培養資料中</small><h1>邊境防線</h1></div><div><a href="index.html" style="color:#9de6df;margin-right:12px">返回大廳</a><button id="full">全螢幕</button></div><div id="mobileTopControls" hidden></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div><div>部署 <b id="count">0/1</b></div></div><div class="layout"><section><div id="battleSlot"><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="cards"></div></section><aside id="battleAside"><small>戰術指揮</small><div class="controls" id="battleToolbar"><button id="start">開始作戰</button><button id="pause">暫停</button><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><button type="button" id="seaStaffButton" hidden>U · 定海一棒</button><details id="seaArtPanel" hidden><summary>定海一棒素材預覽</summary><label>角色六幀<input id="seaCastFile" type="file" accept="image/*"></label><label>金箍棒八幀<input id="seaWeaponFile" type="file" accept="image/*"></label><small id="seaArtStatus" role="status"></small></details><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能<br>U：定海一棒（悟空）<br>I / O：保留<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main></div><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><button onclick="reset()">再次作戰</button></div></div>
 <div id="dragGhost"></div><script src="cultivation-stats.js?v=1"></script><script>const portraits=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2Q2YTY1ZiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNkNmE2NWYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNkOWM0YTQiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNkOWM0YTQiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTcgMjdMMjMgMTIgMjggMzAiIGZpbGw9IiNkOWM0YTQiLz48cGF0aCBkPSJNMjkgNTBMMzkgNDlNNDkgNDlMNTkgNTAiIHN0cm9rZT0iIzM1MzM0MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjM1IiBjeT0iNTQiIHJ4PSIzIiByeT0iNCIgZmlsbD0iI2Q2YTY1ZiIvPjxlbGxpcHNlIGN4PSI1NCIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiNkNmE2NWYiLz48cGF0aCBkPSJNNDAgNjVRNDQgNjcgNDggNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ExNmU2YSIvPjxwYXRoIGQ9Ik0yNyA3Nkw0NCA5MCA2MSA3NiA2OSAxMDVIMTlaIiBmaWxsPSIjZDZhNjVmIi8+PHBhdGggZD0iTTQ0IDkwVjEwNU0yNyA3NkwxOSAxMDVNNjEgNzZMNjkgMTA1IiBzdHJva2U9IiMyNDMyNDQiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iIzc1OWVkNiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiM3NTllZDYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiMzNDQ2NWQiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiMzNDQ2NWQiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTQgMzRWMTdINzBWMzQiIGZpbGw9IiM1MjY3ODMiIHN0cm9rZT0iI2E5YzZlNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiM3NTllZDYiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjNzU5ZWQ2Ii8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iIzc1OWVkNiIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iIzY4Y2JiMCIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiM2OGNiYjAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNlN2U5ZGMiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNlN2U5ZGMiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTggMzFMMjQgNyAzNyAyM001OCAyNEw3MiA4IDczIDM1IiBmaWxsPSIjZTdlOWRjIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiM2OGNiYjAiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjNjhjYmIwIi8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iIzY4Y2JiMCIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2FkODlkZiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNhZDg5ZGYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiM2NTUxOGUiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiM2NTUxOGUiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTQgMzBMNDMgNCA3NSAzMFoiIGZpbGw9IiMzNDI5NDQiIHN0cm9rZT0iI2FkODlkZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiNhZDg5ZGYiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjYWQ4OWRmIi8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iI2FkODlkZiIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2U2OGZhNiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNlNjhmYTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNjODkxYTIiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNjODkxYTIiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMzQgMTdINTRWMjlIMzRaIiBmaWxsPSIjZjNlOGU1Ii8+PHBhdGggZD0iTTQ0IDE5VjI3TTQwIDIzSDQ4IiBzdHJva2U9IiNlNjhmYTYiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yOSA1MEwzOSA0OU00OSA0OUw1OSA1MCIgc3Ryb2tlPSIjMzUzMzQyIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMzUiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjZTY4ZmE2Ii8+PGVsbGlwc2UgY3g9IjU0IiBjeT0iNTQiIHJ4PSIzIiByeT0iNCIgZmlsbD0iI2U2OGZhNiIvPjxwYXRoIGQ9Ik00MCA2NVE0NCA2NyA0OCA2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTE2ZTZhIi8+PHBhdGggZD0iTTI3IDc2TDQ0IDkwIDYxIDc2IDY5IDEwNUgxOVoiIGZpbGw9IiNlNjhmYTYiLz48cGF0aCBkPSJNNDQgOTBWMTA1TTI3IDc2TDE5IDEwNU02MSA3Nkw2OSAxMDUiIHN0cm9rZT0iIzI0MzI0NCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+","assets/characters/sun_wukong_great_sage/portrait.webp"],callSigns=["曙光", "壁壘", "青羽", "星紋", "白鈴","齊天大聖孫悟空"],hairColors=["#d9c4a4", "#34465d", "#e7e9dc", "#65518e", "#c891a2","#967347"];
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),W=90,H=90;
 const path=[[0,2],[1,2],[2,2],[3,2],[3,3],[4,3],[5,3],[6,3],[6,2],[7,2],[8,2],[9,2]],ground=new Set(path.map(p=>p.join(','))),high=new Set();
@@ -169,7 +170,7 @@ function message(s){$('status').textContent=s}
 function reset(){syncBattleStats();roster=types.map((t,i)=>({i,hp:t.hp,dir:0,dx:1,dy:0,cd:0,skillCd:0,seaStaffCd:0,dodgeCd:0,dodge:0,shield:0,anim:-10,walk:0}));hero=null;enemies=[];fx=[];queue=[];staffCast=null;seaStaffCast=null;wave=0;life=5;kills=0;phase=paused=ended=false;clock=spawn=nextWave=0;ultimateUsed=false;drag=hover=null;speed=1;keys.clear();selectedUnit=null;clearTouchControls();$('dragGhost').style.display='none';$('overlay').style.display='none';$('pause').textContent='暫停';$('speed').textContent='1×';message(battleStatsNotice||'拖曳一名角色至戰場，再開始作戰。');ui()}
 function cardVisible(i){return (phase&&mobileBattle.matches)||hero?.i!==i}
 function timeScale(){return (drag||selectedUnit!==null)?BULLET_TIME:speed}
-function ui(){ const placing=!!drag||selectedUnit!==null;syncMobileLayout(placing);$('battle').classList.toggle('bulletTime',placing);$('bulletNotice').hidden=!placing;$('cancelPlacement').hidden=selectedUnit===null;$('touchAttack').disabled=!hero||!phase||paused||ended;$('touchSkill').disabled=!hero||!phase||paused||ended||hero.skillCd>0;$('touchUltimate').disabled=!hero||!phase||paused||ended||ultimateUsed;$('touchDodge').disabled=!hero||paused||ended||hero.dodgeCd>0||staffActive(hero); $('life').textContent=life;$('wave').textContent=wave+'/5';$('kills').textContent=kills;$('count').textContent=hero?'1/1':'0/1';$('hp').textContent=hero?Math.ceil(hero.hp)+' / '+types[hero.i].hp:'—';$('start').disabled=phase||!hero||ended;$('pause').disabled=!phase||ended;$('mode').textContent=hero?callSigns[hero.i]+' · Lv.'+types[hero.i].level+' · '+types[hero.i].name:'未部署';$('info').textContent=hero?'攻擊力 '+types[hero.i].atk+'｜J 普攻 '+(hero.cd>0?hero.cd.toFixed(1)+'s':'就緒')+'｜K '+(hero.skillCd>0?hero.skillCd.toFixed(1)+'s':'就緒')+'｜L '+(ultimateUsed?'已使用':'可用'):'場上僅能有一名角色';updateSeaStaffUI();$('dodgeState').textContent=hero&&hero.dodgeCd>0?hero.dodgeCd.toFixed(1)+'s':'就緒';$('retreat').disabled=!hero||phase;$('mobileRetreat').disabled=!hero||phase; if(!drag){const html=types.map((t,i)=>!cardVisible(i)?'':'<button class="unit '+(hero?.i===i?'active':selectedUnit===i?'selected':'')+'" style="--c:'+t.color+'" data-unit="'+i+'" aria-label="'+callSigns[i]+'" title="'+callSigns[i]+' · Lv.'+t.level+' · 攻擊力 '+t.atk+'" '+(hero?.i===i||roster[i].hp<=0||ended?'disabled':'')+'><img draggable="false" class="portrait" src="'+portraits[i]+'" alt=""><strong>'+callSigns[i]+' · Lv.'+t.level+'</strong><span>K '+t.skill+'</span><span>HP '+Math.max(0,Math.ceil(roster[i].hp))+' / '+t.hp+' · ATK '+t.atk+'</span><span class="cardHp"><i style="width:'+Math.max(0,Math.min(100,roster[i].hp/t.hp*100))+'%"></i></span><span>'+(hero?.i===i?'作戰中':roster[i].hp<=0?'無法出戰':'拖曳上場')+'</span></button>').join('');if($('cards').dataset.html!==html){$('cards').innerHTML=html;$('cards').dataset.html=html}}}
+function ui(){ const placing=!!drag||selectedUnit!==null;syncMobileLayout(placing);$('battle').classList.toggle('bulletTime',placing);$('bulletNotice').hidden=!placing;$('cancelPlacement').hidden=selectedUnit===null;$('touchAttack').disabled=!hero||!phase||paused||ended;$('touchSkill').disabled=!hero||!phase||paused||ended||hero.skillCd>0;$('touchUltimate').disabled=!hero||!phase||paused||ended||ultimateUsed;$('touchDodge').disabled=!hero||paused||ended||hero.dodgeCd>0||staffActive(hero)||seaStaffActive(hero); $('life').textContent=life;$('wave').textContent=wave+'/5';$('kills').textContent=kills;$('count').textContent=hero?'1/1':'0/1';$('hp').textContent=hero?Math.ceil(hero.hp)+' / '+types[hero.i].hp:'—';$('start').disabled=phase||!hero||ended;$('pause').disabled=!phase||ended;$('mode').textContent=hero?callSigns[hero.i]+' · Lv.'+types[hero.i].level+' · '+types[hero.i].name:'未部署';$('info').textContent=hero?'攻擊力 '+types[hero.i].atk+'｜J 普攻 '+(hero.cd>0?hero.cd.toFixed(1)+'s':'就緒')+'｜K '+(hero.skillCd>0?hero.skillCd.toFixed(1)+'s':'就緒')+'｜L '+(ultimateUsed?'已使用':'可用'):'場上僅能有一名角色';updateSeaStaffUI();$('dodgeState').textContent=hero&&hero.dodgeCd>0?hero.dodgeCd.toFixed(1)+'s':'就緒';$('retreat').disabled=!hero||phase;$('mobileRetreat').disabled=!hero||phase; if(!drag){const html=types.map((t,i)=>!cardVisible(i)?'':'<button class="unit '+(hero?.i===i?'active':selectedUnit===i?'selected':'')+'" style="--c:'+t.color+'" data-unit="'+i+'" aria-label="'+callSigns[i]+'" title="'+callSigns[i]+' · Lv.'+t.level+' · 攻擊力 '+t.atk+'" '+(hero?.i===i||roster[i].hp<=0||ended?'disabled':'')+'><img draggable="false" class="portrait" src="'+portraits[i]+'" alt=""><strong>'+callSigns[i]+' · Lv.'+t.level+'</strong><span>K '+t.skill+'</span><span>HP '+Math.max(0,Math.ceil(roster[i].hp))+' / '+t.hp+' · ATK '+t.atk+'</span><span class="cardHp"><i style="width:'+Math.max(0,Math.min(100,roster[i].hp/t.hp*100))+'%"></i></span><span>'+(hero?.i===i?'作戰中':roster[i].hp<=0?'無法出戰':'拖曳上場')+'</span></button>').join('');if($('cards').dataset.html!==html){$('cards').innerHTML=html;$('cards').dataset.html=html}}}
 function point(e){const r=cv.getBoundingClientRect(),w=cv.clientWidth||r.width,h=cv.clientHeight||r.height;return {x:(e.clientX-r.left-cv.clientLeft)*900/w,y:(e.clientY-r.top-cv.clientTop)*540/h}}
 const PLAYER_RADIUS=22;
 const ENEMY_RADIUS=22;
@@ -269,60 +270,90 @@ function drawStaff(){
 }
 
 
-/* U: 定海一棒 — independent cooldown, one impact per cast, entire battlefield. */
-const SEA_STAFF_COOLDOWN=12,SEA_STAFF_DAMAGE=10,SEA_STAFF_IMPACT=.65,SEA_STAFF_END=1.55;
+
+/* U: 定海一棒 — character/weapon sheets use independently anchored frames. */
+const SEA_STAFF_COOLDOWN=12,SEA_STAFF_DAMAGE=10,SEA_STAFF_RELEASE=.40,SEA_STAFF_IMPACT=.95,SEA_STAFF_RETURN=1.95,SEA_STAFF_CATCH=2.40,SEA_STAFF_END=2.60;
+const SEA_CAST_FRAMES=[[0,250,151,245],[250,500,388,245],[500,786,632,245],[786,1025,917,245],[1025,1285,1165,245],[1285,1536,1422,245]];
+const SEA_WEAPON_FRAMES=[[0,190,95,246],[190,350,270,246],[350,536,446,244],[536,730,632,219],[730,986,862,342],[986,1190,1083,342],[1190,1340,1260,260],[1340,1536,1440,244]];
+const seaArt={cast:null,weapon:null},seaArtSource={cast:'未載入',weapon:'未載入'};
+function seaArtStatus(){const el=$('seaArtStatus');if(el)el.textContent='角色：'+seaArtSource.cast+'｜棍子：'+seaArtSource.weapon}
+function keySeaArt(img,kind){
+ if(img.naturalWidth!==1536||img.naturalHeight!==512)throw Error('原圖須為 1536 × 512');
+ const canvas=document.createElement('canvas');canvas.width=1536;canvas.height=512;const c=canvas.getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0);const data=c.getImageData(0,0,1536,512),p=data.data;
+ if(kind==='cast'){
+  // Flood only the dark exterior so enclosed dark costume details stay opaque.
+  const w=1536,h=512,n=w*h,seen=new Uint8Array(n),queue=new Int32Array(n);let read=0,write=0;
+  function add(i){if(i<0||i>=n||seen[i])return;seen[i]=1;const j=i*4;if(Math.max(p[j],p[j+1],p[j+2])<=23)queue[write++]=i;else seen[i]=2}
+  for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+  while(read<write){const i=queue[read++],x=i%w; p[i*4+3]=0;if(x>0)add(i-1);if(x<w-1)add(i+1);add(i-w);add(i+w)}
+ }else{
+  // Soft key for golden trails and dust; avoid a black rectangle behind the effect.
+  for(let i=0;i<p.length;i+=4){const m=Math.max(p[i],p[i+1],p[i+2]),a=clamp((m-5)/42,0,1);p[i+3]=Math.round(a*255);if(a>0&&a<1){for(let k=0;k<3;k++)p[i+k]=Math.min(255,Math.round(Math.max(0,p[i+k]-5)/a))}}
+ }
+ c.putImageData(data,0,0);return canvas;
+}
+function loadSeaArt(kind,url,label,local=false){
+ const img=new Image();
+ img.onload=()=>{try{if(!local&&seaArtSource[kind]==='本機素材')return;seaArt[kind]=keySeaArt(img,kind);seaArtSource[kind]=label;seaArtStatus()}catch(err){if(!seaArt[kind])seaArtSource[kind]='尺寸或格式不符';seaArtStatus()}finally{if(local)URL.revokeObjectURL(url)}};
+ img.onerror=()=>{if(!seaArt[kind])seaArtSource[kind]='未載入（使用暫用特效）';seaArtStatus();if(local)URL.revokeObjectURL(url)};
+ img.src=url;
+}
+function initSeaArt(){
+ for(const [kind,id,name] of [['cast','seaCastFile','sea_cast.webp'],['weapon','seaWeaponFile','sea_staff.webp']]){
+  $(id).addEventListener('change',e=>{const f=e.target.files?.[0];if(f)loadSeaArt(kind,URL.createObjectURL(f),'本機素材',true)});
+  loadSeaArt(kind,'assets/characters/sun_wukong_great_sage/'+name,'正式素材');
+ }
+ seaArtStatus();
+}
+function seaStaffActive(u){return !!seaStaffCast&&seaStaffCast.owner===u&&clock-seaStaffCast.start<SEA_STAFF_END}
 function startSeaStaff(u){
  if(!u||u.i!==5||u.seaStaffCd>0||seaStaffCast)return false;
  u.seaStaffCd=SEA_STAFF_COOLDOWN;u.anim=clock;
- seaStaffCast={start:clock,damage:types[u.i].atk*SEA_STAFF_DAMAGE,hit:false};
+ seaStaffCast={owner:u,facing:staffFacing(u),start:clock,damage:types[u.i].atk*SEA_STAFF_DAMAGE,hit:false,released:false,ox:u.x,oy:u.y};
  message('定海一棒：金箍棒即將降臨戰場中央');return true;
 }
 function updateSeaStaff(){
- const c=seaStaffCast;if(!c)return;
- const t=clock-c.start;
+ const c=seaStaffCast;if(!c)return;const t=clock-c.start;
+ if(!c.released&&t+1e-8>=SEA_STAFF_RELEASE){c.released=true;c.ox=c.owner.x+c.facing*18;c.oy=c.owner.y-3}
  if(!c.hit&&t+1e-8>=SEA_STAFF_IMPACT){
   c.hit=true;let count=0;
   for(const e of enemies){if(e.hp<=0)continue;e.hp-=c.damage;count++;const [x,y]=pos(e);burst(x,y,'#ffda83',45)}
   message('定海一棒：全場命中 '+count+' 名敵人 · '+Math.round(c.damage)+' 傷害');
  }
- if(t>=SEA_STAFF_END)seaStaffCast=null;
+ if(t+1e-8>=SEA_STAFF_END)seaStaffCast=null;
 }
 function updateSeaStaffUI(){
- const button=$('seaStaffButton'),u=hero;button.hidden=!u||u.i!==5;
+ const button=$('seaStaffButton'),u=hero;button.hidden=!u||u.i!==5;$('seaArtPanel').hidden=button.hidden;
  if(button.hidden)return;
  const cd=u.seaStaffCd||0;button.disabled=!phase||paused||ended||cd>0||u.dodge>0||staffActive(u)||!!seaStaffCast;
  button.textContent='U · 定海一棒　'+(cd>0?cd.toFixed(1)+'s':'就緒');
 }
+function seaCastFrame(t){return t<.12?0:t<.28?1:t<SEA_STAFF_RELEASE?2:t<SEA_STAFF_CATCH?3:t<2.51?4:5}
+function seaWeaponPose(t,c,x,y){
+ if(t<SEA_STAFF_RELEASE||t>=SEA_STAFF_CATCH)return null;
+ if(t<SEA_STAFF_IMPACT){const p=clamp((t-SEA_STAFF_RELEASE)/(SEA_STAFF_IMPACT-SEA_STAFF_RELEASE),0,1);
+ return {frame:Math.min(3,Math.floor(p*4)),x:c.ox+(x-c.ox)*p,y:c.oy+(y-250-c.oy)*p-100*Math.sin(Math.PI*p),scale:.35+1.65*p,length:58+482*p,angle:-.2-p*1.37,ground:false}}
+ if(t<SEA_STAFF_RETURN)return {frame:t-SEA_STAFF_IMPACT<.16?4:5,x,y,scale:2,length:540,angle:-Math.PI/2,ground:true};
+ const p=clamp((t-SEA_STAFF_RETURN)/(SEA_STAFF_CATCH-SEA_STAFF_RETURN),0,1),handX=c.owner.x+c.facing*18,handY=c.owner.y-3;
+ return {frame:p<.48?6:7,x:x+(handX-x)*p,y:y-250+(handY-(y-250))*p-55*Math.sin(Math.PI*p),scale:2-1.65*p,length:540-482*p,angle:-Math.PI/2+1.3*p,ground:false};
+}
+function drawSeaFrame(canvas,rect,x,y,scale,facing=1){
+ const [left,right,ax,ay]=rect;ctx.save();ctx.translate(x,y);ctx.scale(scale*facing,scale);ctx.imageSmoothingEnabled=true;ctx.drawImage(canvas,left,0,right-left,512,left-ax,-ay,right-left,512);ctx.restore();
+}
+function drawSeaCastSprite(u,x,y,scale){
+ if(!seaArt.cast||!seaStaffActive(u))return false;
+ drawSeaFrame(seaArt.cast,SEA_CAST_FRAMES[seaCastFrame(clock-seaStaffCast.start)],x,y,.29*scale,seaStaffCast.facing);return true;
+}
 function drawSeaStaff(){
  const c=seaStaffCast;if(!c)return;
- const t=clock-c.start,x=cv.width/2,y=cv.height/2;
+ const t=clock-c.start,x=cv.width/2,y=cv.height/2,pose=seaWeaponPose(t,c,x,y);
  ctx.save();
- if(t<SEA_STAFF_IMPACT){
-  const p=clamp(t/SEA_STAFF_IMPACT,0,1);
-  ctx.strokeStyle='#e9bd57';ctx.lineWidth=2;ctx.globalAlpha=.4+p*.5;
-  ctx.beginPath();ctx.ellipse(x,y,42+p*26,19+p*12,0,0,Math.PI*2);ctx.stroke();
-  ctx.beginPath();ctx.ellipse(x,y,24,11,0,0,Math.PI*2);ctx.stroke();
-  ctx.globalAlpha=1;
+ if(t<SEA_STAFF_IMPACT){const p=clamp(t/SEA_STAFF_IMPACT,0,1);ctx.strokeStyle='#e9bd57';ctx.lineWidth=2;ctx.globalAlpha=.4+p*.5;ctx.beginPath();ctx.ellipse(x,y,42+p*26,19+p*12,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
+ if(t>=SEA_STAFF_IMPACT&&t<SEA_STAFF_IMPACT+.75){const p=(t-SEA_STAFF_IMPACT)/.75,r=Math.hypot(cv.width/2,cv.height/2)*p;ctx.save();ctx.globalAlpha=(1-p)*.65;ctx.strokeStyle='#ffd98e';ctx.shadowColor='#ffb84f';ctx.shadowBlur=15;ctx.lineWidth=4+12*(1-p);ctx.beginPath();ctx.arc(x,y,Math.max(1,r),0,Math.PI*2);ctx.stroke();ctx.restore()}
+ if(pose){
+  if(seaArt.weapon)drawSeaFrame(seaArt.weapon,SEA_WEAPON_FRAMES[pose.frame],pose.x,pose.y,pose.scale);
+  else{ctx.save();ctx.translate(pose.x,pose.ground?pose.y-pose.length/2:pose.y);ctx.rotate(pose.angle);const len=pose.length,w=Math.max(6,len*.074);const grad=ctx.createLinearGradient(0,-w/2,0,w/2);grad.addColorStop(0,'#74431f');grad.addColorStop(.5,'#fff1ac');grad.addColorStop(1,'#67421e');ctx.fillStyle=grad;ctx.shadowColor='#ffba50';ctx.shadowBlur=15;ctx.fillRect(-len/2,-w/2,len,w);ctx.shadowBlur=0;ctx.fillStyle='#e9bd57';const band=Math.min(54,len*.12);ctx.fillRect(-len/2,-w*.65,band,w*1.3);ctx.fillRect(len/2-band,-w*.65,band,w*1.3);ctx.restore()}
  }
- const impacted=t>=SEA_STAFF_IMPACT,after=Math.max(0,t-SEA_STAFF_IMPACT),fade=impacted?clamp(1-after/(SEA_STAFF_END-SEA_STAFF_IMPACT),0,1):1;
- if(impacted){
-  const p=clamp(after/.75,0,1),radius=Math.hypot(cv.width/2,cv.height/2)*p;
-  ctx.save();ctx.globalAlpha=fade*.65;ctx.strokeStyle='#ffd98e';ctx.shadowColor='#ffb84f';ctx.shadowBlur=15;ctx.lineWidth=4+12*(1-p);
-  ctx.beginPath();ctx.arc(x,y,Math.max(1,radius),0,Math.PI*2);ctx.stroke();
-  ctx.globalAlpha=fade*.28;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,Math.max(1,radius*.85),0,Math.PI*2);ctx.stroke();ctx.restore();
-  ctx.save();ctx.globalAlpha=fade*.65;ctx.fillStyle='#fff0ae';ctx.shadowColor='#ffc45b';ctx.shadowBlur=16;
-  for(let j=0;j<12;j++){const angle=j*Math.PI/6,r=20+after*155;ctx.beginPath();ctx.moveTo(x+Math.cos(angle)*r,y+Math.sin(angle)*r*.45);ctx.lineTo(x+Math.cos(angle)*(r+22*fade),y+Math.sin(angle)*(r+22*fade)*.45);ctx.strokeStyle='#ffda89';ctx.lineWidth=2;ctx.stroke()}ctx.restore();
- }
- // Vertical golden-banded staff; its bottom lands exactly at map centre.
- const p=clamp(t/SEA_STAFF_IMPACT,0,1),bottom=impacted?y:y-(cv.height*.9)*(1-p*p*p);
- const length=cv.height,width=40,top=bottom-length;
- ctx.globalAlpha=fade;ctx.shadowColor='#ffba50';ctx.shadowBlur=20;
- const shaft=ctx.createLinearGradient(x-width/2,0,x+width/2,0);
- shaft.addColorStop(0,'#74431f');shaft.addColorStop(.23,'#c2873e');shaft.addColorStop(.48,'#fff1ac');shaft.addColorStop(.66,'#c7984c');shaft.addColorStop(1,'#67421e');
- ctx.fillStyle=shaft;ctx.fillRect(x-width/2,top,width,length);ctx.shadowBlur=0;
- const band=ctx.createLinearGradient(x-width*.65,0,x+width*.65,0);
- band.addColorStop(0,'#a4692a');band.addColorStop(.5,'#fff0a0');band.addColorStop(1,'#b77b2d');
- for(const y0 of [top,bottom-54]){ctx.fillStyle=band;ctx.fillRect(x-width*.65,y0,width*1.3,54);ctx.strokeStyle='#fff1bd';ctx.lineWidth=1.5;for(let k=6;k<54;k+=14){ctx.beginPath();ctx.moveTo(x-width*.65,y0+k);ctx.lineTo(x+width*.65,y0+k);ctx.stroke()}}
  ctx.restore();
 }
 
@@ -378,12 +409,12 @@ function drawWukongNormalArea(){
  ctx.restore();
 }
 
-function attack(kind){if(!hero||!phase||paused||ended||hero.dodge>0)return;const u=hero,t=types[u.i];if(staffActive(u))return;if(kind==='J'){if(u.cd>0)return;u.cd=t.rate;u.anim=clock;if(u.i===5){wukongNormalHit(u,t.atk)}else{hit(t.range,t.atk,true);burst(u.x+u.dx*Math.min(t.range*.65,120),u.y+u.dy*Math.min(t.range*.65,120),t.color,Math.min(t.range*.6,100));}}
+function attack(kind){if(!hero||!phase||paused||ended||hero.dodge>0)return;const u=hero,t=types[u.i];if(staffActive(u)||seaStaffActive(u))return;if(kind==='J'){if(u.cd>0)return;u.cd=t.rate;u.anim=clock;if(u.i===5){wukongNormalHit(u,t.atk)}else{hit(t.range,t.atk,true);burst(u.x+u.dx*Math.min(t.range*.65,120),u.y+u.dy*Math.min(t.range*.65,120),t.color,Math.min(t.range*.6,100));}}
 else if(kind==='K'){if(u.skillCd>0)return;if(u.i===5){startStaff(u);return}u.skillCd=6;u.anim=clock;if(u.i===4){u.hp=Math.min(t.hp,u.hp+450);burst(u.x,u.y,t.color,65)}else{if(u.i===1)u.shield=3;hit(u.i===2?360:u.i===5?200:175,t.atk*2.4,u.i===2);burst(u.x,u.y,t.color,110)}message(t.skill+' 已使用')}
 else if(kind==='U'&&u.i===5){startSeaStaff(u)}
 else if(kind==='L'&&!ultimateUsed){ultimateUsed=true;u.anim=clock;hit(260,t.atk*5,false);burst(u.x,u.y,'#ffe18b',260);message('單場限定技能已使用')}
 }
-function dodge(){if(!hero||paused||ended||hero.dodgeCd>0||staffActive(hero))return;const v=moveVector();if(v[0]||v[1])face(...v);hero.dodge=.18;hero.dodgeAnim=clock;hero.dodgeCd=1.2;burst(hero.x,hero.y,'#9ae9ff',35)}
+function dodge(){if(!hero||paused||ended||hero.dodgeCd>0||staffActive(hero)||seaStaffActive(hero))return;const v=moveVector();if(v[0]||v[1])face(...v);hero.dodge=.18;hero.dodgeAnim=clock;hero.dodgeCd=1.2;burst(hero.x,hero.y,'#9ae9ff',35)}
 const controls=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','KeyJ','KeyK','KeyL','KeyU','KeyI','KeyO','Space']);
 window.addEventListener('keydown',e=>{if(!controls.has(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();keys.add(e.code);if(e.repeat)return;if(e.code==='Space'&&phase&&!ended)$('pause').click();if(e.code.startsWith('Shift'))dodge();if(['KeyJ','KeyK','KeyL','KeyU'].includes(e.code))attack(e.code.slice(3))});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{if(document.hidden)keys.clear()});
 $('start').onclick=()=>{if(hero&&!phase&&!ended){phase=true;beginWave();ui()}};
@@ -406,7 +437,7 @@ const WUKONG_ANIMATIONS={walk:{frames:6,fps:12,loop:true},attack:{frames:6,fps:2
 for(const [name,a] of Object.entries(WUKONG_ANIMATIONS)){a.image=new Image();a.image.src=WUKONG_SPRITE_DIR+name+'.png';}
 function spriteFrame(a,elapsed){const n=Math.max(0,Math.floor(elapsed*a.fps));return a.loop?n%a.frames:Math.min(n,a.frames-1)}
 function wukongPose(u,now){if(staffActive(u))return ['skill',staffPoseElapsed(now-staffCast.start)];const dodgeElapsed=now-(u.dodgeAnim??-100),attackElapsed=now-u.anim;if(dodgeElapsed>=0&&dodgeElapsed<6/18)return ['dodge',dodgeElapsed];if(attackElapsed>=0&&attackElapsed<6/24)return ['attack',attackElapsed];return ['walk',u.walk?Math.max(0,now-(u.walkStart??now)):0]}
-function drawWukongSprite(x,y,angle,u,scale){const [name,elapsed]=u?wukongPose(u,clock):['walk',0],a=WUKONG_ANIMATIONS[name],img=a.image,size=a.size||64;if(!img.complete||img.naturalWidth!==a.frames*size||img.naturalHeight!==size)return false;ctx.save();ctx.translate(Math.round(x),Math.round(y));// Upright high-angle artwork: mirror horizontally, never rotate the image.
+function drawWukongSprite(x,y,angle,u,scale){if(u&&drawSeaCastSprite(u,x,y,scale))return true;const [name,elapsed]=u?wukongPose(u,clock):['walk',0],a=WUKONG_ANIMATIONS[name],img=a.image,size=a.size||64;if(!img.complete||img.naturalWidth!==a.frames*size||img.naturalHeight!==size)return false;ctx.save();ctx.translate(Math.round(x),Math.round(y));// Upright high-angle artwork: mirror horizontally, never rotate the image.
  const facing=u?(name==='skill'?staffCast.facing:(u.spriteFacing??(u.dx<0?-1:1))):(Math.cos(angle)<0?-1:1);ctx.scale(scale*facing,scale);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,spriteFrame(a,elapsed)*size,0,size,size,-32,-32,64,64);ctx.restore();return true}
 
 function actor(i,x,y,angle,attack=0,walk=0,enemy=false,buff=false,scale=1,unit=null){
@@ -495,5 +526,5 @@ function fitBattle(){const slot=$('battleSlot'),battle=$('battle'),w=slot.client
 if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(fitBattle);observer.observe($('battleSlot'))}
 window.addEventListener('resize',fitBattle);window.visualViewport?.addEventListener('resize',fitBattle);document.addEventListener('fullscreenchange',fitBattle);fitBattle();
 
-let last=performance.now();function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused&&!ended)tick(dt*timeScale());draw();refresh+=dt;if(refresh>.15){ui();refresh=0}requestAnimationFrame(loop)}reset();requestAnimationFrame(loop);
+let last=performance.now();function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused&&!ended)tick(dt*timeScale());draw();refresh+=dt;if(refresh>.15){ui();refresh=0}requestAnimationFrame(loop)}initSeaArt();reset();requestAnimationFrame(loop);
 </script></body></html>
