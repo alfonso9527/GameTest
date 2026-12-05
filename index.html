@@ -369,7 +369,7 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 .recruitResult .rarityCanvas{display:block;width:min(85%,calc(max(0px,100cqh - 50px) * 225 / 320));height:auto;max-height:100%;flex:none;overflow:visible}
 .recruitResultText{flex:none;margin:0;color:#dcebf3;font-size:13px;text-align:center;line-height:1.3}
 .recruitPool{min-height:0;min-width:0;overflow-y:auto;padding:8px;border:1px solid #456071;background:#111d28}
-.recruitPool h4{font-size:14px;margin:0 0 8px}.recruitRateRow{display:grid;grid-template-columns:1fr 58px 90px;gap:8px;align-items:center;padding:9px 4px;border-top:1px solid #304653;font-size:12px;color:#a7becb}.recruitRateRow span:nth-child(2){text-align:right;color:#e2eaf0;font-variant-numeric:tabular-nums}.recruitRateRow span:last-child{text-align:right}
+.recruitPool h4{font-size:14px;margin:0 0 8px}.recruitRateRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,auto) minmax(78px,auto);gap:8px;align-items:center;padding:9px 4px;border-top:1px solid #304653;font-size:12px;color:#a7becb}.recruitRateRow span:nth-child(2){text-align:right;color:#e2eaf0;font-variant-numeric:tabular-nums}.recruitRateRow span:last-child{text-align:right}
 .recruitPoolGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,100px));gap:8px;align-items:start}
 .recruitPoolItem{min-width:0;text-align:center;font-size:10px;color:#a7becb}
 .recruitPoolItem .rarityCanvas{width:100%;height:auto;display:block;overflow:visible}.recruitPoolItem.claimed .rarityCanvas{opacity:.42}
@@ -383,7 +383,7 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 <p id="msg" class="statusLine" role="status" aria-live="polite"></p><p class="notice">本機測試帳號：資料僅存在目前瀏覽器，沒有伺服器身分驗證或跨裝置同步。請使用專用測試密碼，不要使用任何真實帳號的密碼。清除網站資料會刪除本機帳號。</p></section>
 <section id="lobby" class="lobbyShell" hidden><div class="welcome"><div><small class="eyebrow">COMMAND LOBBY</small><h2>指揮中心</h2><div class="accountId" id="accountId"></div></div><span class="muted">本機測試模式</span></div>
 <article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 五波防禦戰</p><a href="game.html?v=7.39" class="btn primary">進入作戰</a></div></article>
-<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.50</p></section>
+<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.51</p></section>
 <section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><div id="cultivationFitViewport"><div id="cultivationFitInner"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div></div></div><div id="recruitPanel" hidden></div><div id="squadPanel" hidden></div><div id="traitWorkshop" hidden></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
 </main><div id="routeCurtain" aria-hidden="true"><div class="scan"></div><div class="routeLabel" id="routeLabel">COMMAND CENTER</div></div>
 <script src="cultivation-stats.js?v=1"></script><script>
@@ -509,16 +509,27 @@ function renderSquad(user,selected=null,notice=''){
 }
 
 
-// Unlimited free development test draws; empty rarity tiers are not redistributed.
-const RECRUIT_RATES=Object.freeze([{key:'N',rate:60},{key:'R',rate:20},{key:'SR',rate:15},{key:'SSR',rate:4},{key:'MY',rate:1}]);
-function recruitRarity(value){
+// Free development test only. Base rarity rates remain fixed; unimplemented tiers merge downward.
+const RECRUIT_RATES=Object.freeze([{key:'N',rate:60},{key:'R',rate:20},{key:'SR',rate:15},{key:'SSR',rate:4},{key:'MY',rate:1}].map(Object.freeze));
+function effectiveRecruitRates(catalog=CHARACTER_CATALOG){
+ const rows=RECRUIT_RATES.map(({key,rate})=>({key,baseRate:rate,rate:0,count:catalog.filter(c=>c.rarity===key).length,mergedInto:null}));
+ // The lowest tier must contain a character so every draw can resolve downward.
+ if(!rows[0].count)throw Error('一般階級尚無角色，無法建立向下合併卡池');
+ for(let i=0;i<rows.length;i++){
+  let j=i;while(j>0&&!rows[j].count)j--;
+  rows[j].rate+=rows[i].baseRate;
+  if(j!==i)rows[i].mergedInto=rows[j].key;
+ }
+ return rows;
+}
+function recruitRarity(value,rates=effectiveRecruitRates()){
  const roll=Math.max(0,Math.min(99.99999999999999,value*100));let threshold=0;
- for(const row of RECRUIT_RATES){threshold+=row.rate;if(roll<threshold)return row.key}
- return 'MY';
+ for(const row of rates){threshold+=row.rate;if(row.rate>0&&roll<threshold)return row.key}
+ return [...rates].reverse().find(row=>row.rate>0).key;
 }
 function applyRecruitTest(p,owned,random=Math.random,catalog=CHARACTER_CATALOG){
- const rarity=recruitRarity(random()),pool=catalog.filter(c=>c.rarity===rarity);
- if(!pool.length)return {rarity,id:null,duplicate:false,owned:[...owned]};
+ const rates=effectiveRecruitRates(catalog),rarity=recruitRarity(random(),rates),pool=catalog.filter(c=>c.rarity===rarity);
+ if(!pool.length)throw Error('卡池配置錯誤');
  const id=pool[Math.min(pool.length-1,Math.max(0,Math.floor(random()*pool.length)))].id,duplicate=owned.includes(id);
  if(duplicate){
   const state=additionalState(p,id);
@@ -529,7 +540,6 @@ function applyRecruitTest(p,owned,random=Math.random,catalog=CHARACTER_CATALOG){
 }
 function claimRecruitTest(user){
  const owned=ownedCharacters(user),p=loadProgress(user),result=applyRecruitTest(p,owned);
- if(!result.id)return result;
  const progressKey=PROGRESS_PREFIX+user.id,collectionKey=COLLECTION_PREFIX+user.id;
  const old=localStorage.getItem(collectionKey);
  try{if(!result.duplicate)localStorage.setItem(collectionKey,JSON.stringify(result.owned));localStorage.setItem(progressKey,JSON.stringify(p))}
@@ -542,24 +552,22 @@ function renderRecruit(user,result=null,status=''){
  const E=(tag,cls='',label='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=label;return el};
  try{loadProgress(user)}catch(e){root.append(E('p','recruitStatus','招募資料讀取失敗：'+e.message));return}
  const catalog=Object.fromEntries(CHARACTER_CATALOG.map(c=>[c.id,c]));
- const header=E('div','recruitHeader'),heading=E('div');heading.append(E('h3','','角色招募 · 測試卡池'),E('p','recruitHint','免費測試，不限抽取次數。每次獨立依五階機率判定；未實裝階級僅顯示抽取結果，不轉移機率。'));header.append(heading,E('span','recruitRemaining','免費測試'));root.append(header);
+ const header=E('div','recruitHeader'),heading=E('div');heading.append(E('h3','','角色招募 · 測試卡池'),E('p','recruitHint','免費測試，不限抽取次數。未實裝階級的基礎機率向下合併至最近的已實裝階級，每次皆發放角色。'));header.append(heading,E('span','recruitRemaining','免費測試'));root.append(header);
  const main=E('div','recruitMain'),display=E('div','recruitResult');
  if(result?.id&&catalog[result.id]){
   const c=catalog[result.id],art=createRarityArt(c,'','recruit-result');if(art)display.append(art);
   display.append(E('p','recruitResultText',result.duplicate?'取得 '+c.name+' · 附加素材 +1':'取得新角色：'+c.name));
- }else if(result){
-  const style=CARD_RARITY_STYLES[result.rarity],title=E('h3','',style.label);title.style.color=style.bright;display.append(title,E('p','recruitResultText','此階級尚無實裝角色，本次僅驗證機率，不發放角色。'));
  }else{display.append(E('h3','','角色招募'),E('p','recruitResultText','選擇下方免費測試抽取，顯示本次結果。'))}
- const pool=E('div','recruitPool');pool.append(E('h4','','稀有度機率'));
- for(const row of RECRUIT_RATES){
-  const style=CARD_RARITY_STYLES[row.key],chars=CHARACTER_CATALOG.filter(c=>c.rarity===row.key),line=E('div','recruitRateRow'),label=E('strong','',style.label),rate=E('span','',row.rate+'%');
-  label.style.color=style.bright;line.append(label,rate,E('span','',chars.length?chars.length+' 名角色':'尚未實裝'));pool.append(line);
+ const pool=E('div','recruitPool');pool.append(E('h4','','稀有度機率（基礎 → 目前）'));
+ for(const row of effectiveRecruitRates()){
+  const style=CARD_RARITY_STYLES[row.key],chars=CHARACTER_CATALOG.filter(c=>c.rarity===row.key),line=E('div','recruitRateRow'),label=E('strong','',style.label),rate=E('span','',row.baseRate+'% → '+row.rate+'%');
+  label.style.color=style.bright;line.append(label,rate,E('span','',chars.length?chars.length+' 名角色':'併入 '+CARD_RARITY_STYLES[row.mergedInto].label));pool.append(line);
   const grid=E('div','recruitPoolGrid');
   for(const c of chars){const item=E('div','recruitPoolItem'),art=createRarityArt(c,'','recruit-pool');if(art)item.append(art);item.append(E('span','',c.name));grid.append(item)}
   if(chars.length)pool.append(grid);
  }main.append(display,pool);root.append(main);
  const actions=E('div','recruitActions'),draw=E('button','primary','免費測試抽取一張'),back=E('button','','查看角色收藏');draw.type=back.type='button';
- draw.onclick=()=>{if(currentUser()?.id!==user.id||route().page?.id!=='recruit')return;draw.disabled=true;try{const reward=claimRecruitTest(user);renderRecruit(user,reward,reward.id?'已保存角色及附加素材。':'機率測試結果，未發放角色。')}catch(e){renderRecruit(user,null,'取得失敗：'+e.message)}};
+ draw.onclick=()=>{if(currentUser()?.id!==user.id||route().page?.id!=='recruit')return;draw.disabled=true;try{const reward=claimRecruitTest(user);renderRecruit(user,reward,'已保存角色及附加素材。')}catch(e){renderRecruit(user,null,'取得失敗：'+e.message)}};
  back.onclick=()=>go('training');actions.append(draw,back,E('p','recruitStatus',status));root.append(actions);
 }
 
@@ -1038,7 +1046,7 @@ let mode='login',busy=false;
 function setMode(next){if(busy)return;mode=next;const register=mode==='register';$('loginTab').setAttribute('aria-selected',String(!register));$('registerTab').setAttribute('aria-selected',String(register));$('confirmGroup').hidden=!register;$('confirmPassword').required=register;$('password').autocomplete=register?'new-password':'current-password';$('submit').textContent=register?'建立帳號並登入':'登入指揮中心';$('password').value='';$('confirmPassword').value='';$('msg').textContent=''}
 let shownRoute=null,routeTimer=0,curtainTimer=0,pendingRoute=null;
 function route(){const user=currentUser(),[pageId,characterId,tabId]=location.hash.slice(1).split('/');const page=user?sections.find(x=>x.id===pageId):null;const character=page?.id==='training'?selectedCharacter(user,characterId):null;const tab=character?(CULTIVATION_TABS.find(t=>t.id===tabId)||CULTIVATION_TABS[0]):null;return {user,page,character,tab,key:user?user.id+':'+(page?.id||'lobby')+(character?'/'+character.id+'/'+tab.id:''):'login'}}
-function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('traitWorkshop').hidden=true;$('squadPanel').hidden=true;$('recruitPanel').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){try{grantAdmWukongTestItems(user)}catch(err){console.warn('ADM 測試物資發放失敗',err)}$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.50':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training||page.id==='traits'||page.id==='squad'||page.id==='recruit';$('recruitPanel').hidden=page.id!=='recruit';$('squadPanel').hidden=page.id!=='squad';$('traitWorkshop').hidden=page.id!=='traits';$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user);else if(page.id==='traits')renderTraitWorkshop(user);else if(page.id==='squad')renderSquad(user);else if(page.id==='recruit')renderRecruit(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
+function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('traitWorkshop').hidden=true;$('squadPanel').hidden=true;$('recruitPanel').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){try{grantAdmWukongTestItems(user)}catch(err){console.warn('ADM 測試物資發放失敗',err)}$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.51':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training||page.id==='traits'||page.id==='squad'||page.id==='recruit';$('recruitPanel').hidden=page.id!=='recruit';$('squadPanel').hidden=page.id!=='squad';$('traitWorkshop').hidden=page.id!=='traits';$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user);else if(page.id==='traits')renderTraitWorkshop(user);else if(page.id==='squad')renderSquad(user);else if(page.id==='recruit')renderRecruit(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
 function clearTransition(){clearTimeout(routeTimer);clearTimeout(curtainTimer);pendingRoute=null;const c=$('routeCurtain');c.style.transition='none';c.classList.remove('cover','exit');void c.offsetWidth;c.style.transition=''}
 function render(){const state=route();if(pendingRoute===state.key)return;if(shownRoute===null||!state.user){clearTransition();renderNow(state,false);return}if(shownRoute===state.key){if(pendingRoute)clearTransition();return}if(state.character&&shownRoute?.startsWith(state.user.id+':training/'+state.character.id+'/')){clearTransition();renderNow(state,true);return}clearTransition();pendingRoute=state.key;const c=$('routeCurtain');$('routeLabel').textContent=state.character?state.character.name+' / CULTIVATION':state.page?state.page.name+' / '+state.page.code:'指揮中心 / COMMAND LOBBY';c.classList.add('cover');routeTimer=setTimeout(()=>{if(route().key!==state.key){pendingRoute=null;render();return}renderNow(state,true);c.classList.remove('cover');c.classList.add('exit');curtainTimer=setTimeout(clearTransition,350)},420)}
 function go(id){if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}render()}
