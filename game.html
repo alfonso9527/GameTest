@@ -156,7 +156,21 @@ aside .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6
 #touchBind small{font-size:10px;color:#fff1bc;line-height:1}
 #bindButton:disabled,#touchBind:disabled{opacity:.55}
 @media (pointer:coarse),(max-width:800px){#touchActions.hasSeaStaff #touchBind{grid-column:1;grid-row:1}}
-</style><body><div id="gameApp"><header><div><small>TACTICAL DEFENSE / TD-01 · V7.31</small><small id="battleStatsStatus" style="margin-left:8px;color:#83dfcc" role="status">讀取培養資料中</small><h1>邊境防線</h1></div><div><a href="index.html" style="color:#9de6df;margin-right:12px">返回大廳</a><button id="full">全螢幕</button><button type="button" id="mobileSeaArt" hidden>素材</button></div><div id="mobileTopControls" hidden></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div><div>部署 <b id="count">0/1</b></div></div><div class="layout"><section><div id="battleSlot"><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button><button type="button" id="touchSeaStaff" aria-label="U 定海一棒" hidden><span>定海一棒</span><small id="touchSeaStaffCd">就緒</small></button><button type="button" id="touchBind" aria-label="I 定身術" hidden><span>定身術</span><small id="touchBindCd">就緒</small></button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="cards"></div></section><aside id="battleAside"><small>戰術指揮</small><div class="controls" id="battleToolbar"><button id="start">開始作戰</button><button id="pause">暫停</button><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><button type="button" id="seaStaffButton" hidden>U · 定海一棒</button><button type="button" id="bindButton" hidden>I · 定身術</button><details id="seaArtPanel" hidden><summary>定海一棒素材預覽</summary><label>角色六幀<input id="seaCastFile" type="file" accept="image/*"></label><label>金箍棒七幀<input id="seaWeaponFile" type="file" accept="image/*"></label><small id="seaArtStatus" role="status"></small></details><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能<br>U：定海一棒（悟空）<br>I：定身術（悟空）<br>O：保留<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main></div><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><button onclick="reset()">再次作戰</button></div></div>
+#cloneButton{width:100%;padding:8px;border-color:#c5a460;color:#ffe2a1;background:#40372a;text-align:left;font-size:13px}
+#touchClone{border-color:#e9bd57aa;color:#ffe2a1;background:#624b2580;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:10px;gap:3px}
+#touchClone small{font-size:10px;color:#fff1bc;line-height:1}#cloneButton:disabled,#touchClone:disabled{opacity:.55}
+@media (pointer:coarse),(max-width:800px){
+ #touchActions.hasSeaStaff .touchButtons{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #touchActions.hasSeaStaff #touchClone{grid-column:1;grid-row:1}
+ #touchActions.hasSeaStaff #touchBind{grid-column:2;grid-row:1}
+ #touchActions.hasSeaStaff #touchSkill{grid-column:3;grid-row:1}
+ #touchActions.hasSeaStaff #touchSeaStaff{grid-column:4;grid-row:1}
+ #touchActions.hasSeaStaff #touchUltimate{grid-column:2;grid-row:2}
+ #touchActions.hasSeaStaff #touchDodge{grid-column:3;grid-row:2}
+ #touchActions.hasSeaStaff #touchAttack{grid-column:4;grid-row:2}
+}
+@media (orientation:portrait) and (max-width:520px){#touchActions.hasSeaStaff .touchButtons{gap:4px}#touchActions.hasSeaStaff .touchButtons button{width:clamp(36px,11vw,55px);height:clamp(36px,11vw,55px);font-size:10px}}
+</style><body><div id="gameApp"><header><div><small>TACTICAL DEFENSE / TD-01 · V7.32</small><small id="battleStatsStatus" style="margin-left:8px;color:#83dfcc" role="status">讀取培養資料中</small><h1>邊境防線</h1></div><div><a href="index.html" style="color:#9de6df;margin-right:12px">返回大廳</a><button id="full">全螢幕</button><button type="button" id="mobileSeaArt" hidden>素材</button></div><div id="mobileTopControls" hidden></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div><div>部署 <b id="count">0/1</b></div></div><div class="layout"><section><div id="battleSlot"><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button><button type="button" id="touchSeaStaff" aria-label="U 定海一棒" hidden><span>定海一棒</span><small id="touchSeaStaffCd">就緒</small></button><button type="button" id="touchBind" aria-label="I 定身術" hidden><span>定身術</span><small id="touchBindCd">就緒</small></button><button type="button" id="touchClone" aria-label="O 身外化身" hidden><span>身外化身</span><small id="touchCloneCd">就緒</small></button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="cards"></div></section><aside id="battleAside"><small>戰術指揮</small><div class="controls" id="battleToolbar"><button id="start">開始作戰</button><button id="pause">暫停</button><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><button type="button" id="seaStaffButton" hidden>U · 定海一棒</button><button type="button" id="bindButton" hidden>I · 定身術</button><button type="button" id="cloneButton" hidden>O · 身外化身</button><details id="seaArtPanel" hidden><summary>定海一棒素材預覽</summary><label>角色六幀<input id="seaCastFile" type="file" accept="image/*"></label><label>金箍棒七幀<input id="seaWeaponFile" type="file" accept="image/*"></label><small id="seaArtStatus" role="status"></small></details><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能<br>U：定海一棒（悟空）<br>I：定身術（悟空）<br>O：身外化身（悟空）<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main></div><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><button onclick="reset()">再次作戰</button></div></div>
 <dialog id="mobileSeaArtDialog"><div class="seaArtDialogHead"><strong>定海一棒素材</strong><button type="button" id="closeSeaArt">關閉</button></div><div id="mobileSeaArtBody"></div></dialog><div id="dragGhost"></div><script src="cultivation-stats.js?v=1"></script><script>const portraits=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2Q2YTY1ZiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNkNmE2NWYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNkOWM0YTQiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNkOWM0YTQiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTcgMjdMMjMgMTIgMjggMzAiIGZpbGw9IiNkOWM0YTQiLz48cGF0aCBkPSJNMjkgNTBMMzkgNDlNNDkgNDlMNTkgNTAiIHN0cm9rZT0iIzM1MzM0MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjM1IiBjeT0iNTQiIHJ4PSIzIiByeT0iNCIgZmlsbD0iI2Q2YTY1ZiIvPjxlbGxpcHNlIGN4PSI1NCIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiNkNmE2NWYiLz48cGF0aCBkPSJNNDAgNjVRNDQgNjcgNDggNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ExNmU2YSIvPjxwYXRoIGQ9Ik0yNyA3Nkw0NCA5MCA2MSA3NiA2OSAxMDVIMTlaIiBmaWxsPSIjZDZhNjVmIi8+PHBhdGggZD0iTTQ0IDkwVjEwNU0yNyA3NkwxOSAxMDVNNjEgNzZMNjkgMTA1IiBzdHJva2U9IiMyNDMyNDQiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iIzc1OWVkNiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiM3NTllZDYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiMzNDQ2NWQiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiMzNDQ2NWQiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTQgMzRWMTdINzBWMzQiIGZpbGw9IiM1MjY3ODMiIHN0cm9rZT0iI2E5YzZlNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiM3NTllZDYiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjNzU5ZWQ2Ii8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iIzc1OWVkNiIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iIzY4Y2JiMCIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiM2OGNiYjAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNlN2U5ZGMiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNlN2U5ZGMiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTggMzFMMjQgNyAzNyAyM001OCAyNEw3MiA4IDczIDM1IiBmaWxsPSIjZTdlOWRjIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiM2OGNiYjAiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjNjhjYmIwIi8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iIzY4Y2JiMCIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2FkODlkZiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNhZDg5ZGYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiM2NTUxOGUiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiM2NTUxOGUiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTQgMzBMNDMgNCA3NSAzMFoiIGZpbGw9IiMzNDI5NDQiIHN0cm9rZT0iI2FkODlkZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiNhZDg5ZGYiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjYWQ4OWRmIi8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iI2FkODlkZiIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2U2OGZhNiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNlNjhmYTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNjODkxYTIiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNjODkxYTIiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMzQgMTdINTRWMjlIMzRaIiBmaWxsPSIjZjNlOGU1Ii8+PHBhdGggZD0iTTQ0IDE5VjI3TTQwIDIzSDQ4IiBzdHJva2U9IiNlNjhmYTYiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yOSA1MEwzOSA0OU00OSA0OUw1OSA1MCIgc3Ryb2tlPSIjMzUzMzQyIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMzUiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjZTY4ZmE2Ii8+PGVsbGlwc2UgY3g9IjU0IiBjeT0iNTQiIHJ4PSIzIiByeT0iNCIgZmlsbD0iI2U2OGZhNiIvPjxwYXRoIGQ9Ik00MCA2NVE0NCA2NyA0OCA2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTE2ZTZhIi8+PHBhdGggZD0iTTI3IDc2TDQ0IDkwIDYxIDc2IDY5IDEwNUgxOVoiIGZpbGw9IiNlNjhmYTYiLz48cGF0aCBkPSJNNDQgOTBWMTA1TTI3IDc2TDE5IDEwNU02MSA3Nkw2OSAxMDUiIHN0cm9rZT0iIzI0MzI0NCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+","assets/characters/sun_wukong_great_sage/portrait.webp"],callSigns=["曙光", "壁壘", "青羽", "星紋", "白鈴","齊天大聖孫悟空"],hairColors=["#d9c4a4", "#34465d", "#e7e9dc", "#65518e", "#c891a2","#967347"];
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),W=90,H=90;
 const path=[[0,2],[1,2],[2,2],[3,2],[3,3],[4,3],[5,3],[6,3],[6,2],[7,2],[8,2],[9,2]],ground=new Set(path.map(p=>p.join(','))),high=new Set();
@@ -184,16 +198,16 @@ function syncBattleStats(){
  battleStatsNotice=error?'培養資料讀取失敗：'+(error.message||'請返回大廳重新登入')+'。目前使用基礎數值。':'';
 }
 
-let staffCast=null,seaStaffCast=null;
+let staffCast=null,seaStaffCast=null,clones=[],cloneActions=[];
 let roster, hero, enemies, fx, queue, wave, life, kills, phase, paused, ended, clock, spawn, nextWave, ultimateUsed, drag, hover, speed, refresh=0;
 const BULLET_TIME=.12;
 let touchX=0,touchY=0,touchAttackHeld=false,selectedUnit=null,joystickPointer=null,attackPointer=null;
 const keys=new Set(),clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function message(s){$('status').textContent=s}
-function reset(){syncBattleStats();roster=types.map((t,i)=>({i,hp:t.hp,dir:0,dx:1,dy:0,cd:0,skillCd:0,seaStaffCd:0,bindCd:0,dodgeCd:0,dodge:0,shield:0,anim:-10,walk:0}));hero=null;enemies=[];fx=[];queue=[];staffCast=null;seaStaffCast=null;wave=0;life=5;kills=0;phase=paused=ended=false;clock=spawn=nextWave=0;ultimateUsed=false;drag=hover=null;speed=1;keys.clear();selectedUnit=null;clearTouchControls();$('dragGhost').style.display='none';$('overlay').style.display='none';$('pause').textContent='暫停';$('speed').textContent='1×';message(battleStatsNotice||'拖曳一名角色至戰場，再開始作戰。');ui()}
+function reset(){syncBattleStats();roster=types.map((t,i)=>({i,hp:t.hp,dir:0,dx:1,dy:0,cd:0,skillCd:0,seaStaffCd:0,bindCd:0,cloneCd:0,dodgeCd:0,dodge:0,shield:0,anim:-10,walk:0}));hero=null;enemies=[];fx=[];queue=[];staffCast=null;seaStaffCast=null;clones=[];cloneActions=[];wave=0;life=5;kills=0;phase=paused=ended=false;clock=spawn=nextWave=0;ultimateUsed=false;drag=hover=null;speed=1;keys.clear();selectedUnit=null;clearTouchControls();$('dragGhost').style.display='none';$('overlay').style.display='none';$('pause').textContent='暫停';$('speed').textContent='1×';message(battleStatsNotice||'拖曳一名角色至戰場，再開始作戰。');ui()}
 function cardVisible(i){return (phase&&mobileBattle.matches)||hero?.i!==i}
 function timeScale(){return (drag||selectedUnit!==null)?BULLET_TIME:speed}
-function ui(){ const placing=!!drag||selectedUnit!==null;syncMobileLayout(placing);$('battle').classList.toggle('bulletTime',placing);$('bulletNotice').hidden=!placing;$('cancelPlacement').hidden=selectedUnit===null;$('touchAttack').disabled=!hero||!phase||paused||ended;$('touchSkill').disabled=!hero||!phase||paused||ended||hero.skillCd>0;$('touchUltimate').disabled=!hero||!phase||paused||ended||ultimateUsed;$('touchDodge').disabled=!hero||paused||ended||hero.dodgeCd>0||staffActive(hero)||seaStaffActive(hero); $('life').textContent=life;$('wave').textContent=wave+'/5';$('kills').textContent=kills;$('count').textContent=hero?'1/1':'0/1';$('hp').textContent=hero?Math.ceil(hero.hp)+' / '+types[hero.i].hp:'—';$('start').disabled=phase||!hero||ended;$('pause').disabled=!phase||ended;$('mode').textContent=hero?callSigns[hero.i]+' · Lv.'+types[hero.i].level+' · '+types[hero.i].name:'未部署';$('info').textContent=hero?'攻擊力 '+types[hero.i].atk+'｜J 普攻 '+(hero.cd>0?hero.cd.toFixed(1)+'s':'就緒')+'｜K '+(hero.skillCd>0?hero.skillCd.toFixed(1)+'s':'就緒')+'｜L '+(ultimateUsed?'已使用':'可用'):'場上僅能有一名角色';updateSeaStaffUI();updateBindUI();$('dodgeState').textContent=hero&&hero.dodgeCd>0?hero.dodgeCd.toFixed(1)+'s':'就緒';$('retreat').disabled=!hero||phase;$('mobileRetreat').disabled=!hero||phase; if(!drag){const html=types.map((t,i)=>!cardVisible(i)?'':'<button class="unit '+(hero?.i===i?'active':selectedUnit===i?'selected':'')+'" style="--c:'+t.color+'" data-unit="'+i+'" aria-label="'+callSigns[i]+'" title="'+callSigns[i]+' · Lv.'+t.level+' · 攻擊力 '+t.atk+'" '+(hero?.i===i||roster[i].hp<=0||ended?'disabled':'')+'><img draggable="false" class="portrait" src="'+portraits[i]+'" alt=""><strong>'+callSigns[i]+' · Lv.'+t.level+'</strong><span>K '+t.skill+'</span><span>HP '+Math.max(0,Math.ceil(roster[i].hp))+' / '+t.hp+' · ATK '+t.atk+'</span><span class="cardHp"><i style="width:'+Math.max(0,Math.min(100,roster[i].hp/t.hp*100))+'%"></i></span><span>'+(hero?.i===i?'作戰中':roster[i].hp<=0?'無法出戰':'拖曳上場')+'</span></button>').join('');if($('cards').dataset.html!==html){$('cards').innerHTML=html;$('cards').dataset.html=html}}}
+function ui(){ const placing=!!drag||selectedUnit!==null;syncMobileLayout(placing);$('battle').classList.toggle('bulletTime',placing);$('bulletNotice').hidden=!placing;$('cancelPlacement').hidden=selectedUnit===null;$('touchAttack').disabled=!hero||!phase||paused||ended;$('touchSkill').disabled=!hero||!phase||paused||ended||hero.skillCd>0;$('touchUltimate').disabled=!hero||!phase||paused||ended||ultimateUsed;$('touchDodge').disabled=!hero||paused||ended||hero.dodgeCd>0||staffActive(hero)||seaStaffActive(hero); $('life').textContent=life;$('wave').textContent=wave+'/5';$('kills').textContent=kills;$('count').textContent=hero?'1/1':'0/1';$('hp').textContent=hero?Math.ceil(hero.hp)+' / '+types[hero.i].hp:'—';$('start').disabled=phase||!hero||ended;$('pause').disabled=!phase||ended;$('mode').textContent=hero?callSigns[hero.i]+' · Lv.'+types[hero.i].level+' · '+types[hero.i].name:'未部署';$('info').textContent=hero?'攻擊力 '+types[hero.i].atk+'｜J 普攻 '+(hero.cd>0?hero.cd.toFixed(1)+'s':'就緒')+'｜K '+(hero.skillCd>0?hero.skillCd.toFixed(1)+'s':'就緒')+'｜L '+(ultimateUsed?'已使用':'可用'):'場上僅能有一名角色';updateSeaStaffUI();updateBindUI();updateCloneUI();$('dodgeState').textContent=hero&&hero.dodgeCd>0?hero.dodgeCd.toFixed(1)+'s':'就緒';$('retreat').disabled=!hero||phase;$('mobileRetreat').disabled=!hero||phase; if(!drag){const html=types.map((t,i)=>!cardVisible(i)?'':'<button class="unit '+(hero?.i===i?'active':selectedUnit===i?'selected':'')+'" style="--c:'+t.color+'" data-unit="'+i+'" aria-label="'+callSigns[i]+'" title="'+callSigns[i]+' · Lv.'+t.level+' · 攻擊力 '+t.atk+'" '+(hero?.i===i||roster[i].hp<=0||ended?'disabled':'')+'><img draggable="false" class="portrait" src="'+portraits[i]+'" alt=""><strong>'+callSigns[i]+' · Lv.'+t.level+'</strong><span>K '+t.skill+'</span><span>HP '+Math.max(0,Math.ceil(roster[i].hp))+' / '+t.hp+' · ATK '+t.atk+'</span><span class="cardHp"><i style="width:'+Math.max(0,Math.min(100,roster[i].hp/t.hp*100))+'%"></i></span><span>'+(hero?.i===i?'作戰中':roster[i].hp<=0?'無法出戰':'拖曳上場')+'</span></button>').join('');if($('cards').dataset.html!==html){$('cards').innerHTML=html;$('cards').dataset.html=html}}}
 function point(e){const r=cv.getBoundingClientRect(),w=cv.clientWidth||r.width,h=cv.clientHeight||r.height;return {x:(e.clientX-r.left-cv.clientLeft)*900/w,y:(e.clientY-r.top-cv.clientTop)*540/h}}
 const PLAYER_RADIUS=22;
 const ENEMY_RADIUS=22;
@@ -248,11 +262,13 @@ const STAFF_WINDUP=.4,STAFF_OUT=.55,STAFF_BACK=.35,STAFF_END=1.6,STAFF_DAMAGE=2.
 function forwardProjection(x,y,ox,oy,dx,dy){return (x-ox)*dx+(y-oy)*dy}
 function frontMapDistance(x,y,dx,dy){return Math.max(1,...[[0,0],[900,0],[0,540],[900,540]].map(([a,b])=>forwardProjection(a,b,x,y,dx,dy)))}
 function staffEdgeDistance(x,y,dx,dy){const xs=dx>0?(900-x)/dx:dx<0?-x/dx:Infinity,ys=dy>0?(540-y)/dy:dy<0?-y/dy:Infinity;return Math.max(0,Math.min(xs,ys))}
-function staffActive(u){return !!staffCast&&staffCast.owner===u&&clock-staffCast.start<STAFF_END}
+function staffFor(u){return u?.clone?u.staffCast:staffCast?.owner===u?staffCast:null}
+function staffActive(u){const c=staffFor(u);return !!c&&clock-c.start<STAFF_END}
 function staffFacing(u){return (u.spriteFacing??(u.dx<0?-1:1))<0?-1:1}
-function startStaff(u){const facing=staffFacing(u);staffCast={owner:u,start:clock,dx:facing,dy:0,facing,released:false,targets:[],hit:new Set(),x:u.x,y:u.y};u.skillCd=STAFF_COOLDOWN;message('金箍棒投擲：攻擊前方全區域')}
-function updateStaff(){
- const c=staffCast;if(!c)return;const t=clock-c.start;
+function createStaffCast(u){const facing=staffFacing(u);return {owner:u,start:clock,dx:facing,dy:0,facing,released:false,targets:[],hit:new Set(),x:u.x,y:u.y}}
+function startStaff(u){staffCast=createStaffCast(u);u.skillCd=STAFF_COOLDOWN;message('金箍棒投擲：攻擊前方全區域')}
+function updateStaff(c=staffCast){
+ if(!c)return false;const t=clock-c.start;
  if(t>=STAFF_WINDUP&&!c.released){
   c.released=true;c.ox=c.owner.x;c.oy=c.owner.y;c.edge=staffEdgeDistance(c.ox,c.oy,c.dx,c.dy);c.extent=frontMapDistance(c.ox,c.oy,c.dx,c.dy);
   c.targets=enemies.filter(e=>e.hp>0).map(e=>{const [x,y]=pos(e);return {e,projection:forwardProjection(x,y,c.ox,c.oy,c.dx,c.dy)}}).filter(v=>v.projection>=0);
@@ -264,7 +280,7 @@ function updateStaff(){
   if(t<STAFF_WINDUP+STAFF_OUT){c.x=c.ox+c.dx*c.edge*progress;c.y=c.oy+c.dy*c.edge*progress}
   else{const f=Math.min(1,(t-STAFF_WINDUP-STAFF_OUT)/STAFF_BACK);c.x=edgeX+(c.owner.x-edgeX)*f;c.y=edgeY+(c.owner.y-edgeY)*f}
  }
- if(t>=STAFF_END)staffCast=null;
+ if(t>=STAFF_END){if(c===staffCast)staffCast=null;return false}return true;
 }
 function staffPoseElapsed(t){if(t<.4)return t;if(t<.5)return .4;if(t<.95)return .5;if(t<1.3)return .6;return Math.min(.99,.7+(t-1.3))}
 // The visible staff grows to the map HEIGHT, not the map width.
@@ -277,8 +293,8 @@ function staffVisualLength(t,mapHeight=540){
  const smooth=growth*growth*(3-2*growth);
  return STAFF_NORMAL_LENGTH+(mapHeight-STAFF_NORMAL_LENGTH)*smooth;
 }
-function drawStaff(){
- const c=staffCast;if(!c||!c.released)return;const t=clock-c.start;
+function drawStaff(c=staffCast){
+ if(!c||!c.released)return;const t=clock-c.start;
  if(t>=STAFF_WINDUP+STAFF_OUT+STAFF_BACK)return;
  const a=WUKONG_ANIMATIONS.staff,img=a.image,length=staffVisualLength(t,cv.height);
  ctx.save();ctx.translate(c.x,c.y);ctx.rotate(Math.atan2(c.dy,c.dx)+(t>=STAFF_WINDUP+STAFF_OUT?Math.PI:0));
@@ -337,22 +353,24 @@ function initSeaArt(){
  }
  seaArtStatus();
 }
-function seaStaffActive(u){return !!seaStaffCast&&seaStaffCast.owner===u&&clock-seaStaffCast.start<SEA_STAFF_END}
+function seaStaffFor(u){return u?.clone?u.seaCast:seaStaffCast?.owner===u?seaStaffCast:null}
+function seaStaffActive(u){const c=seaStaffFor(u);return !!c&&clock-c.start<SEA_STAFF_END}
+function createSeaCast(u){return {owner:u,facing:staffFacing(u),start:clock,damage:types[u.i].atk*SEA_STAFF_DAMAGE,hit:false,released:false,ox:u.x,oy:u.y}}
 function startSeaStaff(u){
  if(!u||u.i!==5||u.seaStaffCd>0||seaStaffCast)return false;
  u.seaStaffCd=SEA_STAFF_COOLDOWN;u.anim=clock;
- seaStaffCast={owner:u,facing:staffFacing(u),start:clock,damage:types[u.i].atk*SEA_STAFF_DAMAGE,hit:false,released:false,ox:u.x,oy:u.y};
+ seaStaffCast=createSeaCast(u);
  message('定海一棒：金箍棒即將降臨戰場中央');return true;
 }
-function updateSeaStaff(){
- const c=seaStaffCast;if(!c)return;const t=clock-c.start;
+function updateSeaStaff(c=seaStaffCast){
+ if(!c)return false;const t=clock-c.start;
  if(!c.released&&t+1e-8>=SEA_STAFF_RELEASE){c.released=true;c.ox=c.owner.x+c.facing*18;c.oy=c.owner.y-3}
  if(!c.hit&&t+1e-8>=SEA_STAFF_IMPACT){
   c.hit=true;let count=0;
   for(const e of enemies){if(e.hp<=0)continue;e.hp-=c.damage;count++;const [x,y]=pos(e);burst(x,y,'#ffda83',45)}
-  message('定海一棒：全場命中 '+count+' 名敵人 · '+Math.round(c.damage)+' 傷害');
+  if(!c.owner.clone)message('定海一棒：全場命中 '+count+' 名敵人 · '+Math.round(c.damage)+' 傷害');
  }
- if(t+1e-8>=SEA_STAFF_END)seaStaffCast=null;
+ if(t+1e-8>=SEA_STAFF_END){if(c===seaStaffCast)seaStaffCast=null;return false}return true;
 }
 
 function updateSeaStaffUI(){
@@ -387,7 +405,7 @@ function drawSeaFrame(canvas,rect,x,y,scale,facing=1){
 }
 function drawSeaCastSprite(u,x,y,scale){
  if(!seaArt.cast||!seaStaffActive(u))return false;
- drawSeaFrame(seaArt.cast,SEA_CAST_FRAMES[seaCastFrame(clock-seaStaffCast.start)],x,y,.29*scale,seaStaffCast.facing);return true;
+ const c=seaStaffFor(u);drawSeaFrame(seaArt.cast,SEA_CAST_FRAMES[seaCastFrame(clock-c.start)],x,y,.29*scale,c.facing);return true;
 }
 function seaWaveFrame(after){return after>=0&&after<SEA_WAVE_DURATION?Math.min(SEA_WAVE_FRAMES-1,Math.floor(after/SEA_WAVE_DURATION*SEA_WAVE_FRAMES)):-1}
 function drawSeaWave(after,x,y){
@@ -402,8 +420,8 @@ function drawSeaWave(after,x,y){
  }
 }
 
-function drawSeaStaff(){
- const c=seaStaffCast;if(!c)return;
+function drawSeaStaff(c=seaStaffCast){
+ if(!c)return;
  const t=clock-c.start,x=cv.width/2,y=cv.height/2,pose=seaWeaponPose(t,c,x,y);
  ctx.save();
  if(t<SEA_STAFF_IMPACT){const p=clamp(t/SEA_STAFF_IMPACT,0,1);ctx.strokeStyle='#e9bd57';ctx.lineWidth=2;ctx.globalAlpha=.4+p*.5;ctx.beginPath();ctx.ellipse(x,y,42+p*26,19+p*12,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
@@ -439,13 +457,13 @@ function sweepRibbon(ctx,from,to,rx,ry,cx,thickness){
  for(let i=n;i>=0;i--){const t=i/n,k=Math.pow(Math.sin(Math.PI*t),.75),[x,y]=sweepPoint(from+(to-from)*t,rx-thickness*k,ry-thickness*k*.84,cx);ctx.lineTo(x,y)}
  ctx.closePath();
 }
-function drawWukongNormalArea(){
- if(!hero||hero.i!==5||!hero.normalTiles)return;
- const p=normalSweepProgress(clock-hero.normalFlash);if(p<0)return;
+function drawWukongNormalArea(u=hero){
+ if(!u||u.i!==5||!u.normalTiles)return;
+ const p=normalSweepProgress(clock-u.normalFlash);if(p<0)return;
  const alpha=Math.min(1,.45+p*6)*Math.pow(1-p,.45);
  const from=-1.49+Math.max(0,p-.55)*1.35,to=-.15+Math.min(1,p/.48)*1.64;
  const cx=-51,rx=137,ry=128;
- ctx.save();ctx.translate(hero.normalFxX,hero.normalFxY);ctx.scale(hero.normalFxFacing,1);
+ ctx.save();ctx.translate(u.normalFxX,u.normalFxY);ctx.scale(u.normalFxFacing,1);
  // Keep the light inside the intended 180 x 270 world-unit attack rectangle.
  ctx.beginPath();ctx.rect(-90,-135,180,270);ctx.clip();
  ctx.globalCompositeOperation='lighter';
@@ -479,11 +497,10 @@ function startBind(u){
  if(!u||u.i!==5||u.bindCd>0)return false;
  u.bindCd=BIND_COOLDOWN;let count=0;
  for(const e of enemies){if(e.hp<=0||!bindInRange(u,e))continue;
-  e.bindStart=clock;e.bindUntil=clock+BIND_DURATION;
-  e.bindPoseAttack=e.blocked?Math.max(0,(e.cd-.8)*3):0;
+  if(!isBound(e)){e.bindStart=clock;e.bindPoseAttack=e.blocked?Math.max(0,(e.cd-.8)*3):0}e.bindUntil=clock+BIND_DURATION;
   count++;
  }
- message('定身術：定住 '+count+' 名敵人，持續 3 秒');return true;
+ if(!u.clone)message('定身術：定住 '+count+' 名敵人，持續 3 秒');return true;
 }
 function isBound(e,now=clock){return Number.isFinite(e.bindUntil)&&now<e.bindUntil}
 function enemyActionDelta(e,dt,now=clock){
@@ -514,24 +531,85 @@ function updateBindUI(){
  touch.setAttribute('aria-label','I 定身術 '+$('touchBindCd').textContent);
 }
 
-function attack(kind){if(!hero||!phase||paused||ended||hero.dodge>0)return;const u=hero,t=types[u.i];if(staffActive(u)||seaStaffActive(u))return;if(kind==='J'){if(u.cd>0)return;u.cd=t.rate;u.anim=clock;if(u.i===5){wukongNormalHit(u,t.atk)}else{hit(t.range,t.atk,true);burst(u.x+u.dx*Math.min(t.range*.65,120),u.y+u.dy*Math.min(t.range*.65,120),t.color,Math.min(t.range*.6,100));}}
-else if(kind==='K'){if(u.skillCd>0)return;if(u.i===5){startStaff(u);return}u.skillCd=6;u.anim=clock;if(u.i===4){u.hp=Math.min(t.hp,u.hp+450);burst(u.x,u.y,t.color,65)}else{if(u.i===1)u.shield=3;hit(u.i===2?360:u.i===5?200:175,t.atk*2.4,u.i===2);burst(u.x,u.y,t.color,110)}message(t.skill+' 已使用')}
-else if(kind==='U'&&u.i===5){startSeaStaff(u)}
-else if(kind==='I'&&u.i===5){startBind(u)}
+
+/* O: 身外化身. Every accepted main action is echoed once by each live clone. */
+const CLONE_DURATION=12,CLONE_COOLDOWN=60,CLONE_DELAY=.5;
+function cloneTile(x,y){return Math.floor(x/W)+','+Math.floor(y/H)}
+function cloneSpawnPlan(u,random=Math.random){
+ const tiles=[...ground].map(k=>k.split(',').map(Number)).map(([x,y])=>({x:(x+.5)*W,y:(y+.5)*H})).filter(p=>walkable(p.x,p.y));
+ const occupied=new Set([cloneTile(u.x,u.y)]);
+ for(const e of enemies)if(e.hp>0){const [x,y]=pos(e);occupied.add(cloneTile(x,y))}
+ for(const c of clones)if(clock<c.expires)occupied.add(cloneTile(c.x,c.y));
+ const free=tiles.filter(p=>!occupied.has(cloneTile(p.x,p.y))),max=Math.min(Math.max(0,tiles.length-2),free.length);
+ if(!max)return [];
+ const count=1+Math.floor(random()*max);
+ // Partial Fisher-Yates sampling, no duplicated tiles.
+ for(let k=0;k<count;k++){const j=k+Math.floor(random()*(free.length-k));[free[k],free[j]]=[free[j],free[k]]}
+ return free.slice(0,count);
+}
+function startClones(u){
+ if(!u||u.i!==5||u.clone||u.cloneCd>0||clones.length)return false;
+ const plan=cloneSpawnPlan(u);
+ if(!plan.length){message('身外化身：沒有可召喚的空格');return false}
+ u.cloneCd=CLONE_COOLDOWN;const facing=staffFacing(u);
+ clones=plan.map(p=>({i:5,clone:true,x:p.x,y:p.y,dx:facing,dy:0,spriteFacing:facing,walk:0,anim:-100,bindCd:0,born:clock,expires:clock+CLONE_DURATION,staffCast:null,seaCast:null}));
+ cloneActions=[];for(const c of clones)burst(c.x,c.y,'#ffe2a1',32);
+ message('身外化身：召喚 '+clones.length+' 個分身，持續 12 秒');return true;
+}
+function queueCloneAction(u,kind){
+ if(u.clone||u.i!==5||!['J','K','U','I'].includes(kind)||!clones.some(c=>clock+CLONE_DELAY<c.expires))return;
+ cloneActions.push({due:clock+CLONE_DELAY,kind,facing:staffFacing(u)});
+}
+function executeCloneAction(c,a){
+ c.spriteFacing=c.dx=a.facing;c.dy=0;
+ if(a.kind==='J'){c.anim=clock;wukongNormalHit(c,types[5].atk)}
+ else if(a.kind==='K')c.staffCast=createStaffCast(c);
+ else if(a.kind==='U'){c.anim=clock;c.seaCast=createSeaCast(c)}
+ else if(a.kind==='I'){c.bindCd=0;startBind(c)}
+}
+function updateClones(){
+ // Expiry cancels the clone's own future casts and animations, not effects already applied.
+ clones=clones.filter(c=>clock+1e-8<c.expires);
+ if(!clones.length){cloneActions=[];return}
+ while(cloneActions.length&&cloneActions[0].due<=clock+1e-8){
+  const a=cloneActions.shift();for(const c of clones)if(a.due<c.expires)executeCloneAction(c,a);
+ }
+ for(const c of clones){if(c.staffCast&&!updateStaff(c.staffCast))c.staffCast=null;if(c.seaCast&&!updateSeaStaff(c.seaCast))c.seaCast=null}
+}
+function drawClone(c){
+ const alpha=.8*clamp((clock-c.born)/.2,0,1)*clamp((c.expires-clock)/.25,0,1);
+ ctx.save();ctx.globalAlpha=alpha;groundRing(c.x,c.y,PLAYER_RADIUS,'#e9bd57',.9);
+ actor(5,c.x,c.y,c.dx<0?Math.PI:0,Math.max(0,1-(clock-c.anim)/.25),0,false,false,1,c);ctx.restore();
+}
+function updateCloneUI(){
+ const u=hero,visible=u?.i===5,button=$('cloneButton'),touch=$('touchClone');
+ button.hidden=touch.hidden=!visible;if(!visible)return;
+ const cd=u.cloneCd||0,remaining=clones.length?Math.max(0,clones[0].expires-clock):0;
+ button.disabled=touch.disabled=!phase||paused||ended||cd>0||u.dodge>0||staffActive(u)||seaStaffActive(u);
+ button.textContent='O · 身外化身　'+(cd>0?cd.toFixed(1)+'s':'就緒')+(clones.length?'｜'+clones.length+' 體 · '+remaining.toFixed(1)+'s':'');
+ $('touchCloneCd').textContent=clones.length?clones.length+'體 '+Math.ceil(remaining)+'s':cd>0?Math.ceil(cd)+'s':'就緒';
+ touch.setAttribute('aria-label','O 身外化身 '+$('touchCloneCd').textContent);
+}
+
+function attack(kind){if(!hero||!phase||paused||ended||hero.dodge>0)return;const u=hero,t=types[u.i];if(staffActive(u)||seaStaffActive(u))return;if(kind==='J'){if(u.cd>0)return;u.cd=t.rate;u.anim=clock;if(u.i===5){wukongNormalHit(u,t.atk);queueCloneAction(u,'J')}else{hit(t.range,t.atk,true);burst(u.x+u.dx*Math.min(t.range*.65,120),u.y+u.dy*Math.min(t.range*.65,120),t.color,Math.min(t.range*.6,100));}}
+else if(kind==='K'){if(u.skillCd>0)return;if(u.i===5){startStaff(u);queueCloneAction(u,'K');return}u.skillCd=6;u.anim=clock;if(u.i===4){u.hp=Math.min(t.hp,u.hp+450);burst(u.x,u.y,t.color,65)}else{if(u.i===1)u.shield=3;hit(u.i===2?360:u.i===5?200:175,t.atk*2.4,u.i===2);burst(u.x,u.y,t.color,110)}message(t.skill+' 已使用')}
+else if(kind==='U'&&u.i===5){if(startSeaStaff(u))queueCloneAction(u,'U')}
+else if(kind==='I'&&u.i===5){if(startBind(u))queueCloneAction(u,'I')}
+else if(kind==='O'&&u.i===5){startClones(u)}
 else if(kind==='L'&&!ultimateUsed){ultimateUsed=true;u.anim=clock;hit(260,t.atk*5,false);burst(u.x,u.y,'#ffe18b',260);message('單場限定技能已使用')}
 }
 function dodge(){if(!hero||paused||ended||hero.dodgeCd>0||staffActive(hero)||seaStaffActive(hero))return;const v=moveVector();if(v[0]||v[1])face(...v);hero.dodge=.18;hero.dodgeAnim=clock;hero.dodgeCd=1.2;burst(hero.x,hero.y,'#9ae9ff',35)}
 const controls=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','KeyJ','KeyK','KeyL','KeyU','KeyI','KeyO','Space']);
-window.addEventListener('keydown',e=>{if(!controls.has(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();keys.add(e.code);if(e.repeat)return;if(e.code==='Space'&&phase&&!ended)$('pause').click();if(e.code.startsWith('Shift'))dodge();if(['KeyJ','KeyK','KeyL','KeyU','KeyI'].includes(e.code))attack(e.code.slice(3))});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{if(document.hidden)keys.clear()});
+window.addEventListener('keydown',e=>{if(!controls.has(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();keys.add(e.code);if(e.repeat)return;if(e.code==='Space'&&phase&&!ended)$('pause').click();if(e.code.startsWith('Shift'))dodge();if(['KeyJ','KeyK','KeyL','KeyU','KeyI','KeyO'].includes(e.code))attack(e.code.slice(3))});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{if(document.hidden)keys.clear()});
 $('start').onclick=()=>{if(hero&&!phase&&!ended){phase=true;beginWave();ui()}};
 $('pause').onclick=()=>{paused=!paused;keys.clear();$('pause').textContent=paused?'繼續':'暫停'};
 $('speed').onclick=()=>{speed=speed===1?2:1;$('speed').textContent=speed+'×'};
 $('reset').onclick=reset;$('retreat').onclick=()=>{if(!phase){hero=null;message('可以重新拖曳角色。');ui()}};$('mobileRetreat').onclick=()=>$('retreat').click();$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>message('無法全螢幕，仍可正常遊玩。'));else message('此瀏覽器不支援網頁全螢幕，仍可正常遊玩。')};
-function tick(dt){clock+=dt;for(const member of roster)for(const k of ['cd','skillCd','seaStaffCd','bindCd','dodgeCd','shield'])member[k]=Math.max(0,member[k]-dt);if(hero){const u=hero;let [x,y]=moveVector();if(u.dodge>0){x=u.dx;y=u.dy}else if(x||y)face(x,y);const v=u.dodge>0?types[u.i].dodgeSpeed:types[u.i].moveSpeed;const wasWalking=u.walk;u.walk=moveOnTerrain(u,x*v*dt,y*v*dt)?Math.hypot(x,y):0;if(u.walk&&!wasWalking)u.walkStart=clock;u.dodge=Math.max(0,u.dodge-dt);if(keys.has('KeyJ')||touchAttackHeld)attack('J')}
+function tick(dt){clock+=dt;for(const member of roster)for(const k of ['cd','skillCd','seaStaffCd','bindCd','cloneCd','dodgeCd','shield'])member[k]=Math.max(0,member[k]-dt);if(hero){const u=hero;let [x,y]=moveVector();if(u.dodge>0){x=u.dx;y=u.dy}else if(x||y)face(x,y);const v=u.dodge>0?types[u.i].dodgeSpeed:types[u.i].moveSpeed;const wasWalking=u.walk;u.walk=moveOnTerrain(u,x*v*dt,y*v*dt)?Math.hypot(x,y):0;if(u.walk&&!wasWalking)u.walkStart=clock;u.dodge=Math.max(0,u.dodge-dt);if(keys.has('KeyJ')||touchAttackHeld)attack('J')}
 if(!phase){fx=fx.filter(f=>(f.t-=dt)>0);return}
 if(queue.length&&(spawn-=dt)<=0){const k=queue.shift(),a={normal:[240,.62,55],fast:[155,.95,40],heavy:[650,.36,100],boss:[1500,.31,145]}[k];enemies.push({k,p:0,hp:a[0],max:a[0],v:a[1],atk:a[2],cd:0,blocked:false});spawn=1.45}
 for(const e of enemies){if(e.hp<=0)continue;const actionDt=enemyActionDelta(e,dt);if(actionDt<=0)continue;const [x,y]=pos(e);e.cd=Math.max(0,e.cd-actionDt);const near=hero&&Math.hypot(x-hero.x,y-hero.y)<48;e.blocked=!!near&&hero.dodge<=0;if(e.blocked){if(e.cd<=0){hero.hp-=e.atk*(hero.shield>0?.35:1);e.cd=1.1;burst(hero.x,hero.y,'#f59aa4',22)}}else{const np=Math.min(path.length-1,e.p+e.v*actionDt);const [nx,ny]=pos({p:np});if(walkable(nx,ny,ENEMY_RADIUS))e.p=np}}
-updateStaff();updateSeaStaff();enemies=enemies.filter(e=>{if(e.hp<=0){kills++;return false}if(e.p>=path.length-1){life--;return false}return true});if(life<=0||hero?.hp<=0){life=Math.max(0,life);finish(false);return}
+updateStaff();updateSeaStaff();updateClones();enemies=enemies.filter(e=>{if(e.hp<=0){kills++;return false}if(e.p>=path.length-1){life--;return false}return true});if(life<=0||hero?.hp<=0){life=Math.max(0,life);finish(false);return}
 if(!queue.length&&!enemies.length){if(wave===5){finish(true);return}nextWave+=dt;if(nextWave>=5)beginWave()}fx=fx.filter(f=>(f.t-=dt)>0)}
 function px(x,y,w,h,c,a=1){ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));ctx.restore()}
 function pxStroke(x,y,w,h,c){ctx.strokeStyle=c;ctx.lineWidth=1;ctx.strokeRect(Math.round(x)+.5,Math.round(y)+.5,Math.round(w),Math.round(h))}
@@ -542,9 +620,9 @@ const WUKONG_SPRITE_DIR='assets/characters/sun_wukong_great_sage/';
 const WUKONG_ANIMATIONS={walk:{frames:6,fps:12,loop:true},attack:{frames:6,fps:24,loop:false},dodge:{frames:6,fps:18,loop:false},skill:{frames:10,fps:10,loop:false,size:96},staff:{frames:8,fps:20,loop:true,size:96}};
 for(const [name,a] of Object.entries(WUKONG_ANIMATIONS)){a.image=new Image();a.image.src=WUKONG_SPRITE_DIR+name+'.png';}
 function spriteFrame(a,elapsed){const n=Math.max(0,Math.floor(elapsed*a.fps));return a.loop?n%a.frames:Math.min(n,a.frames-1)}
-function wukongPose(u,now){if(staffActive(u))return ['skill',staffPoseElapsed(now-staffCast.start)];const dodgeElapsed=now-(u.dodgeAnim??-100),attackElapsed=now-u.anim;if(dodgeElapsed>=0&&dodgeElapsed<6/18)return ['dodge',dodgeElapsed];if(attackElapsed>=0&&attackElapsed<6/24)return ['attack',attackElapsed];return ['walk',u.walk?Math.max(0,now-(u.walkStart??now)):0]}
+function wukongPose(u,now){if(staffActive(u))return ['skill',staffPoseElapsed(now-staffFor(u).start)];const dodgeElapsed=now-(u.dodgeAnim??-100),attackElapsed=now-u.anim;if(dodgeElapsed>=0&&dodgeElapsed<6/18)return ['dodge',dodgeElapsed];if(attackElapsed>=0&&attackElapsed<6/24)return ['attack',attackElapsed];return ['walk',u.walk?Math.max(0,now-(u.walkStart??now)):0]}
 function drawWukongSprite(x,y,angle,u,scale){if(u&&drawSeaCastSprite(u,x,y,scale))return true;const [name,elapsed]=u?wukongPose(u,clock):['walk',0],a=WUKONG_ANIMATIONS[name],img=a.image,size=a.size||64;if(!img.complete||img.naturalWidth!==a.frames*size||img.naturalHeight!==size)return false;ctx.save();ctx.translate(Math.round(x),Math.round(y));// Upright high-angle artwork: mirror horizontally, never rotate the image.
- const facing=u?(name==='skill'?staffCast.facing:(u.spriteFacing??(u.dx<0?-1:1))):(Math.cos(angle)<0?-1:1);ctx.scale(scale*facing,scale);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,spriteFrame(a,elapsed)*size,0,size,size,-32,-32,64,64);ctx.restore();return true}
+ const facing=u?(name==='skill'?staffFor(u).facing:(u.spriteFacing??(u.dx<0?-1:1))):(Math.cos(angle)<0?-1:1);ctx.scale(scale*facing,scale);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,spriteFrame(a,elapsed)*size,0,size,size,-32,-32,64,64);ctx.restore();return true}
 
 function actor(i,x,y,angle,attack=0,walk=0,enemy=false,buff=false,scale=1,unit=null){
  if(!enemy&&i===5&&drawWukongSprite(x,y,angle,unit,scale))return;
@@ -593,12 +671,14 @@ function draw(){
 
  ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillStyle='#ffd5d5';ctx.fillText('入口',45,196);ctx.fillStyle='#bde9ff';ctx.fillText('防線',855,196);
  if(drag&&hover&&hover.x>=0&&hover.x<=900&&hover.y>=0&&hover.y<=540){const ok=valid(hover);groundRing(hover.x,hover.y,PLAYER_RADIUS,ok?'#7ef3bf':'#ff7777');ctx.save();ctx.globalAlpha=ok?.65:.35;actor(drag.i,hover.x,hover.y,0);ctx.restore()}
- const list=enemies.map(e=>{const [x,y]=pos(e);return {e,x,y}});if(hero)list.push({u:hero,x:hero.x,y:hero.y});list.sort((a,b)=>a.y-b.y);
+ const list=enemies.map(e=>{const [x,y]=pos(e);return {e,x,y}});if(hero)list.push({u:hero,x:hero.x,y:hero.y});for(const c of clones)list.push({u:c,x:c.x,y:c.y});list.sort((a,b)=>a.y-b.y);
  for(const {x,y,u,e} of list){
-  if(u){const t=types[u.i];groundRing(x,y,PLAYER_RADIUS,'#81e5cd',.85);ctx.save();if(u.dodge>0)ctx.globalAlpha=.55;actor(u.i,x,y,Math.atan2(u.dy,u.dx),Math.max(0,1-(clock-u.anim)/.25),u.walk,false,u.shield>0,1,u);ctx.restore();px(x-24,y-30,48,5,'#10151e');px(x-23,y-29,46*Math.max(0,u.hp/t.hp),3,'#70e5a1')}
+  if(u?.clone){drawClone(u)}
+  else if(u){const t=types[u.i];groundRing(x,y,PLAYER_RADIUS,'#81e5cd',.85);ctx.save();if(u.dodge>0)ctx.globalAlpha=.55;actor(u.i,x,y,Math.atan2(u.dy,u.dx),Math.max(0,1-(clock-u.anim)/.25),u.walk,false,u.shield>0,1,u);ctx.restore();px(x-24,y-30,48,5,'#10151e');px(x-23,y-29,46*Math.max(0,u.hp/t.hp),3,'#70e5a1')}
   else{const i=['normal','fast','heavy','boss'].indexOf(e.k),scale=i===3?1.1:.8,n=Math.min(path.length-2,Math.floor(e.p)),d=path[n+1],c=path[n];actor(i,x,y,Math.atan2(d[1]-c[1],d[0]-c[0]),isBound(e)?(e.bindPoseAttack||0):e.blocked?Math.max(0,(e.cd-.8)*3):0,isBound(e)||e.blocked?0:1,true,false,scale);drawBindRing(e,x,y,scale);px(x-19,y-26,38,5,'#10151e');px(x-18,y-25,36*Math.max(0,e.hp/e.max),3,'#ef8791')}
  }
  drawWukongNormalArea();
+ for(const c of clones){drawWukongNormalArea(c);if(c.staffCast)drawStaff(c.staffCast);if(c.seaCast)drawSeaStaff(c.seaCast)}
  drawStaff();
  drawSeaStaff();
  for(const f of fx){const t=1-f.t/f.max;pixelBurst(f.x,f.y,f.color,t);groundRing(f.x,f.y,Math.max(4,f.r*t),f.color,1-t)}
@@ -612,7 +692,7 @@ joy.addEventListener('pointermove',e=>{if(e.pointerId===joystickPointer)steer(e)
 for(const event of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(event,e=>{if(e.pointerId!==joystickPointer)return;joystickPointer=null;touchX=touchY=0;$('stickKnob').style.transform='translate(0,0)'});
 const atk=$('touchAttack');atk.addEventListener('pointerdown',e=>{if(atk.disabled||attackPointer!==null||e.button!==0)return;e.preventDefault();attackPointer=e.pointerId;atk.setPointerCapture(e.pointerId);touchAttackHeld=true;atk.dataset.active='true';attack('J')});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])atk.addEventListener(event,e=>{if(e.pointerId!==attackPointer)return;attackPointer=null;touchAttackHeld=false;atk.dataset.active='false'});
-$('seaStaffButton').onclick=()=>attack('U');$('touchSeaStaff').onclick=()=>attack('U');$('bindButton').onclick=$('touchBind').onclick=()=>attack('I');
+$('seaStaffButton').onclick=()=>attack('U');$('touchSeaStaff').onclick=()=>attack('U');$('bindButton').onclick=$('touchBind').onclick=()=>attack('I');$('cloneButton').onclick=$('touchClone').onclick=()=>attack('O');
 const seaArtDialog=$('mobileSeaArtDialog'),seaArtPanel=$('seaArtPanel'),seaArtHome=seaArtPanel.parentElement,seaArtNext=seaArtPanel.nextSibling;
 $('mobileSeaArt').onclick=()=>{if(!hero||hero.i!==5||phase)return;$('mobileSeaArtBody').append(seaArtPanel);seaArtPanel.open=true;seaArtDialog.showModal()};
 $('closeSeaArt').onclick=()=>seaArtDialog.close();seaArtDialog.addEventListener('close',()=>{seaArtHome.insertBefore(seaArtPanel,seaArtNext);seaArtPanel.open=false});$('touchDodge').onclick=()=>dodge();$('touchSkill').onclick=()=>attack('K');$('touchUltimate').onclick=()=>attack('L');
