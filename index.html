@@ -277,6 +277,22 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 .addTotal>div{background:#142430;border:1px solid #456071;padding:7px;display:flex;flex-direction:column;gap:3px}
 .addTotal small,.addTotal span{font-size:10px;color:#a9bdca}
 .addTotal strong{font-size:clamp(18px,3vh,26px);color:#83dfcc}.addTotal>div:last-child strong{color:#e9c578}
+/* Trait workshop and character loadout. */
+#traitWorkshop{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.traitTop,.traitHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.traitTop{padding:12px 16px;background:#172b38;border:1px solid #456071}.traitTop strong{color:#e9c578}
+.traitLayout{display:grid;grid-template-columns:minmax(126px,16%) minmax(190px,1fr) minmax(300px,48%);gap:14px;flex:1;min-height:0}
+.traitCategories,.traitList,.traitDetail{background:#111d28;border:1px solid #456071;padding:14px;min-width:0;overflow:auto}
+.traitCategories{display:flex;flex-direction:column;gap:8px}.traitCategories button{text-align:left;display:flex;align-items:center;gap:10px;padding:10px;color:var(--tc);background:#182733}.traitCategories button[aria-pressed=true]{border-color:var(--tc);background:#28404d}
+.traitDetail{display:flex;flex-direction:column;gap:10px}.traitDetail h3,.traitList h3{margin:0;font-size:19px}.traitDetail p{margin:0;line-height:1.5}
+.traitCard{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:14px;border:1px solid #50c5dc;background:linear-gradient(135deg,#1e3f4c,#142430);margin-top:12px}.traitCard strong{display:block;font-size:21px;color:#50c5dc}.traitCard small{display:block;color:#a9bdca;margin-top:4px}
+.traitRune{display:inline-grid;place-items:center;flex:none;width:54px;height:54px;border:1px solid #50c5dc;color:#8beaff;background:radial-gradient(circle,#50c5dc32,#10202c);border-radius:50%;box-shadow:inset 0 0 0 5px #152a38}.traitRune svg{width:65%;height:65%}
+.traitMetrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.traitMetrics>div{background:#182b38;border:1px solid #344c5d;padding:10px}.traitMetrics small,.traitMetrics strong{display:block}.traitMetrics strong{color:#83dfcc;font-size:22px}
+.traitSets{display:grid;gap:5px}.traitSet{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:8px;border:1px solid #344c5d;color:#a9bdca;font-size:13px}.traitSet.active{border-color:#50c5dc;background:#1c3945;color:#dcebf3}.traitSet strong{color:#50c5dc}
+.traitActions{display:flex;gap:8px;flex-wrap:wrap}.traitActions button:disabled{opacity:.45;cursor:not-allowed}.traitPreview{color:#e9c578;font-size:12px}.traitEmpty{padding:20px 10px;color:#a9bdca;text-align:center;border:1px dashed #456071;margin-top:12px}
+.traitSlots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.traitSlot{min-width:0;min-height:68px;padding:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;background:#152633;border:1px dashed #456071}.traitSlot.filled{border:1px solid #50c5dc;color:#50c5dc}.traitSlot .traitRune{width:30px;height:30px}.traitSlot small{font-size:10px;color:#a9bdca}.traitSlot[aria-pressed=true]{outline:2px solid #e9c578;outline-offset:-2px}
+.traitPanel{gap:8px}.traitPanel .traitSets{gap:4px}.traitPanel .traitSet{padding:5px;font-size:12px}.traitPanel .traitMetrics>div{padding:6px}.traitPanel .traitMetrics strong{font-size:19px}.traitPanel .traitActions button{padding:6px 10px;font-size:12px}.traitPanel p{margin:0;font-size:12px;line-height:1.4}.traitPanel h4{margin:2px 0;font-size:13px;color:#b8cbd7}.traitPanel .traitSlot{min-height:62px}.traitPanel .traitHeading{font-size:13px}
+.traitCd{display:grid;grid-template-columns:1fr 1fr;gap:4px}.traitCd span{padding:5px;background:#182b38;font-size:12px;color:#b8cbd7}.traitCd strong{color:#83dfcc}
 </style></head>
 <body><header><div><small class="eyebrow">BORDER DEFENSE / COMMAND NETWORK</small><h1>邊境防線</h1></div><div id="identity" class="identity" hidden><span>指揮官 <strong id="headerName"></strong></span><button id="resetAdmProgress" type="button" hidden>重置培養</button><button id="logout" type="button">登出</button></div></header>
 <main>
@@ -285,8 +301,8 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 <p id="msg" class="statusLine" role="status" aria-live="polite"></p><p class="notice">本機測試帳號：資料僅存在目前瀏覽器，沒有伺服器身分驗證或跨裝置同步。請使用專用測試密碼，不要使用任何真實帳號的密碼。清除網站資料會刪除本機帳號。</p></section>
 <section id="lobby" class="lobbyShell" hidden><div class="welcome"><div><small class="eyebrow">COMMAND LOBBY</small><h2>指揮中心</h2><div class="accountId" id="accountId"></div></div><span class="muted">本機測試模式</span></div>
 <article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 五波防禦戰</p><a href="game.html?v=7.24" class="btn primary">進入作戰</a></div></article>
-<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.30</p></section>
-<section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><div id="cultivationFitViewport"><div id="cultivationFitInner"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div></div></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
+<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.31</p></section>
+<section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><div id="cultivationFitViewport"><div id="cultivationFitInner"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div></div></div><div id="traitWorkshop" hidden></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
 </main><div id="routeCurtain" aria-hidden="true"><div class="scan"></div><div class="routeLabel" id="routeLabel">COMMAND CENTER</div></div>
 <script src="cultivation-stats.js?v=1"></script><script>
 'use strict';
@@ -573,17 +589,74 @@ function renderAdditionalPanel(character,panel,user,progress){
  queueCultivationFit();
 }
 
+
+const TRAIT_TYPES=[['cooldown','冷卻性','#50c5dc'],['attack','攻擊性','#e45757'],['special','特殊性','#e99b43'],['passive','被動性','#a477da'],['active','主動性','#518ce6'],['life','生命性','#4db881'],['myth','神話性','#d4b34f'],['corpse','骸屍性','#a4a4ae']];
+const TRAIT_SETS=[[3,'冷卻加成同步作用於本角色所有可使用技能（細節待定）'],[5,'本場第一個釋放的技能有 20% 機率刷新 CD'],[7,'首次技能刷新機率提升至 60%'],[10,'100% 刷新第一套技能']];
+const TRAIT_STORE='bd-traits-v1:';
+const traitPreviews=new Map(),traitSelections=new Map();
+let traitCategory='cooldown';
+function traitInt(v,min,max,fallback=min){return Number.isInteger(v)?Math.max(min,Math.min(max,v)):fallback}
+function normalizeTraits(raw){const copies=traitInt(raw?.copies,0,10),level=traitInt(raw?.level,1,10),materials=traitInt(raw?.materials,0,Number.MAX_SAFE_INTEGER),loadouts={};
+ for(const id of CHARACTER_CATALOG.map(c=>c.id)){let used=0;const a=raw?.loadouts?.[id];loadouts[id]=Array.from({length:10},(_,i)=>Array.isArray(a)&&a[i]==='do_more'&&used<copies?(used++,'do_more'):null)}
+ return {copies,level,materials,loadouts};
+}
+function readTraits(user){return normalizeTraits(JSON.parse(localStorage.getItem(TRAIT_STORE+user.id)||'{}'))}
+function getTraits(user){return traitPreviews.has(user.id)?traitPreviews.get(user.id):readTraits(user)}
+function storeTraits(user,data){const next=normalizeTraits(data);if(traitPreviews.has(user.id))traitPreviews.set(user.id,next);else localStorage.setItem(TRAIT_STORE+user.id,JSON.stringify(next));return next}
+function traitCooldown(base,count){return Math.ceil(base*(100-5*traitInt(count,0,10))/100)}
+function traitChance(count){return count>=10?100:count>=7?60:count>=5?20:0}
+function setTraitSlot(data,id,index,value){if(!Object.hasOwn(data.loadouts,id)||!Number.isInteger(index)||index<0||index>=10)return false;
+ const a=data.loadouts[id];if(value===null){a[index]=null;return true}if(value!=='do_more'||a[index]===value||a.filter(Boolean).length>=data.copies)return false;a[index]=value;return true;
+}
+function traitEl(tag,cls='',label=''){return skillElement(tag,cls,label)}
+function traitButton(label,fn,disabled=false,primary=false){const b=traitEl('button',primary?'primary':'',label);b.type='button';b.disabled=disabled;b.onclick=fn;return b}
+function traitRune(){const wrap=traitEl('span','traitRune');const icon=svgNode('svg',{viewBox:'0 0 48 48',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});icon.append(svgNode('circle',{cx:24,cy:24,r:13}),svgNode('path',{d:'M24 13v11l8 5 M6 23a18 18 0 0 1 30-13l4 4 M40 6v8h-8 M42 25a18 18 0 0 1-30 13l-4-4 M8 42v-8h8'}));wrap.append(icon);return wrap}
+function traitMetric(label,value){const b=traitEl('div');b.append(traitEl('small','',label),traitEl('strong','',value));return b}
+function traitSetList(count=null){const box=traitEl('div','traitSets');for(const [n,desc] of TRAIT_SETS){const row=traitEl('div','traitSet'+(count!==null&&count>=n?' active':''));row.append(traitEl('strong','',n+' 顆'+(count!==null&&count>=n?' ✓':'')),traitEl('span','',desc));box.append(row)}return box}
+function toggleTraitPreview(user,redraw){if(currentUser()?.id!==user.id)return;if(traitPreviews.has(user.id))traitPreviews.delete(user.id);else{const data=readTraits(user);data.copies=10;data.materials=100;traitPreviews.set(user.id,data)}redraw()}
+function renderTraitWorkshop(user){const root=$('traitWorkshop');root.replaceChildren();let d;try{d=getTraits(user)}catch{root.append(traitEl('p','statusLine','特質資料讀取失敗。'));return}
+ const preview=traitPreviews.has(user.id),redraw=()=>renderTraitWorkshop(user),valid=()=>currentUser()?.id===user.id&&route().page?.id==='traits';
+ const top=traitEl('div','traitTop'),title=traitEl('div');title.append(traitEl('small','eyebrow','TRAIT WORKSHOP / 帳號共用'),traitEl('div','','特質養成材料：'+d.materials));top.append(title,traitEl('span','traitPreview',preview?'介面預覽中 · 不保存':'永久解鎖 · 全角色共用'),traitButton(preview?'離開預覽':'介面預覽',()=>{if(valid())toggleTraitPreview(user,redraw)}));root.append(top);
+ const layout=traitEl('div','traitLayout'),nav=traitEl('nav','traitCategories'),list=traitEl('div','traitList'),detail=traitEl('div','traitDetail');
+ for(const [key,name,color] of TRAIT_TYPES){const b=traitButton(name,()=>{traitCategory=key;redraw()});b.style.setProperty('--tc',color);b.setAttribute('aria-pressed',String(traitCategory===key));nav.append(b)}
+ list.append(traitEl('h3','',TRAIT_TYPES.find(t=>t[0]===traitCategory)[1]),traitEl('small','eyebrow','TRAIT COLLECTION'));
+ if(traitCategory!=='cooldown'){list.append(traitEl('div','traitEmpty','尚未推出特質'));detail.append(traitEl('h3','','流派待開放'),traitEl('p','tierHint','名稱、個別效果及套裝規則尚未設定。'))}
+ else{
+ const card=traitButton('',()=>{detail.focus()});card.className='traitCard';const info=traitEl('div');info.append(traitEl('strong','','多做'),traitEl('small','','冷卻性 · Lv.'+d.level),traitEl('small','','持有 '+d.copies+' / 10'));card.append(traitRune(),info);list.append(card);
+ detail.tabIndex=-1;detail.append(traitEl('small','eyebrow','COOLDOWN / 001'),traitEl('h3','','多做'),traitEl('p','tierHint','每顆技能冷卻時間 −5%，冷卻結果無條件進位至整數秒。僅作用於裝配者。'));
+ const metrics=traitEl('div','traitMetrics');metrics.append(traitMetric('特質等級','Lv.'+d.level+' / 10'),traitMetric('永久持有',d.copies+' / 10'));detail.append(metrics,traitEl('h3','','套裝效果'),traitSetList());
+ const actions=traitEl('div','traitActions');const upgrade=()=>{if(!valid()||!preview)return;const fresh=getTraits(user);if(!fresh.copies||fresh.level>=10)return;fresh.level++;storeTraits(user,fresh);redraw()};actions.append(traitButton('強化 +1',upgrade,!preview||!d.copies||d.level>=10,true));detail.append(actions,traitEl('p','traitPreview',preview?'預覽強化免費；正式材料消耗及等級成長待定。':'正式升級消耗及等級成長待定；可使用介面預覽測試。'));
+ if(preview){const tools=traitEl('div','traitActions');for(const delta of [-1,1])tools.append(traitButton(delta<0?'持有 −1':'持有 +1',()=>{if(!valid()||!traitPreviews.has(user.id))return;const fresh=getTraits(user);fresh.copies=traitInt(fresh.copies+delta,0,10);storeTraits(user,fresh);redraw()},delta<0?d.copies===0:d.copies===10));detail.append(tools)}
+ detail.append(traitEl('p','tierHint','取得方式：關卡掉落、商店購買（尚未開放）'));
+ const select=traitEl('select','addSelect');for(const c of CHARACTER_CATALOG.filter(c=>ownedCharacters(user).includes(c.id))){const opt=traitEl('option','',c.name);opt.value=c.id;select.append(opt)}
+ const navActions=traitEl('div','traitActions');navActions.append(select,traitButton('前往角色裝配',()=>{if(valid()&&select.value)go('training/'+select.value+'/trait')},!select.value));detail.append(navActions);
+ }
+ layout.append(nav,list,detail);root.append(layout);
+}
+function renderTraitLoadout(character,panel,user){let d;try{d=getTraits(user)}catch{panel.append(traitEl('p','statusLine','特質資料讀取失敗。'));return}
+ const key=user.id+':'+character.id,preview=traitPreviews.has(user.id),slots=d.loadouts[character.id],count=slots.filter(Boolean).length,selected=traitSelections.get(key)??0;
+ const redraw=()=>renderCultivationPanel(character,{id:'trait'}),valid=()=>currentUser()?.id===user.id&&route().character?.id===character.id&&route().tab?.id==='trait';
+ const head=traitEl('div','traitHeading');head.append(traitEl('strong','','裝配 '+count+' / 10'),traitButton(preview?'離開預覽':'介面預覽',()=>{if(valid())toggleTraitPreview(user,redraw)}));panel.append(head);
+ if(preview)panel.append(traitEl('p','traitPreview','介面預覽中 · 所有調整不保存'));
+ const grid=traitEl('div','traitSlots');slots.forEach((value,i)=>{const b=traitButton('',()=>{traitSelections.set(key,i);redraw()});b.className='traitSlot'+(value?' filled':'');b.setAttribute('aria-pressed',String(i===selected));b.setAttribute('aria-label','欄位 '+(i+1)+(value?' 多做':' 空置'));if(value)b.append(traitRune(),traitEl('strong','','多做'),traitEl('small','','Lv.'+d.level));else b.append(traitEl('strong','','＋'),traitEl('small','','槽 '+(i+1)));grid.append(b)});panel.append(grid);
+ const act=(value)=>{if(!valid())return;try{const fresh=getTraits(user);if(setTraitSlot(fresh,character.id,selected,value))storeTraits(user,fresh);redraw()}catch{$('cultivationMessage').textContent='特質保存失敗。'}};
+ const actions=traitEl('div','traitActions');actions.append(traitButton('裝配多做（'+count+'/'+d.copies+'）',()=>act('do_more'),!!slots[selected]||count>=d.copies,true),traitButton('卸下',()=>act(null),!slots[selected]),traitButton('前往養成',()=>go('traits')));panel.append(actions);
+ const metrics=traitEl('div','traitMetrics');metrics.append(traitMetric('冷卻縮減',count*5+'%'),traitMetric('首次刷新機率',traitChance(count)+'%'));panel.append(metrics,traitEl('h4','','冷卻性 · 多做 套裝'),traitSetList(count));
+ const cd=traitEl('div','traitCd');for(const skill of getSkillSlots(character.id)){if(skill.kind!=='active')continue;const param=skill.params.find(x=>x[0]==='冷卻');if(!param)continue;const base=Number.parseFloat(param[1]);if(!Number.isFinite(base))continue;const item=traitEl('span','',skill.key+' '+base+' → ');item.append(traitEl('strong','',traitCooldown(base,count)+' 秒'));cd.append(item)}if(cd.children.length)panel.append(traitEl('h4','','技能 CD 預覽'),cd);panel.append(traitEl('p','tierHint','特質等級成長與實際戰鬥效果尚未接入。'));
+}
+
 function renderCultivationPanel(character,tab,message=''){
  queueCultivationFit();
  const user=currentUser(),panel=$('cultivationPanel'),placeholder=$('cultivationPlaceholder');
- panel.replaceChildren();panel.classList.toggle('levelPanel',tab.id==='level');panel.classList.toggle('breakthroughPanel',tab.id==='breakthrough');panel.classList.toggle('skillPanel',tab.id==='skill');panel.classList.toggle('additionalPanel',tab.id==='additional');$('cultivationMessage').textContent=message;
- const active=tab.id==='level'||tab.id==='breakthrough'||tab.id==='skill'||tab.id==='additional';panel.hidden=!active;placeholder.hidden=active;
+ panel.replaceChildren();panel.classList.toggle('levelPanel',tab.id==='level');panel.classList.toggle('breakthroughPanel',tab.id==='breakthrough');panel.classList.toggle('skillPanel',tab.id==='skill');panel.classList.toggle('additionalPanel',tab.id==='additional');panel.classList.toggle('traitPanel',tab.id==='trait');$('cultivationMessage').textContent=message;
+ const active=['level','breakthrough','skill','additional','trait'].includes(tab.id);panel.hidden=!active;placeholder.hidden=active;
  let p,c;try{p=loadProgress(user);c=characterProgress(p,character.id)}catch{$('cultivationLevel').textContent='資料讀取失敗';$('cultivationMessage').textContent='無法讀取培養資料。';return}
  const cap=TIER_CAPS[c.tier],maxed=c.tier===4&&c.level===120;
  $('cultivationLevel').textContent='Lv. '+c.level+' · 第 '+c.tier+' 階';
  if(!active)return;
  if(tab.id==='skill'){renderSkillPanel(character,panel,c);return;}
  if(tab.id==='additional'){renderAdditionalPanel(character,panel,user,p);return;}
+ if(tab.id==='trait'){renderTraitLoadout(character,panel,user);return;}
  if(tab.id==='level'){
  const summary=document.createElement('div');summary.className='progressSummary';
  const title=document.createElement('strong');title.textContent='Lv. '+c.level+' / '+cap;summary.append(title);
@@ -635,7 +708,7 @@ const sections=[
  {id:'recruit',code:'01 / RECRUIT',name:'抽卡',desc:'角色招募中心',detail:'預留角色招募介面；抽取規則與資源尚未建立。'},
  {id:'squad',code:'02 / SQUAD',name:'編隊',desc:'管理出戰角色',detail:'預留隊伍配置、角色選擇及出戰順序。'},
  {id:'training',code:'03 / TRAINING',name:'養成',desc:'查看個人已持有角色',detail:'角色收藏'},
- {id:'traits',code:'04 / TRAITS',name:'特質',desc:'角色特質與配置',detail:'預留特質查看與配置介面。'},
+ {id:'traits',code:'04 / TRAITS',name:'特質',desc:'特質收集與強化',detail:'帳號共用特質養成中心。'},
  {id:'shop',code:'05 / SHOP',name:'商店',desc:'遊戲內資源與道具',detail:'預留遊戲內商店；目前沒有交易或付費功能。'},
  {id:'events',code:'06 / EVENTS',name:'活動',desc:'活動任務與公告',detail:'預留活動列表、任務與公告。'}
 ];
@@ -649,7 +722,7 @@ let mode='login',busy=false;
 function setMode(next){if(busy)return;mode=next;const register=mode==='register';$('loginTab').setAttribute('aria-selected',String(!register));$('registerTab').setAttribute('aria-selected',String(register));$('confirmGroup').hidden=!register;$('confirmPassword').required=register;$('password').autocomplete=register?'new-password':'current-password';$('submit').textContent=register?'建立帳號並登入':'登入指揮中心';$('password').value='';$('confirmPassword').value='';$('msg').textContent=''}
 let shownRoute=null,routeTimer=0,curtainTimer=0,pendingRoute=null;
 function route(){const user=currentUser(),[pageId,characterId,tabId]=location.hash.slice(1).split('/');const page=user?sections.find(x=>x.id===pageId):null;const character=page?.id==='training'?selectedCharacter(user,characterId):null;const tab=character?(CULTIVATION_TABS.find(t=>t.id===tabId)||CULTIVATION_TABS[0]):null;return {user,page,character,tab,key:user?user.id+':'+(page?.id||'lobby')+(character?'/'+character.id+'/'+tab.id:''):'login'}}
-function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.30':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training;$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
+function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('traitWorkshop').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.31':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training||page.id==='traits';$('traitWorkshop').hidden=page.id!=='traits';$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user);else if(page.id==='traits')renderTraitWorkshop(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
 function clearTransition(){clearTimeout(routeTimer);clearTimeout(curtainTimer);pendingRoute=null;const c=$('routeCurtain');c.style.transition='none';c.classList.remove('cover','exit');void c.offsetWidth;c.style.transition=''}
 function render(){const state=route();if(pendingRoute===state.key)return;if(shownRoute===null||!state.user){clearTransition();renderNow(state,false);return}if(shownRoute===state.key){if(pendingRoute)clearTransition();return}if(state.character&&shownRoute?.startsWith(state.user.id+':training/'+state.character.id+'/')){clearTransition();renderNow(state,true);return}clearTransition();pendingRoute=state.key;const c=$('routeCurtain');$('routeLabel').textContent=state.character?state.character.name+' / CULTIVATION':state.page?state.page.name+' / '+state.page.code:'指揮中心 / COMMAND LOBBY';c.classList.add('cover');routeTimer=setTimeout(()=>{if(route().key!==state.key){pendingRoute=null;render();return}renderNow(state,true);c.classList.remove('cover');c.classList.add('exit');curtainTimer=setTimeout(clearTransition,350)},420)}
 function go(id){if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}render()}
