@@ -327,30 +327,36 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 .characterInfo .cardMetadataSvg{display:block;width:100%;height:auto;max-height:42px;margin-top:4px;overflow:visible}
 @media(max-height:600px){.characterInfo .cardMetadataSvg{max-height:30px;margin-top:2px}}
 
-/* Squad builder: common card art, six persistent positions, scrollable owned roster. */
-#squadPanel{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:2px 4px 12px;overscroll-behavior:contain}
+/* Fixed squad area and independently scrolling inventory. */
+#squadPanel{flex:1 1 0;min-height:0;min-width:0;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1.35fr) auto auto auto minmax(0,1fr);gap:7px;padding:2px 4px 4px}
 #squadPanel[hidden]{display:none}
-.squadHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.squadHead h3{margin:0;font-size:18px}.squadCount{color:#83dfcc;font-size:13px}
-.squadScroll{overflow-x:auto;padding:8px 12px 12px}
-.squadSlots,.squadOwned{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,16px);min-width:540px;align-items:start}
-.squadOwned{grid-template-rows:auto;row-gap:16px}
-.squadSlot,.squadPoolCard{position:relative;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px}
-.squadSlotLabel{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#a8bdcb;min-height:20px}
-.squadSlotLabel button{padding:2px 7px;font-size:11px;min-height:20px;color:#f3c3bc;background:#442b2b;border:1px solid #8c5555}
-.squadCardBody{position:relative;display:block;width:100%;aspect-ratio:225/320;max-width:200px;align-self:center;border:1px dashed #506b7b;background:#15242e;border-radius:4px;min-width:0;cursor:pointer;touch-action:manipulation;padding:0;overflow:visible}
+.squadHead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:0}
+.squadHead h3{margin:0;font-size:18px}.squadCount{color:#83dfcc;font-size:13px;white-space:nowrap}
+.squadTop{container-type:size;min-height:0;min-width:0;overflow:hidden;padding:0}
+.squadSlots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:6px;min-width:0;width:100%;height:100%;align-items:stretch}
+.squadSlot,.squadPoolCard{position:relative;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.squadSlot{min-height:0;align-items:center;padding:0 4px}
+.squadSlotLabel{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 20px;width:100%;font-size:11px;color:#a8bdcb;line-height:1}
+.squadSlotLabel button{position:absolute;right:0;top:0;padding:0 5px;font-size:12px;line-height:18px;min-height:20px;color:#f3c3bc;background:#442b2b;border:1px solid #8c5555}
+.squadCardBody{position:relative;display:block;flex:none;width:100%;aspect-ratio:225/320;max-width:200px;min-width:0;min-height:0;border:1px dashed #506b7b;background:#15242e;border-radius:4px;cursor:pointer;touch-action:manipulation;padding:0;overflow:visible;align-self:center}
+.squadSlots .squadCardBody{width:min(100%,calc(max(0px,100cqh - 27px) * 225 / 320));max-width:200px}
 .squadCardBody.filled{border-color:transparent;background:transparent}
 .squadCardBody .rarityCanvas{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
-.squadCardBody.rarityMY .rarityCanvas{transform:scale(1.08);transform-origin:center}
-.squadCardBody:focus-visible,.squadCardBody.selected{outline:2px solid #83dfcc;outline-offset:2px}
-.squadCardBody.dropTarget{outline:2px solid #e9bd57;outline-offset:2px;background:#233c46}
-.squadEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#90a8b7;font-size:11px}
-.squadEmpty strong{font-size:32px;font-weight:400}.squadPoolCard.inSquad .squadCardBody{opacity:.55}
-.squadPoolCard .squadAssigned{text-align:center;font-size:11px;min-height:15px;color:#83dfcc}
-.squadTools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.squadTools button,.squadTools a{font-size:12px;padding:7px 12px;min-height:32px}
-.squadHint{font-size:12px;line-height:1.5;color:#9fb7c5;margin:0}
-.squadStatus{min-height:17px;font-size:12px;color:#83dfcc;margin:0}
-@media(max-width:600px){.squadSlots,.squadOwned{min-width:570px;gap:8px}.squadScroll{padding:7px 8px 10px}.squadHead h3{font-size:16px}#squadPanel{gap:8px}}
+.squadCardBody.rarityMY .rarityCanvas{transform:scale(1.04);transform-origin:center}
+.squadCardBody:focus-visible,.squadCardBody.selected{outline:2px solid #83dfcc;outline-offset:1px}
+.squadCardBody.dropTarget{outline:2px solid #e9bd57;outline-offset:1px;background:#233c46}
+.squadEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#90a8b7;font-size:11px}
+.squadEmpty strong{font-size:28px;font-weight:400}
+.squadTools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.squadTools button,.squadTools a{font-size:12px;padding:5px 10px;min-height:30px}
+.squadHint{font-size:12px;line-height:1.3;color:#9fb7c5;margin:0}
+.squadStatus{min-height:15px;font-size:12px;line-height:1.25;color:#83dfcc;margin:0}
+.squadInventory{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:5px 9px 8px;scrollbar-gutter:stable}
+.squadOwned{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,110px));justify-content:start;align-items:start;gap:8px 12px;min-width:0}
+.squadPoolCard .squadCardBody{width:100%;max-width:110px}
+.squadPoolCard.inSquad .squadCardBody{opacity:.55}
+.squadPoolCard .squadAssigned{text-align:center;font-size:10px;min-height:14px;color:#83dfcc}
+@media(max-width:600px){#squadPanel{gap:5px;grid-template-rows:auto auto minmax(0,1.55fr) auto auto auto minmax(0,1fr)}.squadHead h3{font-size:15px}.squadHint,.squadStatus{font-size:11px}.squadSlots{gap:4px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.squadSlot{padding:0 3px}.squadSlotLabel{flex-basis:18px}.squadSlots .squadCardBody{width:min(100%,calc(max(0px,50cqh - 25px) * 225 / 320))}.squadOwned{grid-template-columns:repeat(auto-fill,minmax(68px,85px));gap:6px 8px}.squadPoolCard .squadCardBody{max-width:85px}.squadEmpty strong{font-size:20px}}
+@media(max-height:500px){#squadPanel{gap:3px;grid-template-rows:auto 0 minmax(0,1.35fr) auto auto auto minmax(0,1fr)}.squadHint{overflow:hidden}.squadHead h3{font-size:14px}.squadStatus{font-size:10px;min-height:12px}.squadTools button,.squadTools a{padding:3px 8px;min-height:24px}.squadOwned{grid-template-columns:repeat(auto-fill,minmax(56px,72px))}.squadPoolCard .squadCardBody{max-width:72px}}
 </style></head>
 <body><header><div><small class="eyebrow">BORDER DEFENSE / COMMAND NETWORK</small><h1>邊境防線</h1></div><div id="identity" class="identity" hidden><span>指揮官 <strong id="headerName"></strong></span><button id="resetAdmProgress" type="button" hidden>重置培養</button><button id="logout" type="button">登出</button></div></header>
 <main>
@@ -359,7 +365,7 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 <p id="msg" class="statusLine" role="status" aria-live="polite"></p><p class="notice">本機測試帳號：資料僅存在目前瀏覽器，沒有伺服器身分驗證或跨裝置同步。請使用專用測試密碼，不要使用任何真實帳號的密碼。清除網站資料會刪除本機帳號。</p></section>
 <section id="lobby" class="lobbyShell" hidden><div class="welcome"><div><small class="eyebrow">COMMAND LOBBY</small><h2>指揮中心</h2><div class="accountId" id="accountId"></div></div><span class="muted">本機測試模式</span></div>
 <article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 五波防禦戰</p><a href="game.html?v=7.39" class="btn primary">進入作戰</a></div></article>
-<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.47</p></section>
+<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.48</p></section>
 <section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><div id="cultivationFitViewport"><div id="cultivationFitInner"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div></div></div><div id="squadPanel" hidden></div><div id="traitWorkshop" hidden></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
 </main><div id="routeCurtain" aria-hidden="true"><div class="scan"></div><div class="routeLabel" id="routeLabel">COMMAND CENTER</div></div>
 <script src="cultivation-stats.js?v=1"></script><script>
@@ -442,7 +448,7 @@ function placeSquad(slots,id,target,owned){
 function removeSquad(slots,index,owned){const next=normalizeSquad(slots,owned);if(Number.isInteger(index)&&index>=0&&index<6)next[index]=null;return next}
 
 function renderSquad(user,selected=null,notice=''){
- const root=$('squadPanel');root.replaceChildren();
+ const root=$('squadPanel'),oldScroll=root.querySelector('.squadInventory')?.scrollTop||0;root.replaceChildren();
  const E=(tag,cls='',label='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=label;return el};
  let owned,slots,p;
  try{owned=ownedCharacters(user);slots=loadSquad(user,owned);p=loadProgress(user)}catch(e){root.append(E('p','squadStatus','編隊資料讀取失敗：'+e.message));return}
@@ -462,7 +468,7 @@ function renderSquad(user,selected=null,notice=''){
   b.draggable=true;b.ondragstart=e=>{dragging=c.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.id);b.classList.add('selected')};b.ondragend=()=>{dragging=null;root.querySelectorAll('.dropTarget').forEach(el=>el.classList.remove('dropTarget'));b.classList.toggle('selected',selected===c.id)};
   return b;
  }
- const sc=E('div','squadScroll'),grid=E('div','squadSlots');
+ const sc=E('div','squadTop'),grid=E('div','squadSlots');
  slots.forEach((id,i)=>{
   const item=E('div','squadSlot'),label=E('div','squadSlotLabel');label.append(E('span','','位置 '+String(i+1).padStart(2,'0')));
   if(id){const x=E('button','','×');x.type='button';x.setAttribute('aria-label','移除 '+byId[id].name);x.onclick=()=>remove(i);label.append(x)}
@@ -479,9 +485,9 @@ function renderSquad(user,selected=null,notice=''){
  clear.onclick=()=>save(Array(6).fill(null),'已清空編隊');cancel.onclick=()=>renderSquad(user,null,'已取消選擇');
  launch.href='game.html?v=7.39';if(!slots.some(Boolean)){launch.setAttribute('aria-disabled','true');launch.style.opacity='.45';launch.onclick=e=>{e.preventDefault();renderSquad(user,selected,'請至少編入一名角色')}}tools.append(clear,cancel,launch);root.append(tools,E('p','squadStatus',notice||'編隊變更自動儲存。'));
  const poolHead=E('div','squadHead');poolHead.append(E('h3','','已持有角色'),E('span','squadCount',chars.length+' 名'));root.append(poolHead);
- const poolScroll=E('div','squadScroll'),pool=E('div','squadOwned');
+ const poolScroll=E('div','squadInventory'),pool=E('div','squadOwned');
  for(const c of chars){const idx=slots.indexOf(c.id),item=E('div','squadPoolCard'+(idx>=0?' inSquad':'')),b=card(c,'squad-pool');b.onclick=()=>{if(valid())renderSquad(user,selected===c.id?null:c.id,selected===c.id?'已取消選擇':'已選擇 '+c.name+'，請點選上方位置')};item.append(b,E('span','squadAssigned',idx>=0?'已編入位置 '+(idx+1):'可編入'));pool.append(item)}
- poolScroll.append(pool);root.append(poolScroll);
+ poolScroll.append(pool);root.append(poolScroll);poolScroll.scrollTop=oldScroll;
 }
 
 function showCollection(user){const grid=$('collectionGrid');grid.replaceChildren();$('collectionEmpty').hidden=true;let owned;try{owned=ownedCharacters(user)}catch{$('collectionCount').textContent='讀取失敗';$('collectionEmpty').textContent='無法讀取角色收藏，請確認本機儲存功能。';$('collectionEmpty').hidden=false;return}$('collectionCount').textContent='持有 '+owned.length+' / '+CHARACTER_CATALOG.length;$('collectionEmpty').textContent='尚未持有角色。';$('collectionEmpty').hidden=owned.length>0;for(const c of CHARACTER_CATALOG.filter(c=>owned.includes(c.id))){const card=document.createElement('div');card.className='characterCard'+(CARD_RARITY_FRAMES[c.rarity]?' hasFrame rarity'+c.rarity:'');card.style.setProperty('--rarity-glow',rarityStyle(c).edge+'66');card.setAttribute('role','button');card.tabIndex=0;card.setAttribute('aria-label','培養 '+c.name);card.onclick=()=>go('training/'+c.id+'/level');card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}};card.style.setProperty('--character-color',c.color);let progressLabel;try{const cp=characterProgress(loadProgress(user),c.id);progressLabel='Lv. '+cp.level+' · 第 '+cp.tier+' 階'}catch{progressLabel='培養資料讀取失敗'}const rarityArt=createRarityArt(c,progressLabel);if(rarityArt){card.append(rarityArt);grid.append(card);continue}const art=document.createElement('div');art.className='characterArt';const img=document.createElement('img');img.src=c.fullPortrait||c.portrait;img.alt=c.name;if(c.fullPortrait)img.style.objectFit='contain';art.append(img);const info=document.createElement('div');info.className='characterInfo';const id=document.createElement('small');id.textContent=CARD_RARITY_FRAMES[c.rarity]?CARD_RARITY_FRAMES[c.rarity].label+' · '+c.role:c.id.toUpperCase();const name=document.createElement('h3');name.textContent=c.name;info.append(id,name);info.append(createCardMetadataSvg(c,progressLabel));card.append(art,info);grid.append(card)}}
@@ -959,7 +965,7 @@ let mode='login',busy=false;
 function setMode(next){if(busy)return;mode=next;const register=mode==='register';$('loginTab').setAttribute('aria-selected',String(!register));$('registerTab').setAttribute('aria-selected',String(register));$('confirmGroup').hidden=!register;$('confirmPassword').required=register;$('password').autocomplete=register?'new-password':'current-password';$('submit').textContent=register?'建立帳號並登入':'登入指揮中心';$('password').value='';$('confirmPassword').value='';$('msg').textContent=''}
 let shownRoute=null,routeTimer=0,curtainTimer=0,pendingRoute=null;
 function route(){const user=currentUser(),[pageId,characterId,tabId]=location.hash.slice(1).split('/');const page=user?sections.find(x=>x.id===pageId):null;const character=page?.id==='training'?selectedCharacter(user,characterId):null;const tab=character?(CULTIVATION_TABS.find(t=>t.id===tabId)||CULTIVATION_TABS[0]):null;return {user,page,character,tab,key:user?user.id+':'+(page?.id||'lobby')+(character?'/'+character.id+'/'+tab.id:''):'login'}}
-function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('traitWorkshop').hidden=true;$('squadPanel').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){try{grantAdmWukongTestItems(user)}catch(err){console.warn('ADM 測試物資發放失敗',err)}$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.47':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training||page.id==='traits'||page.id==='squad';$('squadPanel').hidden=page.id!=='squad';$('traitWorkshop').hidden=page.id!=='traits';$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user);else if(page.id==='traits')renderTraitWorkshop(user);else if(page.id==='squad')renderSquad(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
+function renderNow(state,animate=false){const {user,page,character,tab,key}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('cultivation').hidden=true;$('traitWorkshop').hidden=true;$('squadPanel').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){try{grantAdmWukongTestItems(user)}catch(err){console.warn('ADM 測試物資發放失敗',err)}$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.48':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training||page.id==='traits'||page.id==='squad';$('squadPanel').hidden=page.id!=='squad';$('traitWorkshop').hidden=page.id!=='traits';$('trainingCollection').hidden=!training||!!character;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(training)showCollection(user);else if(page.id==='traits')renderTraitWorkshop(user);else if(page.id==='squad')renderSquad(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
 function clearTransition(){clearTimeout(routeTimer);clearTimeout(curtainTimer);pendingRoute=null;const c=$('routeCurtain');c.style.transition='none';c.classList.remove('cover','exit');void c.offsetWidth;c.style.transition=''}
 function render(){const state=route();if(pendingRoute===state.key)return;if(shownRoute===null||!state.user){clearTransition();renderNow(state,false);return}if(shownRoute===state.key){if(pendingRoute)clearTransition();return}if(state.character&&shownRoute?.startsWith(state.user.id+':training/'+state.character.id+'/')){clearTransition();renderNow(state,true);return}clearTransition();pendingRoute=state.key;const c=$('routeCurtain');$('routeLabel').textContent=state.character?state.character.name+' / CULTIVATION':state.page?state.page.name+' / '+state.page.code:'指揮中心 / COMMAND LOBBY';c.classList.add('cover');routeTimer=setTimeout(()=>{if(route().key!==state.key){pendingRoute=null;render();return}renderNow(state,true);c.classList.remove('cover');c.classList.add('exit');curtainTimer=setTimeout(clearTransition,350)},420)}
 function go(id){if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}render()}
