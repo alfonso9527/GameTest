@@ -3,10 +3,10 @@
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
 - [遊戲大廳](https://alfonso9527.github.io/GameTest/)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.43)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.55#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.55#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.55#shop)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.44)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.56#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.56#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.56#shop)
 
 ## 新開發對話從這裡開始
 
@@ -29,3 +29,5 @@
 目前為 GitHub Pages 靜態網站，帳號及遊戲進度主要存於瀏覽器 localStorage，登入工作階段使用 sessionStorage。沒有正式伺服器、跨裝置同步或可信任的管理權限。不要將測試資料當成正式經濟或帳號系統。
 
 本次文件基準：2026-12-08，程式提交 0c2da30da82dace20d6e809cee5be0ef16f3e08b，大廳 V0.55、戰鬥 V7.43。文件提交不變更程式版本。
+
+2026-12-08 後續：大廳 V0.56、戰鬥 V7.44，怨靈妖獸採選擇性素材載入；GitHub 原始 WebP 尚未上傳，可在戰鬥素材測試面板匯入單怪 JSON。詳見 PROGRESS 與 ASSETS。
