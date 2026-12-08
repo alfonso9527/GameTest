@@ -3,10 +3,10 @@
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
 - [遊戲大廳](https://alfonso9527.github.io/GameTest/)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.44)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.56#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.56#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.56#shop)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.45)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.57#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.57#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.57#shop)
 
 ## 新開發對話從這裡開始
 
@@ -30,4 +30,4 @@
 
 本次文件基準：2026-12-08，程式提交 0c2da30da82dace20d6e809cee5be0ef16f3e08b，大廳 V0.55、戰鬥 V7.43。文件提交不變更程式版本。
 
-2026-12-08 後續：大廳 V0.56、戰鬥 V7.44，怨靈妖獸採選擇性素材載入；GitHub 原始 WebP 尚未上傳，可在戰鬥素材測試面板匯入單怪 JSON。詳見 PROGRESS 與 ASSETS。
+2026-12-08 後續：大廳 V0.57、戰鬥 V7.45，貓妖（wraith_beast）三張原始 WebP 已納入專案，自動載入後於第二至五波混入，無須手動匯入。詳見 PROGRESS 與 ASSETS。
