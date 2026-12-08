@@ -1,0 +1,31 @@
+# 美術資源與串接規範
+
+素材統一存放 assets/。角色立繪採中國水墨畫結合厚塗；戰鬥採俯視角像素風。角色立繪與戰場角色的服飾、武器、辨識特徵一致。美術助手只負責素材，不擅改戰鬥邏輯；串接由角色或敵人助手處理。
+
+## 角色
+
+現行悟空目錄 assets/characters/sun_wukong_great_sage/，含 portrait.webp、card.webp、walk.png、attack.png、dodge.png、skill.png、staff.png、attack_fx.webp、bind_ring.webp、sea_cast.webp、sea_staff.webp、sea_wave.webp。
+
+設計規格：俯視八方向、每方向6幀、每幀64×64、整張384×512；單方向384×64。建議移動12 FPS、攻擊24 FPS、閃避18 FPS。這是原先美術規格，不代表所有現行檔案都符合；替換前必須檢查實際尺寸、幀序、朝向與程式取樣。不要將不同解析度素材當作固定64×64直接切割。
+
+悟空三版美術方向：妖性齊天大聖、大師兄、鬥戰勝佛。妖性／鬥戰勝佛無金箍；妖性服裝鳳翅紫金冠、鎖子黃金甲、赭黃袍、藕絲步雲履；鬥戰勝佛坐蓮台合掌、金箍棒橫於拇指；大師兄樸素布衣。現行戰鬥僅有已串接的素材，不代表三版皆已實裝。
+
+## 敵人（V7.43 已部署）
+
+| 戰鬥 ID | 資料夾 | 動作 |
+|---|---|---|
+| normal | assets/enemies/wolf/ | move.webp、attack.webp、death.webp |
+| fast | assets/enemies/crow/ | move.webp、attack.webp、death.webp |
+| heavy | assets/enemies/boar/ | move.webp、attack.webp、death.webp |
+
+九個 WebP 皆在 GitHub main。來源美術為橫向6幀，先前驗證尺寸2048×682；現行程式 move 12 FPS循環、attack 12 FPS單次、death 8 FPS單次。左右翻轉；定身／暈眩應停止對應動作；死亡視覺獨立於擊殺與碰撞。Boss 沿用舊圖形。原圖格式與實際畫面須再次瀏覽器驗證。素材載入失敗時現有程式保留舊圖形 fallback。
+
+## 卡牌框
+
+assets/ui/card_frames/ 下五個獨立 PNG：card_frame_N.png、card_frame_R.png、card_frame_SR.png、card_frame_SSR.png、card_frame_MY.png。參照該目錄 README。
+
+正式規則：一般藍、稀有紫、珍寶橘、傳說紅、神話黑金。原始美術稿 N 銀灰、R 藍、SR 紫、SSR 金、MY 黑金，色系有差異；現行只正式套用 N/MY 框，N 使用藍色階級標籤。其餘需重新整理色系及輪廓後再套用。保留原始立繪，外框取代舊矩形框；姓名在框內，稀有度／定位共用版型，只改配色。框體實際視覺高度對齊、等比縮放、不可左右壓縮、不得出現多餘黑邊。
+
+## 新素材交付
+
+以角色 ID 或敵人 ID 分資料夾，命名穩定，透明背景；明確提供原始尺寸、每格尺寸、幀數、排列、朝向、FPS、循環與攻擊命中時刻。上傳後驗證 GitHub 內容與素材路徑，確認 Pages 部署，再以桌機／手機測試裁切、比例、載入及效能。不得只上傳未串接就宣稱完成。
