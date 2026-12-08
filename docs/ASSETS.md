@@ -20,9 +20,9 @@
 
 九個 WebP 皆在 GitHub main。來源美術為橫向6幀，先前驗證尺寸2048×682；現行程式 move 12 FPS循環、attack 12 FPS單次、death 8 FPS單次。左右翻轉；定身／暈眩應停止對應動作；死亡視覺獨立於擊殺與碰撞。Boss 沿用舊圖形。原圖格式與實際畫面須再次瀏覽器驗證。素材載入失敗時現有程式保留舊圖形 fallback。
 
-### 新增貓妖（V7.45）
+### 新增貓妖（V7.46）
 
-ID `wraith_beast`，素材目錄 `assets/enemies/wraith_beast/`；原始三張 WebP 均為 2048×682 RGBA，橫向六幀，move.webp 16 FPS 循環、attack.webp 12 FPS 單次、death.webp 8 FPS 單次。原始檔保留，不重新壓縮。V7.45 已納入三張原始 WebP；程式會自動載入並檢查三張是否齊全，不齊全不出場，完整載入時無須手動匯入。測試面板可匯入包含 `wraith_beast/move`、`wraith_beast/attack`、`wraith_beast/death` 三個 base64 欄位的 JSON，原九張素材包保持相容。實際裁切、比例與畫面效能尚未瀏覽器驗證。
+ID `wraith_beast`，素材目錄 `assets/enemies/wraith_beast/`；原始三張 WebP 均為 2048×682 RGBA，橫向六幀，move.webp 16 FPS 循環、attack.webp 12 FPS 單次、death.webp 8 FPS 單次。原始檔保留，不重新壓縮。V7.45 已納入三張原始 WebP；程式自動載入並報告三張載入狀態。V7.46 起素材載入不再阻止生成；第一波第一隻固定為貓妖。攻擊圖缺少時改用移動圖，移動圖缺少時保留舊圖形 fallback，死亡圖缺少則略過死亡動畫；完整載入時無須手動匯入。測試面板可匯入包含 `wraith_beast/move`、`wraith_beast/attack`、`wraith_beast/death` 三個 base64 欄位的 JSON，原九張素材包保持相容。實際裁切、比例與畫面效能尚未瀏覽器驗證。
 
 ## 卡牌框
 
