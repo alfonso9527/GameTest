@@ -2,11 +2,11 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.73)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.60)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.73#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.73#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.73#shop)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.74)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.61)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.74#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.74#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.74#shop)
 
 ## 新開發對話從這裡開始
 
@@ -58,6 +58,8 @@
 
 2026-12-09：大廳 V0.71、戰鬥 V7.58，桌機主要介面排列一致化與戰鬥技能欄尺寸適配，保留手機觸控版。
 
-2026-12-09：大廳 V0.73、戰鬥 V7.60；新增 [本機關卡編輯器](https://alfonso9527.github.io/GameTest/stages.html?v=2)，可設定 10×6 路徑、配色、耐久、波次與每組怪物數量及 HP，匯出／匯入 JSON。原關卡 TD-01 保留。
+2026-12-09：大廳 V0.74、戰鬥 V7.61；新增 [本機關卡編輯器](https://alfonso9527.github.io/GameTest/stages.html?v=3)，可設定 10×6 路徑、配色、耐久、波次與每組怪物數量及 HP，匯出／匯入 JSON。原關卡 TD-01 保留。
 
-2026-12-09：大廳 V0.73、戰鬥 V7.60，關卡可建立 1–8 個入口與各自路線，各敵人組選擇入口，同波不同入口並行出怪；既有 JSON 自動相容。
+2026-12-09：大廳 V0.74、戰鬥 V7.61，關卡可建立 1–8 個入口與各自路線，各敵人組選擇入口，同波不同入口並行出怪；既有 JSON 自動相容。
+
+2026-12-09：大廳 V0.74、戰鬥 V7.61、關卡編輯器 V3，地圖挖路／填地形筆刷、入口與防線工具、自動四向最短路徑及地圖撤銷；舊關卡保留原路線。

@@ -1,4 +1,4 @@
-/* 關卡資料 schema 2（相容 schema 1）；純本機測試，無正式通關獎勵。 */
+/* 關卡資料 schema 3（相容 schema 1、2）；純本機測試，無正式通關獎勵。 */
 (function(root){
 'use strict';
 const ENEMIES={normal:{name:'狼妖',hp:240,v:.62,atk:55},fast:{name:'鴉妖',hp:155,v:.95,atk:40},heavy:{name:'野豬妖',hp:650,v:.36,atk:100},wraith_beast:{name:'貓妖',hp:155,v:.85,atk:40},snake:{name:'蛇妖',hp:360,v:.65,atk:70},bear:{name:'熊妖',hp:700,v:.34,atk:110},boss:{name:'暴君',hp:1500,v:.31,atk:145}};
@@ -7,22 +7,39 @@ const KEY='bd-local-stages-v1', DEFAULT_ID='TD-01';
 const defaultPath=[[0,2],[1,2],[2,2],[3,2],[3,3],[4,3],[5,3],[6,3],[6,2],[7,2],[8,2],[9,2]];
 function oldKinds(w){return Array.from({length:4+w*2},(_,i)=>w===1&&i===0?'wraith_beast':i===1?'snake':i===2?'bear':w===5&&i%6===0?'boss':w>=3&&i%4===0?'heavy':w>=2&&i%3===0?(i%6===3?'wraith_beast':'fast'):'normal')}
 function defaultStage(){return validate({schema:1,id:DEFAULT_ID,name:'邊境防線・測試關卡',theme:'forest',life:5,path:defaultPath.map(p=>p.slice()),waves:Array.from({length:5},(_,i)=>{const groups=[];for(const kind of oldKinds(i+1)){const last=groups[groups.length-1];if(last?.kind===kind)last.count++;else groups.push({kind,count:1,hp:ENEMIES[kind].hp})}return {groups}})})}
+// 四向最短路徑；固定搜尋順序讓相同地圖始終生成相同路線。
+function cellValid(p){return Array.isArray(p)&&p.length===2&&Number.isInteger(p[0])&&p[0]>=0&&p[0]<10&&Number.isInteger(p[1])&&p[1]>=0&&p[1]<6}
+function findRoute(roads,start,end){
+ if(!cellValid(start)||!cellValid(end)||start.join(',')===end.join(','))return [];
+ const road=new Set(roads.map(p=>p.join(','))),from=start.join(','),to=end.join(',');
+ if(!road.has(from)||!road.has(to))return [];
+ const queue=[start],prev=new Map([[from,null]]);
+ for(let i=0;i<queue.length;i++){
+  const [x,y]=queue[i],k=x+','+y;
+  if(k===to){const out=[];for(let p=to;p!==null;p=prev.get(p))out.push(p.split(',').map(Number));return out.reverse()}
+  for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){const p=[x+dx,y+dy],n=p.join(',');if(cellValid(p)&&road.has(n)&&!prev.has(n)){prev.set(n,k);queue.push(p)}}
+ }
+ return [];
+}
 function validate(s){
  // 既有本機存檔與 JSON 自動轉為第一入口，不清除或覆蓋原始資料。
  if(s?.schema===1)s={...s,schema:2,routes:[s.path],waves:Array.isArray(s.waves)?s.waves.map(w=>({...w,groups:Array.isArray(w?.groups)?w.groups.map(e=>({...e,route:0})):w?.groups})):s.waves};
+ if(s?.schema===2&&Array.isArray(s.routes)&&s.routes.every(p=>Array.isArray(p)&&p.every(cellValid)))s={...s,schema:3,roads:[...new Map(s.routes.flat().map(p=>[p.join(','),p])).values()]};
  const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
- if(!s||s.schema!==2||typeof s.id!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(s.id)||typeof s.name!=='string'||!s.name.trim()||s.name.length>60||!Object.hasOwn(THEMES,s.theme)||!int(s.life,1,999))throw Error('關卡基本資料無效');
+ if(!s||s.schema!==3||typeof s.id!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(s.id)||typeof s.name!=='string'||!s.name.trim()||s.name.length>60||!Object.hasOwn(THEMES,s.theme)||!int(s.life,1,999))throw Error('關卡基本資料無效');
  if(!Array.isArray(s.routes)||!int(s.routes.length,1,8))throw Error('入口須為 1–8 個');
+ if(!Array.isArray(s.roads)||!int(s.roads.length,2,60)||!s.roads.every(cellValid))throw Error('道路格資料無效');
+ const roads=new Set(s.roads.map(p=>p.join(',')));if(roads.size!==s.roads.length)throw Error('道路格不可重複');
  const starts=new Set(),ends=new Set();
  for(const path of s.routes){
   if(!Array.isArray(path)||!int(path.length,2,60))throw Error('每條路徑至少兩格、最多六十格');
-  const seen=new Set();path.forEach((p,i)=>{if(!Array.isArray(p)||p.length!==2||!int(p[0],0,9)||!int(p[1],0,5)||seen.has(p.join(','))||(i&&Math.abs(p[0]-path[i-1][0])+Math.abs(p[1]-path[i-1][1])!==1))throw Error('路徑必須相鄰、不可重複或超出地圖');seen.add(p.join(','))});
+  const seen=new Set();path.forEach((p,i)=>{if(!Array.isArray(p)||p.length!==2||!int(p[0],0,9)||!int(p[1],0,5)||seen.has(p.join(','))||!roads.has(p.join(','))||(i&&Math.abs(p[0]-path[i-1][0])+Math.abs(p[1]-path[i-1][1])!==1))throw Error('路徑必須相鄰、不可重複或超出地圖');seen.add(p.join(','))});
   const start=path[0].join(','),end=path[path.length-1].join(',');if(starts.has(start))throw Error('不同入口不得使用同一格');starts.add(start);ends.add(end);
  }
  for(const start of starts)if(ends.has(start))throw Error('入口與防線不可位於同一格');
  if(!Array.isArray(s.waves)||!int(s.waves.length,1,30))throw Error('波次須為 1–30');
  for(const w of s.waves){if(!w||!Array.isArray(w.groups)||!int(w.groups.length,1,100))throw Error('每波至少一組敵人');let total=0;for(const e of w.groups){if(!e||!Object.hasOwn(ENEMIES,e.kind)||!int(e.count,1,500)||!int(e.hp,1,100000000)||!int(e.route,0,s.routes.length-1))throw Error('敵人類型、數量、生命值或入口無效');total+=e.count}if(total>500)throw Error('每波最多 500 隻')}
- return {schema:2,id:s.id,name:s.name.trim(),theme:s.theme,life:s.life,routes:s.routes.map(path=>path.map(p=>p.slice())),waves:s.waves.map(w=>({groups:w.groups.map(e=>({kind:e.kind,count:e.count,hp:e.hp,route:e.route}))}))};
+ return {schema:3,id:s.id,name:s.name.trim(),theme:s.theme,life:s.life,roads:s.roads.map(p=>p.slice()),routes:s.routes.map(path=>path.map(p=>p.slice())),waves:s.waves.map(w=>({groups:w.groups.map(e=>({kind:e.kind,count:e.count,hp:e.hp,route:e.route}))}))};
 }
 function expand(stage,w){return (stage.waves[w-1]?.groups||[]).flatMap(e=>Array.from({length:e.count},()=>({kind:e.kind,hp:e.hp,route:e.route})))}
 function read(){let data=[];try{data=JSON.parse(root.localStorage.getItem(KEY)||'[]')}catch{}if(!Array.isArray(data))return [];const list=[];for(const item of data.slice(0,100)){try{const s=validate(item);if(s.id!==DEFAULT_ID&&!list.some(x=>x.id===s.id))list.push(s)}catch{}}return list}
@@ -30,5 +47,5 @@ function list(){return [defaultStage(),...read()]}
 function get(id){return list().find(s=>s.id===id)||defaultStage()}
 function save(s){s=validate(s);if(s.id===DEFAULT_ID)throw Error('原始測試關卡不可覆蓋，請另存新關卡');const a=read(),i=a.findIndex(x=>x.id===s.id);if(i<0){if(a.length>=100)throw Error('最多保存 100 個自訂關卡');a.push(s)}else a[i]=s;root.localStorage.setItem(KEY,JSON.stringify(a));return s}
 function remove(id){if(id===DEFAULT_ID)throw Error('原始關卡不可刪除');root.localStorage.setItem(KEY,JSON.stringify(read().filter(s=>s.id!==id)))}
-root.BDStages={ENEMIES,THEMES,DEFAULT_ID,defaultStage,validate,expand,list,get,save,remove,oldKinds};
+root.BDStages={ENEMIES,THEMES,DEFAULT_ID,defaultStage,validate,expand,list,get,save,remove,oldKinds,findRoute};
 })(globalThis);

@@ -1,60 +1,97 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>邊境防線｜關卡編輯器</title><link rel="stylesheet" href="portal.css?v=0.73"><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>邊境防線｜關卡編輯器</title><link rel="stylesheet" href="portal.css?v=0.74"><style>
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}header{flex:none;padding:8px 14px;gap:8px}header h1{font-size:20px;margin:0}header .links{display:flex;gap:8px;flex-wrap:wrap}main{flex:1;min-height:0;min-width:0;max-width:1600px;width:100%;margin:0 auto;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.panel{padding:12px;min-height:0;min-width:0;overflow:auto;box-shadow:none}h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:10px 0 5px}label{display:flex;flex-direction:column;gap:3px;font-size:13px;min-width:0}input,select,button,.btn{font:inherit;min-width:0}input,select{width:100%;color:#e5edf8;background:#13232e;border:1px solid #496477;padding:7px}button,.btn{padding:6px 10px;cursor:pointer}button:disabled{opacity:.4;cursor:default}.row{display:flex;gap:6px;align-items:end;flex-wrap:wrap}.row>*{flex:1 1 100px}.basic{display:grid;grid-template-columns:2fr 1fr;gap:8px}.basic label:first-child{grid-column:1/-1}#map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;aspect-ratio:10/6;max-height:46vh}.tile{min-width:0;min-height:0;padding:0;display:grid;place-items:center;border:1px solid #687c83;border-radius:0;font-size:clamp(9px,1.4vw,15px);font-weight:700;color:#e9f2f4}.tile:focus-visible{outline:2px solid #fff}.wave{background:#142330;border:1px solid #3e5968;padding:8px;margin:7px 0}.wavehead{display:flex;justify-content:space-between;gap:6px;align-items:center}.group{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.65fr) minmax(0,1fr) auto auto auto;align-items:center;gap:4px;margin:5px 0}.group button{padding:5px}.hint,#status{font-size:12px;color:#a9c8d2;line-height:1.5}#status{flex:none;min-height:22px;margin:0;padding:2px 14px;overflow-wrap:anywhere}#status[data-error=true]{color:#ffb5ae}#waveList{margin:7px 0}.group input,.group select{padding:5px}.groupHead{font-size:11px;color:#a9bdc9}.actions{display:flex;gap:5px;flex-wrap:wrap}#stageList{flex:2 1 160px}#importFile{display:none}@media(max-width:680px){header{padding:5px 8px}header h1{font-size:16px}header .links{font-size:11px}main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);padding:4px;gap:4px}.panel{padding:6px}#map{max-height:none}.group{grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,1fr) auto auto auto;font-size:11px}.group button{padding:3px}h2{font-size:15px}}
  .group{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr) auto auto auto}.tile.currentRoute{outline:2px solid #f1b861;outline-offset:-2px}.tile:focus-visible{outline:2px solid #fff;outline-offset:-2px}@media(max-width:680px){.group{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1fr) auto auto auto}.group button{padding:2px}}
-</style></head><body><header><h1>關卡編輯器</h1><div class="links"><a href="index.html?v=0.73">返回大廳</a><a href="admin.html">管理後台</a></div></header><main>
-<section class="panel"><h2>關卡與場景</h2><div class="row"><select id="stageList" aria-label="選擇關卡"></select><button id="newStage">複製為新關卡</button><button id="deleteStage">刪除</button></div><p class="hint">原始 TD-01 保留；請複製後編輯。自訂關卡只儲存在目前瀏覽器，不會更改其他玩家或正式關卡。</p><div class="basic"><label>關卡名稱<input id="stageName" maxlength="60"></label><label>場景<select id="theme"></select></label><label>防線耐久<input id="life" type="number" min="1" max="999" step="1"></label></div><h3>10 × 6 地圖</h3><div class="row"><label>正在編輯的入口<select id="routeList"></select></label><button id="addRoute">＋ 新增入口</button><button id="deleteRoute">刪除入口</button></div><div class="row"><button id="clearPath">清空路徑</button><button id="undoPath">撤銷最後一格</button></div><p class="hint">選擇入口後依序點選相鄰方格；第一格為入口，最後一格為防線。不同路線可以交會或共用終點。橙色外框為正在編輯的路線，灰色為其他路線。</p><div id="map"></div><p id="mapInfo" class="hint"></p></section>
-<section class="panel"><h2>敵人與波次</h2><div class="actions"><button id="addWave">新增波次</button><button id="save">儲存關卡</button><button id="play">使用目前設定試玩</button><button id="export">匯出 JSON</button><button id="import">匯入 JSON</button><input id="importFile" type="file" accept=".json,application/json"></div><p class="hint">每波可依順序加入多組敵人，各組設定入口、種類、數量、單隻生命值。不同入口同時出怪，各自維持組別順序及 1.45 秒出怪間隔。每波最多 500 隻、最多 30 波；攻擊力、移速及原有出怪間隔保持不變。</p><div id="waveList"></div></section></main><p id="status" role="status"></p><script src="stage-data.js?v=2"></script><script>
+#map{touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.mapTools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0}
+.mapTools button{padding:7px 3px;font-size:clamp(10px,1.4vw,14px);white-space:normal}
+.mapTools button[aria-pressed=true]{background:#294e50;border-color:#83dfcc;color:#d6fff5}
+.tile{cursor:crosshair}.tile.currentRoute{outline:2px solid #f1b861;outline-offset:-2px}
+#mapInfo[data-error=true]{color:#ffb5ae}
+</style></head><body><header><h1>關卡編輯器</h1><div class="links"><a href="index.html?v=0.74">返回大廳</a><a href="admin.html">管理後台</a></div></header><main>
+<section class="panel"><h2>關卡與場景</h2><div class="row"><select id="stageList" aria-label="選擇關卡"></select><button id="newStage">複製為新關卡</button><button id="deleteStage">刪除</button></div><p class="hint">原始 TD-01 保留；請複製後編輯。自訂關卡只儲存在目前瀏覽器，不會更改其他玩家或正式關卡。</p><div class="basic"><label>關卡名稱<input id="stageName" maxlength="60"></label><label>場景<select id="theme"></select></label><label>防線耐久<input id="life" type="number" min="1" max="999" step="1"></label></div><h3>10 × 6 地圖</h3><div class="row"><label>正在編輯的入口<select id="routeList"></select></label><button id="addRoute">＋ 新增入口</button><button id="deleteRoute">刪除入口</button></div><div class="row"><button id="clearPath">清空道路</button><button id="undoPath">撤銷地圖操作</button></div><div class="mapTools" role="group" aria-label="地圖工具"><button data-tool="dig" aria-pressed="true">挖路</button><button data-tool="erase" aria-pressed="false">填回地形</button><button data-tool="entry" aria-pressed="false">設定入口</button><button data-tool="end" aria-pressed="false">設定防線</button></div><p class="hint">選擇工具後在地圖上點擊或按住拖曳挖路／填地形。選擇入口編號，再指定入口與防線；橙色外框與數字為自動計算的最短路徑，灰色道路均可移動及部署。</p><div id="map"></div><p id="mapInfo" class="hint"></p></section>
+<section class="panel"><h2>敵人與波次</h2><div class="actions"><button id="addWave">新增波次</button><button id="save">儲存關卡</button><button id="play">使用目前設定試玩</button><button id="export">匯出 JSON</button><button id="import">匯入 JSON</button><input id="importFile" type="file" accept=".json,application/json"></div><p class="hint">每波可依順序加入多組敵人，各組設定入口、種類、數量、單隻生命值。不同入口同時出怪，各自維持組別順序及 1.45 秒出怪間隔。每波最多 500 隻、最多 30 波；攻擊力、移速及原有出怪間隔保持不變。</p><div id="waveList"></div></section></main><p id="status" role="status"></p><script src="stage-data.js?v=3"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),D=BDStages;
-let draft=D.defaultStage(),dirty=false,activeRoute=0;
+let draft=D.defaultStage(),dirty=false,activeRoute=0,tool='dig',ends=[],undo=[],painting=null;
 function msg(s,error=false){$('status').textContent=s;$('status').dataset.error=String(error)}
 function E(tag,txt){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
 function button(txt,fn,disabled=false){const e=E('button',txt);e.type='button';e.disabled=disabled;e.onclick=fn;return e}
 function options(select,items,value){select.replaceChildren(...items.map(([v,n])=>{const o=E('option',n);o.value=v;return o}));select.value=value}
 function refreshList(){options($('stageList'),D.list().map(s=>[s.id,s.name]),draft.id);if(!$('stageList').value){const o=E('option',draft.name+'（未儲存）');o.value=draft.id;$('stageList').append(o);$('stageList').value=draft.id}}
 function mark(){dirty=true;$('deleteStage').disabled=draft.id===D.DEFAULT_ID;msg('尚未儲存的變更')}
-function load(s){draft=JSON.parse(JSON.stringify(s));dirty=false;activeRoute=0;refreshList();$('stageName').value=draft.name;$('theme').value=draft.theme;$('life').value=draft.life;$('deleteStage').disabled=draft.id===D.DEFAULT_ID;renderMap();renderWaves();msg('已載入 '+draft.name)}
+function load(s){draft=JSON.parse(JSON.stringify(s));dirty=false;activeRoute=0;ends=draft.routes.map(p=>({start:p[0].slice(),end:p[p.length-1].slice()}));undo=[];setTool('dig');refreshList();$('stageName').value=draft.name;$('theme').value=draft.theme;$('life').value=draft.life;$('deleteStage').disabled=draft.id===D.DEFAULT_ID;renderMap();renderWaves();msg('已載入 '+draft.name)}
 function routeOptions(){return draft.routes.map((_,i)=>[String(i),'入口 '+(i+1)])}
+function setTool(v){tool=v;for(const b of document.querySelectorAll('[data-tool]'))b.setAttribute('aria-pressed',String(b.dataset.tool===v))}
+function same(a,b){return !!a&&!!b&&a[0]===b[0]&&a[1]===b[1]}
+function remember(){undo.push(JSON.stringify({roads:draft.roads,routes:draft.routes,ends}));if(undo.length>60)undo.shift()}
+function recompute(){draft.routes=ends.map(e=>D.findRoute(draft.roads,e.start,e.end))}
+function addRoad(p){if(draft.roads.some(c=>same(c,p)))return false;draft.roads.push(p.slice());return true}
+function paint(p){
+ if(tool==='dig')return addRoad(p);
+ if(tool==='erase'){
+  if(ends.some(e=>same(e.start,p)||same(e.end,p)))return false;
+  const i=draft.roads.findIndex(c=>same(c,p));if(i<0)return false;draft.roads.splice(i,1);return true;
+ }
+ return false;
+}
+function placeEndpoint(p){
+ const e=ends[activeRoute],isEntry=tool==='entry';
+ if(isEntry?ends.some((v,i)=>(i!==activeRoute&&same(v.start,p))||same(v.end,p)):ends.some(v=>same(v.start,p))){msg('入口不可重複，也不可與防線重合',true);return}
+ if(same(isEntry?e.start:e.end,p))return;
+ remember();if(isEntry)e.start=p.slice();else e.end=p.slice();addRoad(p);recompute();mark();renderMap();
+}
+function applyStroke(from,to){
+ let x=from[0],y=from[1],changed=paint([x,y]);
+ const dx=Math.abs(to[0]-x),dy=Math.abs(to[1]-y),sx=Math.sign(to[0]-x),sy=Math.sign(to[1]-y);let ix=0,iy=0;
+ // 逐步補齊四向連續格，避免滑鼠快速移動時漏掉道路。
+ while(ix<dx||iy<dy){if(ix<dx&&(iy>=dy||(ix+.5)/dx<=(iy+.5)/dy)){x+=sx;ix++}else{y+=sy;iy++}changed=paint([x,y])||changed}
+ if(changed){recompute();mark();renderMap()}
+}
 function renderMap(){
- const map=$('map'),t=D.THEMES[draft.theme],path=draft.routes[activeRoute];
- options($('routeList'),routeOptions(),String(activeRoute));$('addRoute').disabled=draft.routes.length>=8;$('deleteRoute').disabled=draft.routes.length===1;
+ const map=$('map'),t=D.THEMES[draft.theme],path=draft.routes[activeRoute]||[];
+ options($('routeList'),routeOptions(),String(activeRoute));$('addRoute').disabled=draft.routes.length>=8;$('deleteRoute').disabled=draft.routes.length===1;$('undoPath').disabled=!undo.length;
  map.replaceChildren();
  for(let y=0;y<6;y++)for(let x=0;x<10;x++){
-  const n=path.findIndex(p=>p[0]===x&&p[1]===y);
-  const starts=draft.routes.map((p,i)=>p[0]?.[0]===x&&p[0]?.[1]===y?i+1:0).filter(Boolean);
-  const end=draft.routes.some(p=>p.length>1&&p[p.length-1][0]===x&&p[p.length-1][1]===y);
-  const road=draft.routes.some(p=>p.some(c=>c[0]===x&&c[1]===y));
-  const b=button(starts.length?'入'+starts.join('/'):end?'防線':n>=0?String(n+1):road?'·':'',()=>{
-   if(n>=0&&n===path.length-1)path.pop();
-   else if(n>=0){msg('只能撤銷目前路線最後一格',true);return}
-   else{const p=path[path.length-1];if(p&&Math.abs(p[0]-x)+Math.abs(p[1]-y)!==1){msg('請選擇與最後一格相鄰的方格',true);return}
-    if(!p&&starts.length){msg('此格已有入口',true);return}path.push([x,y])}
-   mark();renderMap()
-  });
-  b.className='tile'+(n>=0?' currentRoute':'');b.style.background=starts.length?'#884951':end?'#326f90':road?t.road:t.ground[(x+y)%2];b.setAttribute('aria-label','第 '+(x+1)+' 欄 '+(y+1)+' 列 '+(starts.length?'入口 '+starts.join('/') :end?'防線':n>=0?'路徑 '+(n+1):road?'其他路徑':'地形'));map.append(b);
+  const p=[x,y],n=path.findIndex(c=>same(c,p)),starts=ends.map((e,i)=>same(e.start,p)?i+1:0).filter(Boolean),end=ends.some(e=>same(e.end,p)),road=draft.roads.some(c=>same(c,p));
+  const b=E('button',starts.length?'入'+starts.join('/'):end?'防線':n>=0?String(n+1):'');b.type='button';b.dataset.cell=x+','+y;b.className='tile'+(n>=0?' currentRoute':'');b.style.background=starts.length?'#884951':end?'#326f90':road?t.road:t.ground[(x+y)%2];
+  b.setAttribute('aria-label','第 '+(x+1)+' 欄 '+(y+1)+' 列 '+(starts.length?'入口 '+starts.join('/'):end?'防線':road?'道路':'地形'));map.append(b);
  }
- $('mapInfo').textContent='共 '+draft.routes.length+' 個入口｜入口 '+(activeRoute+1)+' 路徑 '+path.length+' 格｜全部路線均可部署及移動';
+ const invalid=ends.map((e,i)=>draft.routes[i]?.length>=2?null:i+1).filter(n=>n!==null);
+ $('mapInfo').dataset.error=String(invalid.length>0);
+ $('mapInfo').textContent='道路 '+draft.roads.length+' 格｜入口 '+(activeRoute+1)+'：'+(path.length?path.length+' 格':'未連通')+(invalid.length?'｜請完成入口 '+invalid.join('、')+' 的路線':'｜所有入口已連通');
 }
+function pointerCell(target){const b=target?.closest?.('[data-cell]');return b&&$('map').contains(b)?b.dataset.cell.split(',').map(Number):null}
+const mapEl=$('map');
+mapEl.addEventListener('pointerdown',e=>{
+ if(e.button!==0||painting)return;const p=pointerCell(e.target);if(!p)return;e.preventDefault();
+ if(tool==='entry'||tool==='end'){placeEndpoint(p);return}
+ remember();painting={id:e.pointerId,last:p};mapEl.setPointerCapture(e.pointerId);applyStroke(p,p);renderMap();
+});
+mapEl.addEventListener('pointermove',e=>{if(painting?.id!==e.pointerId)return;const p=pointerCell(document.elementFromPoint(e.clientX,e.clientY));if(!p){painting.last=null;return}applyStroke(painting.last||p,p);painting.last=p});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])mapEl.addEventListener(type,e=>{if(painting?.id===e.pointerId)painting=null});
+mapEl.addEventListener('click',e=>{if(e.detail!==0)return;const p=pointerCell(e.target);if(!p)return;if(tool==='entry'||tool==='end')placeEndpoint(p);else{remember();applyStroke(p,p);renderMap()}});
+for(const b of document.querySelectorAll('[data-tool]'))b.onclick=()=>setTool(b.dataset.tool);
 function num(value,min,max,fn){const e=E('input');e.type='number';e.min=min;e.max=max;e.step=1;e.value=value;e.oninput=()=>{fn(e.value===''?NaN:Number(e.value));mark()};return e}
 function renderWaves(){const box=$('waveList');box.replaceChildren();draft.waves.forEach((w,wi)=>{const el=E('div');el.className='wave';const head=E('div');head.className='wavehead';const title=E('strong','第 '+(wi+1)+' 波');head.append(title,button('↑',()=>{[draft.waves[wi-1],draft.waves[wi]]=[draft.waves[wi],draft.waves[wi-1]];mark();renderWaves()},wi===0),button('↓',()=>{[draft.waves[wi+1],draft.waves[wi]]=[draft.waves[wi],draft.waves[wi+1]];mark();renderWaves()},wi===draft.waves.length-1),button('刪除波次',()=>{draft.waves.splice(wi,1);mark();renderWaves()},draft.waves.length===1));el.append(head);const h=E('div');h.className='group groupHead';for(const t of ['入口','敵人種類','數量','單隻 HP','順序','',''])h.append(E('span',t));el.append(h);w.groups.forEach((g,gi)=>{const row=E('div');row.className='group';const sel=E('select');options(sel,Object.entries(D.ENEMIES).map(([k,e])=>[k,e.name]),g.kind);sel.setAttribute('aria-label','敵人種類');const count=num(g.count,1,500,v=>g.count=v),hp=num(g.hp,1,100000000,v=>g.hp=v);count.setAttribute('aria-label','數量');hp.setAttribute('aria-label','單隻生命值');sel.onchange=()=>{g.kind=sel.value;g.hp=D.ENEMIES[g.kind].hp;hp.value=g.hp;mark()};const route=E('select');options(route,routeOptions(),String(g.route));route.setAttribute('aria-label','出怪入口');route.onchange=()=>{g.route=Number(route.value);mark()};row.append(route,sel,count,hp,button('↑',()=>{[w.groups[gi-1],w.groups[gi]]=[w.groups[gi],w.groups[gi-1]];mark();renderWaves()},gi===0),button('↓',()=>{[w.groups[gi+1],w.groups[gi]]=[w.groups[gi],w.groups[gi+1]];mark();renderWaves()},gi===w.groups.length-1),button('×',()=>{w.groups.splice(gi,1);mark();renderWaves()},w.groups.length===1));el.append(row)});el.append(button('＋ 新增敵人組',()=>{w.groups.push({kind:'normal',count:1,hp:D.ENEMIES.normal.hp,route:activeRoute});mark();renderWaves()},w.groups.length>=100));box.append(el)});$('addWave').disabled=draft.waves.length>=30}
 function uniqueId(){return 'custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
 function copyStage(){draft.id=uniqueId();draft.name=(draft.name+'（副本）').slice(0,60);$('stageName').value=draft.name;refreshList();mark()}
-function persist(){if(draft.id===D.DEFAULT_ID)throw Error('請先按「複製為新關卡」；原始關卡不可覆蓋');draft=D.save(draft);dirty=false;refreshList();msg('已儲存 '+draft.name);return draft}
+function persist(){if(draft.routes.some(p=>p.length<2))throw Error('請先連通所有入口與防線');if(draft.id===D.DEFAULT_ID)throw Error('請先按「複製為新關卡」；原始關卡不可覆蓋');draft=D.save(draft);dirty=false;refreshList();msg('已儲存 '+draft.name);return draft}
 function attempt(fn){try{fn()}catch(e){msg(e.message||String(e),true)}}
 options($('theme'),Object.entries(D.THEMES).map(([k,t])=>[k,t.name]),'forest');
 $('stageList').onchange=()=>{const id=$('stageList').value;if(id===draft.id)return;if(dirty&&!confirm('放棄尚未儲存的變更？')){$('stageList').value=draft.id;return}load(D.get(id))};
 $('newStage').onclick=copyStage;$('deleteStage').onclick=()=>attempt(()=>{if(confirm('刪除目前自訂關卡？')){D.remove(draft.id);load(D.defaultStage())}});
 $('stageName').oninput=()=>{draft.name=$('stageName').value;mark()};$('theme').onchange=()=>{draft.theme=$('theme').value;mark();renderMap()};$('life').oninput=()=>{draft.life=$('life').value===''?NaN:Number($('life').value);mark()};
 $('routeList').onchange=()=>{activeRoute=Number($('routeList').value);renderMap()};
-$('addRoute').onclick=()=>{if(draft.routes.length>=8)return;draft.routes.push([]);activeRoute=draft.routes.length-1;mark();renderMap();renderWaves()};
+$('addRoute').onclick=()=>{if(draft.routes.length>=8)return;draft.routes.push([]);ends.push({start:null,end:null});undo=[];activeRoute=draft.routes.length-1;setTool('entry');mark();renderMap();renderWaves()};
 $('deleteRoute').onclick=()=>{if(draft.routes.length<=1)return;
  if(draft.waves.some(w=>w.groups.some(g=>g.route===activeRoute))){msg('仍有敵人使用此入口，請先更改其出怪入口',true);return}
- draft.routes.splice(activeRoute,1);for(const w of draft.waves)for(const g of w.groups)if(g.route>activeRoute)g.route--;
+ draft.routes.splice(activeRoute,1);ends.splice(activeRoute,1);undo=[];for(const w of draft.waves)for(const g of w.groups)if(g.route>activeRoute)g.route--;
  activeRoute=Math.min(activeRoute,draft.routes.length-1);mark();renderMap();renderWaves()};
-$('clearPath').onclick=()=>{draft.routes[activeRoute]=[];mark();renderMap()};$('undoPath').onclick=()=>{draft.routes[activeRoute].pop();mark();renderMap()};
+$('clearPath').onclick=()=>{remember();draft.roads=[...new Map(ends.flatMap(e=>[e.start,e.end]).filter(Boolean).map(p=>[p.join(','),p.slice()])).values()];recompute();mark();renderMap()};
+$('undoPath').onclick=()=>{if(!undo.length)return;const s=JSON.parse(undo.pop());draft.roads=s.roads;draft.routes=s.routes;ends=s.ends;mark();renderMap()};
 $('addWave').onclick=()=>{draft.waves.push({groups:[{kind:'normal',count:1,hp:D.ENEMIES.normal.hp,route:activeRoute}]});mark();renderWaves()};
 $('save').onclick=()=>attempt(persist);
-$('play').onclick=()=>attempt(()=>{const s=draft.id===D.DEFAULT_ID&&!dirty?D.defaultStage():persist();location.href='game.html?v=7.60&stage='+encodeURIComponent(s.id)});
+$('play').onclick=()=>attempt(()=>{const s=draft.id===D.DEFAULT_ID&&!dirty?D.defaultStage():persist();location.href='game.html?v=7.61&stage='+encodeURIComponent(s.id)});
 $('export').onclick=()=>attempt(()=>{const s=D.validate(draft),url=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'})),a=E('a');a.href=url;a.download=s.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('已匯出關卡 JSON')});
 $('import').onclick=()=>$('importFile').click();$('importFile').onchange=async()=>{const file=$('importFile').files[0];if(!file)return;try{if(file.size>1000000)throw Error('JSON 超過 1 MB');const s=D.validate(JSON.parse(await file.text()));if(dirty&&!confirm('放棄尚未儲存的變更？'))return;s.id=uniqueId();load(s);mark();msg('已匯入為新關卡，請儲存或試玩')}catch(e){msg(e.message,true)}finally{$('importFile').value=''}};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});

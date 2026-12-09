@@ -36,4 +36,4 @@
 
 詳細見 [RULES](docs/RULES.md)、[CHARACTERS](docs/CHARACTERS.md)、[ASSETS](docs/ASSETS.md)。
 
-- 關卡資料統一由 stage-data.js（schema 2，相容 schema 1）管理，編輯器 stages.html；更新戰鬥入口版本時一併更新 stages.html 的試玩連結及必要的 stage-data.js 資源版本。自訂關卡只在本機保存，不涉及正式獎勵。
+- 關卡資料統一由 stage-data.js（schema 3，相容 schema 1、2）管理，編輯器 stages.html；更新戰鬥入口版本時一併更新 stages.html 的試玩連結及必要的 stage-data.js 資源版本。自訂關卡只在本機保存，不涉及正式獎勵。
