@@ -2,11 +2,11 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.67)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.54)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.67#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.67#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.67#shop)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.68)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.55)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.68#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.68#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.68#shop)
 
 ## 新開發對話從這裡開始
 
@@ -49,3 +49,5 @@
 2026-12-09：大廳 V0.66、戰鬥 V7.53，戰鬥部署與 Tab 卡片沿用培養頁 N／MY 原始稀有度框及裁切比例，只顯示圖像。
 
 2026-12-09：大廳 V0.67、戰鬥 V7.54，入口連結統一帶版本號；新增 version.json，啟動、重新登入及從瀏覽器返回快取頁時檢查版本，保留 URL 分頁、測試參數及存檔。
+
+2026-12-09：大廳 V0.68、戰鬥 V7.55，準備／Tab／拖曳卡片恢復編隊同款姓名牌，不顯示其他數值。
