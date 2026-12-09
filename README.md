@@ -3,10 +3,10 @@
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
 - [遊戲大廳](https://alfonso9527.github.io/GameTest/)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.51)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.64#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.64#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.64#shop)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.52)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.65#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.65#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.65#shop)
 
 ## 新開發對話從這裡開始
 
@@ -43,3 +43,5 @@
 2026-12-09：大廳 V0.63、戰鬥 V7.50，所有敵人攻擊動畫播放期間鎖定路徑位移，動畫結束才恢復移動。
 
 2026-12-09：大廳 V0.64、戰鬥 V7.51，戰鬥移除常駐右欄，準備右下開始、作戰卡片滑下、右側冷卻技能圖示、Tab 戰術抽屜（12% 子彈時間、換角、暫停、退出）。
+
+2026-12-09：大廳 V0.65、戰鬥 V7.52，戰鬥底部卡片只顯示圖片，開始／暫停／退出固定右下，成功換角自動關閉 Tab 抽屜並恢復戰鬥。
