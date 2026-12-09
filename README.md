@@ -4,9 +4,9 @@
 
 - [遊戲大廳](https://alfonso9527.github.io/GameTest/)
 - [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.48)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.60#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.60#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.60#shop)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.61#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.61#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.61#shop)
 
 ## 新開發對話從這裡開始
 
@@ -35,3 +35,5 @@
 2026-12-09：大廳 V0.59、戰鬥 V7.47，新增大型蛇妖與熊妖，三組動畫已加入專案，測試關第一波依序生成貓妖、蛇妖、熊妖，保留原波次數量。正式能力待定。
 
 2026-12-09：大廳 V0.60、戰鬥 V7.48，蛇妖與熊妖改用六張重新去背的透明 PNG；其他敵人保留 WebP。原數值、波次及動畫定位不變。
+
+2026-12-09：大廳 V0.61，角色突破成功並保存後，自動返回同角色等級分頁並保留成功訊息；未成功則留在突破頁。戰鬥仍 V7.48。
