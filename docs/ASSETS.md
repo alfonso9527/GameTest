@@ -18,7 +18,7 @@
 | fast | assets/enemies/crow/ | move.webp、attack.webp、death.webp |
 | heavy | assets/enemies/boar/ | move.webp、attack.webp、death.webp |
 
-九個 WebP 皆在 GitHub main。來源美術為橫向6幀，先前驗證尺寸2048×682；現行程式 move 12 FPS循環、attack 12 FPS單次、death 8 FPS單次。左右翻轉；定身／暈眩應停止對應動作；死亡視覺獨立於擊殺與碰撞。Boss 沿用舊圖形。原圖格式與實際畫面須再次瀏覽器驗證。素材載入失敗時現有程式保留舊圖形 fallback。
+九個 WebP 皆在 GitHub main。來源美術為橫向6幀，先前驗證尺寸2048×682；現行程式 move 12 FPS循環、attack 12 FPS單次、death 8 FPS單次。左右翻轉；定身／暈眩應停止對應動作；死亡視覺獨立於擊殺與碰撞。V7.49 Boss 改為暴君專屬素材（見下）。原圖格式與實際畫面須再次瀏覽器驗證。素材載入失敗時現有程式保留舊圖形 fallback。
 
 ### 新增貓妖（V7.46）
 
@@ -34,6 +34,18 @@ ID `wraith_beast`，素材目錄 `assets/enemies/wraith_beast/`；原始三張 W
 | bear | assets/enemies/bear/ | 8 | 12 | 8 | 112 |
 
 V7.48 依白底回報重新從原始 RGB 合圖計算 Alpha 並去除白色混色邊緣，改用 move.png、attack.png、death.png（2048×682 RGBA），舊 WebP 保留但不再自動載入；深綠底色離線合成無白色矩形，半透明煙霧為估算。JSON 匯入兼容 PNG/WebP。移動循環、其餘單次，預設朝右、依方向翻轉。顯示位置沿用腳底錨點，不擴大碰撞。JSON 匯入接受 snake/ 或 bear/ 三個動作欄位。攻擊傷害時機沿用既有敵人邏輯，尚未做逐幀攻擊命中同步；實際動畫及手機效能待測。
+
+### Boss 暴君（V7.49）
+
+沿用戰鬥 ID `boss`，素材路徑 `assets/enemies/tyrant/`。原始 2048×682 RGBA 合圖上／中／下排拆分，去除原圖標籤、分隔線及少量相鄰幀碎片，保留原始造型與透明度，腳底基準 y=236；每格 320×256。圖上標示 8/12/12，但實際可辨識姿勢為 8/11/11，不補造額外幀。
+
+| 動作 | 檔名 | 尺寸 | 幀數 | FPS |
+|---|---|---|---:|---:|
+| 移動 | move.png | 2560×256 | 8 | 8 |
+| 攻擊 | attack.png | 3520×256 | 11 | 10 |
+| 死亡 | death.png | 3520×256 | 11 | 8 |
+
+移動循環，其餘單次；顯示寬 190 世界單位，左右翻轉，不改碰撞與傷害。每個動作皆有獨立幀數和素材尺寸驗證；其他敵人保留原規格。透明底合成預覽已驗證，實際戰鬥畫面待測。
 
 ## 卡牌框
 

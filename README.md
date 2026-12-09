@@ -3,10 +3,10 @@
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
 - [遊戲大廳](https://alfonso9527.github.io/GameTest/)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.48)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.61#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.61#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.61#shop)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.49)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.62#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.62#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.62#shop)
 
 ## 新開發對話從這裡開始
 
@@ -37,3 +37,5 @@
 2026-12-09：大廳 V0.60、戰鬥 V7.48，蛇妖與熊妖改用六張重新去背的透明 PNG；其他敵人保留 WebP。原數值、波次及動畫定位不變。
 
 2026-12-09：大廳 V0.61，角色突破成功並保存後，自動返回同角色等級分頁並保留成功訊息；未成功則留在突破頁。戰鬥仍 V7.48。
+
+2026-12-09：大廳 V0.62、戰鬥 V7.49，原 Boss 換為暴君，地圖上緣顯示獨立 Boss 血條與名稱，普通小怪保留小血條但移除頭頂名稱。
