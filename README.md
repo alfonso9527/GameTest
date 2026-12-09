@@ -2,11 +2,11 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.70)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.57)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.70#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.70#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.70#shop)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.71)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.58)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.71#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.71#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.71#shop)
 
 ## 新開發對話從這裡開始
 
@@ -55,3 +55,5 @@
 2026-12-09：大廳 V0.69、戰鬥 V7.56，護盾獨立 HUD 欄取代部署數，準備／Tab 右側三欄兩排卡片，拖曳紅色格定位。
 
 2026-12-09：大廳 V0.70、戰鬥 V7.57，作戰中成功換角後全隊共用 3 秒戰鬥時間冷卻；卡片灰化並顯示剩餘秒數。
+
+2026-12-09：大廳 V0.71、戰鬥 V7.58，桌機主要介面排列一致化與戰鬥技能欄尺寸適配，保留手機觸控版。
