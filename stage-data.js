@@ -49,7 +49,19 @@ function expand(stage,w){return (stage.waves[w-1]?.groups||[]).flatMap(e=>Array.
 function read(){let data=[];try{data=JSON.parse(root.localStorage.getItem(KEY)||'[]')}catch{}if(!Array.isArray(data))return [];const list=[];for(const item of data.slice(0,100)){try{const s=validate(item);if(s.id!==DEFAULT_ID&&!list.some(x=>x.id===s.id))list.push(s)}catch{}}return list}
 function list(){return [defaultStage(),...read()]}
 function get(id){return list().find(s=>s.id===id)||defaultStage()}
-function save(s){s=validate(s);if(s.id===DEFAULT_ID)throw Error('原始測試關卡不可覆蓋，請另存新關卡');const a=read(),i=a.findIndex(x=>x.id===s.id);if(i<0){if(a.length>=100)throw Error('最多保存 100 個自訂關卡');a.push(s)}else a[i]=s;root.localStorage.setItem(KEY,JSON.stringify(a));return s}
-function remove(id){if(id===DEFAULT_ID)throw Error('原始關卡不可刪除');root.localStorage.setItem(KEY,JSON.stringify(read().filter(s=>s.id!==id)))}
-root.BDStages={ENEMIES,THEMES,DEFAULT_ID,defaultStage,validate,expand,list,get,save,remove,oldKinds,findRoute,cellValid,validSize,MIN_DIM,MAX_DIM};
+// 僅本機測試權限，並非伺服器身分驗證。正式連線不可相信瀏覽器資料。
+function currentLocalUser(){
+ try{
+  const id=root.sessionStorage.getItem('bd-local-session-v1');
+  if(typeof id!=='string'||!id)return null;
+  const accounts=JSON.parse(root.localStorage.getItem('bd-local-accounts-v1')||'[]');
+  if(!Array.isArray(accounts))return null;
+  return accounts.find(a=>a&&a.id===id)||null;
+ }catch{return null}
+}
+function canEdit(){const u=currentLocalUser();return !!u&&typeof u.name==='string'&&u.name.trim().normalize('NFKC').toLowerCase()==='adm'}
+function requireEditor(){if(!canEdit())throw Error('僅限 ADM 測試帳號編輯關卡')}
+function save(s){requireEditor();s=validate(s);if(s.id===DEFAULT_ID)throw Error('原始測試關卡不可覆蓋，請另存新關卡');const a=read(),i=a.findIndex(x=>x.id===s.id);if(i<0){if(a.length>=100)throw Error('最多保存 100 個自訂關卡');a.push(s)}else a[i]=s;root.localStorage.setItem(KEY,JSON.stringify(a));return s}
+function remove(id){requireEditor();if(id===DEFAULT_ID)throw Error('原始關卡不可刪除');root.localStorage.setItem(KEY,JSON.stringify(read().filter(s=>s.id!==id)))}
+root.BDStages={ENEMIES,THEMES,DEFAULT_ID,defaultStage,validate,expand,list,get,save,remove,oldKinds,findRoute,cellValid,validSize,MIN_DIM,MAX_DIM,currentLocalUser,canEdit,requireEditor};
 })(globalThis);
