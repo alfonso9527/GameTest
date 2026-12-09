@@ -3,10 +3,10 @@
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
 - [遊戲大廳](https://alfonso9527.github.io/GameTest/)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.47)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.59#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.59#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.59#shop)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.48)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.60#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.60#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.60#shop)
 
 ## 新開發對話從這裡開始
 
@@ -33,3 +33,5 @@
 2026-12-08 後續：大廳 V0.58、戰鬥 V7.46，貓妖（wraith_beast）三張原始 WebP 已納入專案，第一波第一隻即出場，後續各波混入，生成不受素材載入影響，無須手動匯入。詳見 PROGRESS 與 ASSETS。
 
 2026-12-09：大廳 V0.59、戰鬥 V7.47，新增大型蛇妖與熊妖，三組動畫已加入專案，測試關第一波依序生成貓妖、蛇妖、熊妖，保留原波次數量。正式能力待定。
+
+2026-12-09：大廳 V0.60、戰鬥 V7.48，蛇妖與熊妖改用六張重新去背的透明 PNG；其他敵人保留 WebP。原數值、波次及動畫定位不變。

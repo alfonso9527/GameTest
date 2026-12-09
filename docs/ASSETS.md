@@ -24,7 +24,7 @@
 
 ID `wraith_beast`，素材目錄 `assets/enemies/wraith_beast/`；原始三張 WebP 均為 2048×682 RGBA，橫向六幀，move.webp 16 FPS 循環、attack.webp 12 FPS 單次、death.webp 8 FPS 單次。原始檔保留，不重新壓縮。V7.45 已納入三張原始 WebP；程式自動載入並報告三張載入狀態。V7.46 起素材載入不再阻止生成；第一波第一隻固定為貓妖。攻擊圖缺少時改用移動圖，移動圖缺少時保留舊圖形 fallback，死亡圖缺少則略過死亡動畫；完整載入時無須手動匯入。測試面板可匯入包含 `wraith_beast/move`、`wraith_beast/attack`、`wraith_beast/death` 三個 base64 欄位的 JSON，原九張素材包保持相容。實際裁切、比例與畫面效能尚未瀏覽器驗證。
 
-### 蛇妖與熊妖（V7.47）
+### 蛇妖與熊妖（V7.48）
 
 使用者提供的兩張 2048×682 RGB 三排六幀合圖，原棋盤格為實際像素。上排移動、中排攻擊、下排死亡；按各排實際間隙分割、近白背景去背、保留原比例並統一腳底 y=440，再無損存成三張各 2048×682 RGBA WebP。去背為估算，半透明煙霧邊緣需實際畫面檢查。
 
@@ -33,7 +33,7 @@ ID `wraith_beast`，素材目錄 `assets/enemies/wraith_beast/`；原始三張 W
 | snake | assets/enemies/snake/ | 10 | 12 | 8 | 120 |
 | bear | assets/enemies/bear/ | 8 | 12 | 8 | 112 |
 
-兩組均為 move.webp、attack.webp、death.webp；移動循環、其餘單次，預設朝右、依方向翻轉。顯示位置沿用腳底錨點，不擴大碰撞。JSON 匯入接受 snake/ 或 bear/ 三個動作欄位。攻擊傷害時機沿用既有敵人邏輯，尚未做逐幀攻擊命中同步；實際動畫及手機效能待測。
+V7.48 依白底回報重新從原始 RGB 合圖計算 Alpha 並去除白色混色邊緣，改用 move.png、attack.png、death.png（2048×682 RGBA），舊 WebP 保留但不再自動載入；深綠底色離線合成無白色矩形，半透明煙霧為估算。JSON 匯入兼容 PNG/WebP。移動循環、其餘單次，預設朝右、依方向翻轉。顯示位置沿用腳底錨點，不擴大碰撞。JSON 匯入接受 snake/ 或 bear/ 三個動作欄位。攻擊傷害時機沿用既有敵人邏輯，尚未做逐幀攻擊命中同步；實際動畫及手機效能待測。
 
 ## 卡牌框
 
