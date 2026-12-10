@@ -1,8 +1,8 @@
 // Shared by the cultivation screen and combat. No progress writes.
 (function(root){
 'use strict';
-// 凱爾數值暫沿用既有先鋒試玩值；正式五維待使用者指定。
-const CHARACTER_BASE_STATS={"vanguard":{"hp":1250,"attack":180,"attackInterval":0.42,"moveSpeed":235,"dodgeSpeed":780},"defender":{"hp":2400,"attack":140,"attackInterval":0.55,"moveSpeed":235,"dodgeSpeed":780},"sniper":{"hp":1000,"attack":190,"attackInterval":0.48,"moveSpeed":235,"dodgeSpeed":780},"caster":{"hp":1100,"attack":230,"attackInterval":0.65,"moveSpeed":235,"dodgeSpeed":780},"medic":{"hp":1350,"attack":150,"attackInterval":0.48,"moveSpeed":235,"dodgeSpeed":780},"sun_wukong_great_sage":{"hp":1700,"attack":220,"attackInterval":0.48,"moveSpeed":235,"dodgeSpeed":780},"kyle":{"hp":1250,"attack":180,"attackInterval":0.42,"moveSpeed":235,"dodgeSpeed":780}};
+// 凱爾 Lv.1 正式五維（2026-12-11 使用者確認）；攻速精確為每秒 2.38 次。
+const CHARACTER_BASE_STATS={"vanguard":{"hp":1250,"attack":180,"attackInterval":0.42,"moveSpeed":235,"dodgeSpeed":780},"defender":{"hp":2400,"attack":140,"attackInterval":0.55,"moveSpeed":235,"dodgeSpeed":780},"sniper":{"hp":1000,"attack":190,"attackInterval":0.48,"moveSpeed":235,"dodgeSpeed":780},"caster":{"hp":1100,"attack":230,"attackInterval":0.65,"moveSpeed":235,"dodgeSpeed":780},"medic":{"hp":1350,"attack":150,"attackInterval":0.48,"moveSpeed":235,"dodgeSpeed":780},"sun_wukong_great_sage":{"hp":1700,"attack":220,"attackInterval":0.48,"moveSpeed":235,"dodgeSpeed":780},"kyle":{"hp":1250,"attack":180,"attackInterval":1/2.38,"moveSpeed":235,"dodgeSpeed":780}};
 
 
 const TIER_CAPS=[30,70,90,110,120];
