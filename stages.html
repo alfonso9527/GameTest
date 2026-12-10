@@ -125,7 +125,7 @@ $('clearPath').onclick=()=>{remember();draft.roads=[...new Map(ends.flatMap(e=>[
 $('undoPath').onclick=()=>{if(!undo.length)return;const s=JSON.parse(undo.pop());draft.cols=s.cols;draft.rows=s.rows;draft.roads=s.roads;draft.routes=s.routes;ends=s.ends;syncSizeInputs();mark();renderMap()};
 $('addWave').onclick=()=>{draft.waves.push({groups:[{kind:'normal',rank:'normal',count:1,hp:D.ENEMIES.normal.hp,route:activeRoute}]});mark();renderWaves()};
 $('save').onclick=()=>attempt(persist);
-$('play').onclick=()=>attempt(()=>{const s=draft.id===D.DEFAULT_ID&&!dirty?D.defaultStage():persist();location.href='game.html?v=7.77&trial=1&stage='+encodeURIComponent(s.id)});
+$('play').onclick=()=>attempt(()=>{const s=draft.id===D.DEFAULT_ID&&!dirty?D.defaultStage():persist();location.href='game.html?v=7.78&trial=1&stage='+encodeURIComponent(s.id)});
 $('export').onclick=()=>attempt(()=>{const s=D.validate(draft),url=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'})),a=E('a');a.href=url;a.download=s.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('已匯出關卡 JSON')});
 $('import').onclick=()=>{if(ensureAccess())$('importFile').click()};$('importFile').onchange=async()=>{if(!ensureAccess())return;const file=$('importFile').files[0];if(!file)return;try{if(file.size>1000000)throw Error('JSON 超過 1 MB');const s=D.validate(JSON.parse(await file.text()));if(!ensureAccess())return;if(dirty&&!confirm('放棄尚未儲存的變更？'))return;s.id=uniqueId();load(s);mark();msg('已匯入為新關卡，請儲存或試玩')}catch(e){msg(e.message,true)}finally{$('importFile').value=''}};
 // 三張圖皆可解碼且尺寸正確後才一次儲存。
