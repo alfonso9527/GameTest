@@ -74,3 +74,5 @@ V7.53 戰鬥部署／Tab 卡片及拖曳預覽沿用培養頁 N／MY PNG 原始�
 ### 齊天大聖厚塗試驗 V7.70
 
 保留所有舊素材。候選路徑 `assets/characters/sun_wukong_great_sage/thick/`：walk、attack、dodge、skill、staff、seaCast、seaStaff、bind、clone、giant 各一張 WebP，4096×512，橫向八格，每格512×512。預設原版；可匯入 schema 1、frames 8、cell 512、images 十個 data URI 的 JSON，全部驗證成功才啟用，獨立 IndexedDB 保存。去背和分割為估算，實際畫面待測。原圖二進位尚未提交。
+
+V7.71：上述十張已處理的 4096×512 WebP 已提交至 thick/，原版檔案未覆蓋。啟動自動載入正式路徑，預設厚塗，既有原版選擇保留；載入錯誤可回退原版。原始未分幀圖片不另提交。視覺待測。
