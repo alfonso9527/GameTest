@@ -1,7 +1,7 @@
 /* 關卡資料 schema 5（相容 schema 1–4）；純本機測試，無正式通關獎勵。 */
 (function(root){
 'use strict';
-const ENEMIES={normal:{name:'狼妖',hp:240,v:.62,atk:55},fast:{name:'鴉妖',hp:155,v:.95,atk:40},heavy:{name:'野豬妖',hp:650,v:.36,atk:100},wraith_beast:{name:'貓妖',hp:155,v:.85,atk:40},snake:{name:'蛇妖',hp:360,v:.65,atk:70},bear:{name:'熊妖',hp:700,v:.34,atk:110},boss:{name:'暴君',hp:1500,v:.31,atk:145}};
+const ENEMIES={normal:{name:'狼妖',hp:240,v:.62,atk:55},fast:{name:'鴉妖',hp:155,v:.95,atk:40},heavy:{name:'野豬妖',hp:650,v:.36,atk:100},wraith_beast:{name:'貓妖',hp:155,v:.85,atk:40},snake:{name:'蛇妖',hp:360,v:.65,atk:70},bear:{name:'熊妖',hp:700,v:.34,atk:110},fish:{name:'魚妖',hp:155,v:.95,atk:40,concealedOnSpawn:true,revealOnAttack:true,provisional:true},boss:{name:'暴君',hp:1500,v:.31,atk:145}};
 const RANKS=Object.freeze({normal:'小怪',elite:'精英',boss:'Boss'});
 function defaultRank(kind){return kind==='boss'?'boss':'normal'}
 function enemyRank(e){return Object.hasOwn(RANKS,e.rank)?e.rank:e.elite?'elite':defaultRank(e.k??e.kind)}
