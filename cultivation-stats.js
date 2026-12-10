@@ -22,7 +22,7 @@ function grownStat(base,level){
  }
  return value;
 }
-function numericStats(id,c={level:1,tier:0}){const b=CHARACTER_BASE_STATS[id];if(!b)throw Error('角色能力資料不存在');return {...b,hp:grownStat(b.hp,c.level),attack:grownStat(b.attack,c.level),attackSpeed:1/b.attackInterval}}
+function numericStats(id,c={level:1,tier:0},bonus={}){const b=CHARACTER_BASE_STATS[id];if(!b)throw Error('角色能力資料不存在');const extra=k=>Number.isSafeInteger(bonus[k])&&bonus[k]>=0?bonus[k]:0;return {...b,hp:grownStat(b.hp,c.level)+extra('hp'),attack:grownStat(b.attack,c.level)+extra('attack'),attackSpeed:1/b.attackInterval}}
 
 function loadProgress(user){
  const raw=localStorage.getItem(PROGRESS_PREFIX+user.id);

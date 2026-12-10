@@ -39,3 +39,5 @@
 - 關卡資料統一由 stage-data.js（schema 5，相容 schema 1–4）管理，編輯器 stages.html；更新戰鬥入口版本時一併更新 stages.html 的試玩連結及必要的 stage-data.js 資源版本。自訂關卡只在本機保存，不涉及正式獎勵。
 
 - 普通玩家選關入口使用 stage-select.html（唯讀），ADM 專屬編輯入口在大廳右上（與重置培養並列）。更新戰鬥入口版本時也同步 stage-select.html。stage-data.js 的 canEdit/requireEditor 目前僅本機測試權限；未來正式連線必須改由伺服器驗證管理員與關卡寫入權限，不可把前端隱藏或本機帳號名稱當正式安全邊界。
+
+- 圖鑑 enemy-codex.js 以 bd-enemy-codex-v1:<帳號ID> 保存種類擊敗數；共用 cultivation-stats.js numericStats 第三參數僅在角色最終數值加一次，附加貢獻維持原基礎數值。未來正式服務由伺服器驗證戰鬥與結算。
