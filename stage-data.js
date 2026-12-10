@@ -1,7 +1,10 @@
-/* 關卡資料 schema 4（相容 schema 1、2、3）；純本機測試，無正式通關獎勵。 */
+/* 關卡資料 schema 5（相容 schema 1–4）；純本機測試，無正式通關獎勵。 */
 (function(root){
 'use strict';
 const ENEMIES={normal:{name:'狼妖',hp:240,v:.62,atk:55},fast:{name:'鴉妖',hp:155,v:.95,atk:40},heavy:{name:'野豬妖',hp:650,v:.36,atk:100},wraith_beast:{name:'貓妖',hp:155,v:.85,atk:40},snake:{name:'蛇妖',hp:360,v:.65,atk:70},bear:{name:'熊妖',hp:700,v:.34,atk:110},boss:{name:'暴君',hp:1500,v:.31,atk:145}};
+const RANKS=Object.freeze({normal:'小怪',elite:'精英',boss:'Boss'});
+function defaultRank(kind){return kind==='boss'?'boss':'normal'}
+function enemyRank(e){return Object.hasOwn(RANKS,e.rank)?e.rank:e.elite?'elite':defaultRank(e.k??e.kind)}
 const THEMES={forest:{name:'森林邊境',road:'#59666d',ground:['#40574d','#354b46'],inner:'#293d35',top:'#617668',bottom:'#182c27',detail:['#516b52','#69836a']},ruins:{name:'灰燼遺跡',road:'#71666a',ground:['#51464a','#423b42'],inner:'#383038',top:'#786a71',bottom:'#261f27',detail:['#6b5559','#9a7770']},desert:{name:'荒漠',road:'#8e795b',ground:['#786141','#665338'],inner:'#56452e',top:'#a38a5e',bottom:'#3c3020',detail:['#9c804f','#c6a16a']},snow:{name:'寒霜',road:'#71848d',ground:['#566c7a','#485b68'],inner:'#3e5362',top:'#92aebc',bottom:'#293a48',detail:['#8099a9','#bacdd5']}};
 const KEY='bd-local-stages-v1', DEFAULT_ID='TD-01', MIN_DIM=2, MAX_DIM=24;
 function validSize(cols,rows){return [cols,rows].every(n=>Number.isInteger(n)&&n>=MIN_DIM&&n<=MAX_DIM)}
@@ -27,8 +30,9 @@ function validate(s){
  if(s?.schema===1)s={...s,schema:2,routes:[s.path],waves:Array.isArray(s.waves)?s.waves.map(w=>({...w,groups:Array.isArray(w?.groups)?w.groups.map(e=>({...e,route:0})):w?.groups})):s.waves};
  if(s?.schema===2&&Array.isArray(s.routes)&&s.routes.every(p=>Array.isArray(p)&&p.every(c=>cellValid(c))))s={...s,schema:3,roads:[...new Map(s.routes.flat().map(p=>[p.join(','),p])).values()]};
  if(s?.schema===3)s={...s,schema:4,cols:10,rows:6};
+ if(s?.schema===4)s={...s,schema:5,waves:Array.isArray(s.waves)?s.waves.map(w=>({...w,groups:Array.isArray(w?.groups)?w.groups.map(e=>({...e,rank:defaultRank(e?.kind)})):w?.groups})):s.waves};
  const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
- if(!s||s.schema!==4||typeof s.id!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(s.id)||typeof s.name!=='string'||!s.name.trim()||s.name.length>60||!Object.hasOwn(THEMES,s.theme)||!int(s.life,1,999))throw Error('關卡基本資料無效');
+ if(!s||s.schema!==5||typeof s.id!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(s.id)||typeof s.name!=='string'||!s.name.trim()||s.name.length>60||!Object.hasOwn(THEMES,s.theme)||!int(s.life,1,999))throw Error('關卡基本資料無效');
  if(!validSize(s.cols,s.rows))throw Error('橫向、縱向格數須為 2–24 的整數');
  const area=s.cols*s.rows,inMap=p=>cellValid(p,s.cols,s.rows);
  if(!Array.isArray(s.routes)||!int(s.routes.length,1,8))throw Error('入口須為 1–8 個');
@@ -42,10 +46,10 @@ function validate(s){
  }
  for(const start of starts)if(ends.has(start))throw Error('入口與防線不可位於同一格');
  if(!Array.isArray(s.waves)||!int(s.waves.length,1,30))throw Error('波次須為 1–30');
- for(const w of s.waves){if(!w||!Array.isArray(w.groups)||!int(w.groups.length,1,100))throw Error('每波至少一組敵人');let total=0;for(const e of w.groups){if(!e||!Object.hasOwn(ENEMIES,e.kind)||!int(e.count,1,500)||!int(e.hp,1,100000000)||!int(e.route,0,s.routes.length-1))throw Error('敵人類型、數量、生命值或入口無效');total+=e.count}if(total>500)throw Error('每波最多 500 隻')}
- return {schema:4,id:s.id,name:s.name.trim(),theme:s.theme,life:s.life,cols:s.cols,rows:s.rows,roads:s.roads.map(p=>p.slice()),routes:s.routes.map(path=>path.map(p=>p.slice())),waves:s.waves.map(w=>({groups:w.groups.map(e=>({kind:e.kind,count:e.count,hp:e.hp,route:e.route}))}))};
+ for(const w of s.waves){if(!w||!Array.isArray(w.groups)||!int(w.groups.length,1,100))throw Error('每波至少一組敵人');let total=0;for(const e of w.groups){if(!e||!Object.hasOwn(ENEMIES,e.kind)||!Object.hasOwn(RANKS,e.rank)||!int(e.count,1,500)||!int(e.hp,1,100000000)||!int(e.route,0,s.routes.length-1))throw Error('敵人種類、階級、數量、生命值或入口無效');total+=e.count}if(total>500)throw Error('每波最多 500 隻')}
+ return {schema:5,id:s.id,name:s.name.trim(),theme:s.theme,life:s.life,cols:s.cols,rows:s.rows,roads:s.roads.map(p=>p.slice()),routes:s.routes.map(path=>path.map(p=>p.slice())),waves:s.waves.map(w=>({groups:w.groups.map(e=>({kind:e.kind,rank:e.rank,count:e.count,hp:e.hp,route:e.route}))}))};
 }
-function expand(stage,w){return (stage.waves[w-1]?.groups||[]).flatMap(e=>Array.from({length:e.count},()=>({kind:e.kind,hp:e.hp,route:e.route})))}
+function expand(stage,w){return (stage.waves[w-1]?.groups||[]).flatMap(e=>Array.from({length:e.count},()=>({kind:e.kind,rank:e.rank,hp:e.hp,route:e.route})))}
 function read(){let data=[];try{data=JSON.parse(root.localStorage.getItem(KEY)||'[]')}catch{}if(!Array.isArray(data))return [];const list=[];for(const item of data.slice(0,100)){try{const s=validate(item);if(s.id!==DEFAULT_ID&&!list.some(x=>x.id===s.id))list.push(s)}catch{}}return list}
 function list(){return [defaultStage(),...read()]}
 function get(id){return list().find(s=>s.id===id)||defaultStage()}
@@ -63,5 +67,5 @@ function canEdit(){const u=currentLocalUser();return !!u&&typeof u.name==='strin
 function requireEditor(){if(!canEdit())throw Error('僅限 ADM 測試帳號編輯關卡')}
 function save(s){requireEditor();s=validate(s);if(s.id===DEFAULT_ID)throw Error('原始測試關卡不可覆蓋，請另存新關卡');const a=read(),i=a.findIndex(x=>x.id===s.id);if(i<0){if(a.length>=100)throw Error('最多保存 100 個自訂關卡');a.push(s)}else a[i]=s;root.localStorage.setItem(KEY,JSON.stringify(a));return s}
 function remove(id){requireEditor();if(id===DEFAULT_ID)throw Error('原始關卡不可刪除');root.localStorage.setItem(KEY,JSON.stringify(read().filter(s=>s.id!==id)))}
-root.BDStages={ENEMIES,THEMES,DEFAULT_ID,defaultStage,validate,expand,list,get,save,remove,oldKinds,findRoute,cellValid,validSize,MIN_DIM,MAX_DIM,currentLocalUser,canEdit,requireEditor};
+root.BDStages={ENEMIES,RANKS,defaultRank,enemyRank,THEMES,DEFAULT_ID,defaultStage,validate,expand,list,get,save,remove,oldKinds,findRoute,cellValid,validSize,MIN_DIM,MAX_DIM,currentLocalUser,canEdit,requireEditor};
 })(globalThis);
