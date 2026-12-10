@@ -80,3 +80,6 @@ V7.71：上述十張已處理的 4096×512 WebP 已提交至 thick/，原版檔�
 
 ## 凱爾（V7.72）
 預定原圖路徑 `assets/characters/kyle/portrait.webp`（1086×1448 RGB）、`walk.webp`、`attack.webp`（2048×682 RGBA，各橫向六幀）。保持原圖；逐幀裁切以 round(i×width/6)，朝右／水平鏡像；移動 12 FPS 循環，普攻 24 FPS 單次，待機暫用普攻首幀。顯示寬暫定 72 世界單位，足底錨點暫定 y=505，不改角色判定。JSON schema 1、character=kyle、images 包含三個 WebP data URI。本機頁面匯入不寫入玩家存檔，刷新需重匯；正式路徑到齊後自動載入。原圖二進位未提交，實際觀感待驗證。
+
+
+V7.73：凱爾三張原始 WebP（立繪、移動、普攻）已納入 `assets/characters/kyle/`，Git blob SHA 與使用者原始附件一致，未重壓縮或改圖。獨立試玩 `game.html?v=7.73&kylePreview=1` 自動載入正式路徑，不需手動匯入；保留 JSON 備援。角色正式能力及其他技能仍待定，既有數值及存檔規則不變。Pages 部署及瀏覽器實測待驗證。
