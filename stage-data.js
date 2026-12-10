@@ -67,5 +67,19 @@ function canEdit(){const u=currentLocalUser();return !!u&&typeof u.name==='strin
 function requireEditor(){if(!canEdit())throw Error('僅限 ADM 測試帳號編輯關卡')}
 function save(s){requireEditor();s=validate(s);if(s.id===DEFAULT_ID)throw Error('原始測試關卡不可覆蓋，請另存新關卡');const a=read(),i=a.findIndex(x=>x.id===s.id);if(i<0){if(a.length>=100)throw Error('最多保存 100 個自訂關卡');a.push(s)}else a[i]=s;root.localStorage.setItem(KEY,JSON.stringify(a));return s}
 function remove(id){requireEditor();if(id===DEFAULT_ID)throw Error('原始關卡不可刪除');root.localStorage.setItem(KEY,JSON.stringify(read().filter(s=>s.id!==id)))}
-root.BDStages={ENEMIES,RANKS,defaultRank,enemyRank,THEMES,DEFAULT_ID,defaultStage,validate,expand,list,get,save,remove,oldKinds,findRoute,cellValid,validSize,MIN_DIM,MAX_DIM,currentLocalUser,canEdit,requireEditor};
+// 本機魚妖素材包獨立於關卡／玩家存檔；正式素材路徑可直接由 GitHub Pages 提供。
+const FISH_ART_KEY='bd-fish-art-v1', FISH_ACTIONS=['move','attack','death'];
+function validateFishArt(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('魚妖素材包格式錯誤');
+ const out={};
+ for(const action of FISH_ACTIONS){
+  const key='fish/'+action,v=raw[key];
+  if(typeof v!=='string'||v.length>2000000||!/^[A-Za-z0-9+/]+={0,2}$/.test(v)||!v.startsWith('UklGR'))throw Error(key+' 須為 WebP 圖像資料');
+  out[key]=v;
+ }
+ return out;
+}
+function loadFishArt(){try{return validateFishArt(JSON.parse(root.localStorage.getItem(FISH_ART_KEY)||'null'))}catch{return null}}
+function saveFishArt(raw){requireEditor();const data=validateFishArt(raw);root.localStorage.setItem(FISH_ART_KEY,JSON.stringify(data));return data}
+root.BDStages={loadFishArt,saveFishArt,validateFishArt,ENEMIES,RANKS,defaultRank,enemyRank,THEMES,DEFAULT_ID,defaultStage,validate,expand,list,get,save,remove,oldKinds,findRoute,cellValid,validSize,MIN_DIM,MAX_DIM,currentLocalUser,canEdit,requireEditor};
 })(globalThis);
