@@ -70,3 +70,7 @@ V7.53 戰鬥部署／Tab 卡片及拖曳預覽沿用培養頁 N／MY PNG 原始�
 ### 敵人圖鑑立繪（V0.82）
 
 八種原圖皆由使用者提供，保留 WebP 原始尺寸，不裁切重繪；各放在 `assets/enemies/{wolf,crow,boar,wraith_beast,snake,bear,fish,tyrant}/portrait.webp`，與戰鬥動畫獨立。程式支援同名資料夾與本機 IndexedDB `bd-enemy-portraits-v1` 素材包，未解鎖暗化，解鎖後可查看大圖。圖片二進位檔尚未提交 GitHub，另提供原圖 ZIP 及匯入 JSON。
+
+### 齊天大聖厚塗試驗 V7.70
+
+保留所有舊素材。候選路徑 `assets/characters/sun_wukong_great_sage/thick/`：walk、attack、dodge、skill、staff、seaCast、seaStaff、bind、clone、giant 各一張 WebP，4096×512，橫向八格，每格512×512。預設原版；可匯入 schema 1、frames 8、cell 512、images 十個 data URI 的 JSON，全部驗證成功才啟用，獨立 IndexedDB 保存。去背和分割為估算，實際畫面待測。原圖二進位尚未提交。
