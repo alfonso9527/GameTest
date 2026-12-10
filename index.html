@@ -1101,7 +1101,7 @@ function renderAdditionalPanel(character,panel,user,progress){
  }panel.append(steps);
  const unlock=E('div','addUnlock');unlock.append(E('span','','重複角色：'+state.copies+' 個'));
  const next=E('button','primary',state.rank===5?'已達上限':'解鎖附加 '+(state.rank+1));next.type='button';next.disabled=state.rank===5||state.copies<1||preview;next.onclick=()=>act({type:'unlock'});unlock.append(next);panel.append(unlock);
- if(preview&&isSpecial){const test=E('a','btn primary','測試附加 '+state.rank+' 戰鬥效果');test.href='game.html?v=7.74&addPreview='+state.rank;panel.append(test)}
+ if(preview&&isSpecial){const test=E('a','btn primary','測試附加 '+state.rank+' 戰鬥效果');test.href='game.html?v=7.75&addPreview='+state.rank;panel.append(test)}
  queueCultivationFit();return;
  }
  panel.append(E('p','addSlotIntro','選擇附加角色，繼承其培養後的體力與攻擊力。可獨立切換是否使用來源角色的 K 技能。'));
