@@ -76,3 +76,7 @@ V7.53 戰鬥部署／Tab 卡片及拖曳預覽沿用培養頁 N／MY PNG 原始�
 保留所有舊素材。候選路徑 `assets/characters/sun_wukong_great_sage/thick/`：walk、attack、dodge、skill、staff、seaCast、seaStaff、bind、clone、giant 各一張 WebP，4096×512，橫向八格，每格512×512。預設原版；可匯入 schema 1、frames 8、cell 512、images 十個 data URI 的 JSON，全部驗證成功才啟用，獨立 IndexedDB 保存。去背和分割為估算，實際畫面待測。原圖二進位尚未提交。
 
 V7.71：上述十張已處理的 4096×512 WebP 已提交至 thick/，原版檔案未覆蓋。啟動自動載入正式路徑，預設厚塗，既有原版選擇保留；載入錯誤可回退原版。原始未分幀圖片不另提交。視覺待測。
+
+
+## 凱爾（V7.72）
+預定原圖路徑 `assets/characters/kyle/portrait.webp`（1086×1448 RGB）、`walk.webp`、`attack.webp`（2048×682 RGBA，各橫向六幀）。保持原圖；逐幀裁切以 round(i×width/6)，朝右／水平鏡像；移動 12 FPS 循環，普攻 24 FPS 單次，待機暫用普攻首幀。顯示寬暫定 72 世界單位，足底錨點暫定 y=505，不改角色判定。JSON schema 1、character=kyle、images 包含三個 WebP data URI。本機頁面匯入不寫入玩家存檔，刷新需重匯；正式路徑到齊後自動載入。原圖二進位未提交，實際觀感待驗證。
