@@ -15,5 +15,21 @@ function record(user,delta){
  for(const k of kinds()){const n=delta?.[k];if(Number.isSafeInteger(n)&&n>0)data.counts[k]=Math.min(Number.MAX_SAFE_INTEGER,data.counts[k]+n)}
  const after=summary(data);root.localStorage.setItem(PREFIX+user.id,JSON.stringify(data));return {before,after,newKinds:after.unlocked-before.unlocked};
 }
-root.BDEnemyCodex=Object.freeze({PREFIX,MILESTONES,read,summary,bonus,record});
+const PORTRAIT_DIRS=Object.freeze({normal:'wolf',fast:'crow',heavy:'boar',wraith_beast:'wraith_beast',snake:'snake',bear:'bear',fish:'fish',boss:'tyrant'});
+function portraitPath(kind){return Object.hasOwn(PORTRAIT_DIRS,kind)?'assets/enemies/'+PORTRAIT_DIRS[kind]+'/portrait.webp?v=1':null}
+function validatePortraitPack(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('立繪素材包格式錯誤');
+ const out={};for(const dir of Object.values(PORTRAIT_DIRS)){const v=raw[dir];if(typeof v!=='string'||v.length>2000000||!v.startsWith('UklGR')||!/^[A-Za-z0-9+/]+={0,2}$/.test(v))throw Error(dir+' 圖片資料無效');out[dir]=v}
+ return out;
+}
+// 獨立 IndexedDB，避免大型圖片占用玩家 localStorage 配額。
+function portraitDB(){return new Promise((resolve,reject)=>{const req=root.indexedDB.open('bd-enemy-portraits-v1',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('packs'))req.result.createObjectStore('packs')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('素材資料庫被其他頁面占用'))})}
+async function readPortraitPack(){let db;try{db=await portraitDB();return await new Promise((resolve,reject)=>{const req=db.transaction('packs','readonly').objectStore('packs').get('current');req.onsuccess=()=>resolve(req.result?validatePortraitPack(req.result):null);req.onerror=()=>reject(req.error)})}catch{return null}finally{db?.close()}}
+async function savePortraitPack(raw){root.BDStages.requireEditor();const data=validatePortraitPack(raw);
+ await Promise.all(Object.values(data).map(async v=>{const im=new root.Image();im.src='data:image/webp;base64,'+v;await im.decode();if(im.naturalWidth<1||im.naturalHeight<1)throw Error('圖片無法解碼')}));
+ root.BDStages.requireEditor();const db=await portraitDB();try{root.BDStages.requireEditor();await new Promise((resolve,reject)=>{const tx=db.transaction('packs','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('素材保存中止'));tx.onerror=()=>reject(tx.error);tx.objectStore('packs').put(data,'current')})}finally{db.close()}
+ return data;
+}
+function portraitSource(kind,pack){const dir=PORTRAIT_DIRS[kind];return dir&&pack?.[dir]?'data:image/webp;base64,'+pack[dir]:portraitPath(kind)}
+root.BDEnemyCodex=Object.freeze({PREFIX,MILESTONES,read,summary,bonus,record,portraitPath,portraitSource,validatePortraitPack,readPortraitPack,savePortraitPack});
 })(globalThis);
