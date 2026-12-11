@@ -4,13 +4,13 @@
 <style>
 *{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 70% 0%,#294c58 0%,transparent 55%),#0d1620}body[hidden]{display:none!important}header{flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px clamp(12px,3vw,48px);gap:8px}header h1{font-size:clamp(18px,2.4vw,25px);margin:0}header small{color:#a9bdc9}main{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;max-width:1600px;width:100%;margin:0 auto;padding:clamp(6px,1.5vw,20px);gap:10px}.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.heading h2{margin:0;font-size:clamp(18px,2.2vw,26px)}.heading p{margin:0;color:#afc2d0;font-size:13px}#stageCards{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));align-content:start;gap:12px;padding:2px}.stageCard{display:flex;flex-direction:column;gap:8px;min-width:0;padding:12px;background:linear-gradient(145deg,#233746,#182733);border:1px solid #456071;border-radius:6px;box-shadow:none}.stageCard h3{margin:0;font-size:18px;overflow-wrap:anywhere}.stageCard .id{font-size:11px;letter-spacing:1px;color:#83dfcc}.mapPreview{width:100%;height:clamp(100px,25vh,180px);display:grid;place-items:center;background:#101a23;border:1px solid #3b5364;overflow:hidden}.mapPreview canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;image-rendering:pixelated}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;font-size:12px;color:#b7c9d5}.stats b{color:#edf4fa;margin-left:4px}.enemyList{margin:0;color:#afc2d0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.stageCard .btn{margin-top:auto;text-align:center;display:block;padding:9px 10px}.note{font-size:12px;color:#a9bdc9;flex:none;margin:0}.back{white-space:nowrap} @media(max-height:480px){header{padding:4px 10px}.mapPreview{height:90px}.stageCard{gap:4px;padding:8px}}
 </style><script src="stage-data.js?v=9"></script></head><body hidden>
-<header><div><small>OPERATION SELECT / V0.84</small><h1>選擇關卡</h1></div><a class="btn back" href="index.html?v=0.95">返回大廳</a></header>
+<header><div><small>OPERATION SELECT / V0.84</small><h1>選擇關卡</h1></div><a class="btn back" href="index.html?v=0.96">返回大廳</a></header>
 <main><div class="heading"><h2>可遊玩關卡</h2><p id="stageCount"></p></div><p class="note">選擇關卡後，使用目前編隊進入作戰。</p><div id="stageCards" aria-label="可遊玩關卡列表"></div><p class="note">目前為本機測試版；已儲存的自訂關卡僅在此瀏覽器可見。</p></main>
 <script>
 (function(){
 'use strict';
 const D=globalThis.BDStages,$=id=>document.getElementById(id);
-function ensureLogin(){if(D?.currentLocalUser())return true;document.body.hidden=true;location.replace('index.html?v=0.95');return false}
+function ensureLogin(){if(D?.currentLocalUser())return true;document.body.hidden=true;location.replace('index.html?v=0.96');return false}
 if(!ensureLogin())return;
 document.body.hidden=false;
 function E(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
@@ -27,7 +27,7 @@ function render(){
   const card=E('article','stageCard'),total=s.waves.reduce((a,w)=>a+w.groups.reduce((v,g)=>v+g.count,0),0),kinds=[...new Set(s.waves.flatMap(w=>w.groups.map(g=>D.ENEMIES[g.kind].name+'（'+D.RANKS[g.rank]+'）')))];
   card.append(E('small','id',s.id===D.DEFAULT_ID?'TD-01 · 原始測試關卡':'LOCAL · '+String(n).padStart(2,'0')),E('h3','',s.name),preview(s));
   const stats=E('div','stats');stats.append(stat('地圖',s.cols+'×'+s.rows),stat('場景',D.THEMES[s.theme].name),stat('波次',s.waves.length),stat('敵人總數',total),stat('有弱點小怪',s.waves.reduce((n,w)=>n+w.groups.reduce((m,g)=>m+(g.weaknessCount>0?g.count:0),0),0)),stat('入口',s.routes.length),stat('防線耐久',s.life));card.append(stats,E('p','enemyList','敵人：'+kinds.join('、')));
-  const a=E('a','btn primary','進入作戰');a.href='game.html?v=7.89&stage='+encodeURIComponent(s.id);a.addEventListener('click',e=>{if(!ensureLogin())e.preventDefault()});card.append(a);root.append(card);
+  const a=E('a','btn primary','進入作戰');a.href='game.html?v=7.90&stage='+encodeURIComponent(s.id);a.addEventListener('click',e=>{if(!ensureLogin())e.preventDefault()});card.append(a);root.append(card);
  }
 }
 render();window.addEventListener('pageshow',()=>{if(ensureLogin())render()});window.addEventListener('focus',()=>{if(ensureLogin())render()});window.addEventListener('storage',e=>{if(e.key===null||e.key==='bd-local-stages-v1'||e.key==='bd-local-accounts-v1'){if(ensureLogin())render()}});
