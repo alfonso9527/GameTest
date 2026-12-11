@@ -2,11 +2,11 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.94)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.88)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.94#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.94#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.94#shop)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.95)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.89)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.95#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.95#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.95#shop)
 
 ## 新開發對話從這裡開始
 
@@ -66,7 +66,7 @@
 
 2026-12-09：大廳 V0.75、戰鬥 V7.62、關卡編輯器 V4；橫縱各 2–24 格、動態畫布及座標、舊關卡保留 10×6。
 
-2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=10)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
+2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=11)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
 
 2026-12-10：大廳 V0.77、戰鬥 V7.64（入口版本同步），培養特質直接點擊自動填空槽，支援批次設定裝配總數與填滿，保留原十槽和存檔規則。
 
@@ -136,3 +136,6 @@ V0.93／V7.87（2026-12-12）：依使用者要求，齊天大聖日後固定使
 
 
 V0.94／V7.88（2026-12-12）：使用者確認凱爾切換技《弱點強襲》（以效果詞作暫用技能名），於作戰中成功替換另一角色時對登場格及四個正交相鄰格內怪物發動弱點強襲攻擊，不含斜角，邊界裁切。沿用共用切換規則，無獨立冷卻。養成切換技頁已更新技能資料及十字形 SVG 圖示；戰鬥新增純範圍／存活敵人篩選函式 kyleSwitchTiles/kyleSwitchTargets（以敵人中心所在格判定），未掛接傷害或變更敵人狀態。現有弱點秒殺只屬大聖火眼金睛，不能自行套用；弱點強襲的傷害倍率／秒殺、適用階級與隱匿處理待使用者確認。凱爾目前單角色試玩仍無實際換角入口，正式切換及特效待接入。未改 J/K/L、其他角色、存檔、原版大聖素材或正式上架。語法、中央／邊角十字格及存活目標篩選測試通過；實際瀏覽器及 Pages 部署待驗證。
+
+
+V0.95／V7.89（2026-12-12）：關卡 schema 6（相容 1–5）每組新增 weaknessCount，每隻小怪獨立初始化 weaknessRemaining，0 表示無弱點；暫定可設 0–99，精英/Boss 不設一般弱點。舊關卡預設 0、原 TD-01 不改。紅色菱形顯示剩餘弱點（超過五個顯示數量）；悟空 P3 黃色特殊弱點及既有秒殺、破隱規則完全保留，可與紅色並存。共用 breakEnemyWeakness 每次依指定數量擊破（預設1），僅剩餘從正數降至0時瞬殺，無弱點不觸發；一般 HP 傷害仍可正常擊倒，弱點擊破不另外造成普通傷害，沿用隱匿及死亡結算。凱爾切換技對登場十字五格每個可攻擊小怪擊破1個弱點，不具破隱、無獨立冷卻。ADM 編輯器新增凱爾弱點試玩，使用既有壁壘作換角搭檔（獨立測試，不正式上架、不寫收藏/圖鑑）。單角色試玩維持原狀。語法、schema 遷移及弱點數量、切換判定模擬通過；實際桌機／手機畫面與 Pages 部署待驗證。
