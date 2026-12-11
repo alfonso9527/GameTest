@@ -2,11 +2,11 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.98)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.92)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.98#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.98#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.98#shop)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.99)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.93)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.99#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.99#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.99#shop)
 
 ## 新開發對話從這裡開始
 
@@ -66,7 +66,7 @@
 
 2026-12-09：大廳 V0.75、戰鬥 V7.62、關卡編輯器 V4；橫縱各 2–24 格、動態畫布及座標、舊關卡保留 10×6。
 
-2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=14)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
+2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=15)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
 
 2026-12-10：大廳 V0.77、戰鬥 V7.64（入口版本同步），培養特質直接點擊自動填空槽，支援批次設定裝配總數與填滿，保留原十槽和存檔規則。
 
@@ -148,3 +148,6 @@ V0.97／V7.91（2026-12-12）：使用者採方案一方位弱點、三種類型
 
 
 V0.98／V7.92（2026-12-12）：從使用者先前的 fish-animation-pack.json 完整還原魚妖三張 WebP，正式提交 assets/enemies/fish/{move,attack,death}.webp；原始二進位不重壓縮、不重繪，皆為 2048×682 RGBA、橫向六幀。Git blob SHA／位元組：move b6c8110ddc9c04875df379fae6a4fe5dd959cea6 (267960)；attack 01a2331c8e65ba4e742157129099724637a8804d (384692)；death d0f969f3e7553af5d3232c67271f8def27920235 (452396)。WebP RIFF 長度、透明旗標及尺寸驗證通過。更新魚妖素材快取鍵，現有自動載入可讀正式路徑；本機素材匯入備援及現有優先順序保留。原動畫 FPS、鏡像、隱匿、傷害、出怪及死亡邏輯不變。語法檢查通過；Pages 部署及實際畫面待驗證。
+
+
+V0.99／V7.93（2026-12-12）：新增內建 TR-01《弱點擊破・凱爾教學》，選關頁直接進入，固定 Lv.1 凱爾＋壁壘，不讀正式編隊／養成、不計圖鑑或資源。11×5 遺跡、三排可走道路、單入口，四波各一隻：1200HP 單肉身弱點熊妖（需擊破1）；900HP 三肉身弱點熊妖（需擊破3，每次180傷害，餘360HP）；700HP 後肉身／左靈魂／右神性狼妖（需擊破1）；600HP 隱匿單肉身魚妖（需現身後擊破1）。教學專用移速0.30格/秒、攻擊10、每波回滿試用隊員 HP；技能、共享3秒換角冷卻、弱點傷害及隱匿邏輯沿用原規則。持續顯示波次教學提示及實際擊破進度；未完成本波目標就清除怪物判定教學未完成，可重新作戰。防線1，漏怪即失敗。內建關卡不可覆蓋或刪除，可複製為一般自訂關卡；schema7 不變，不改原TD-01、原素材或正式技能。語法、關卡驗證、波次及固定試玩入口模擬通過；實際桌機／手機操作及 Pages 部署待驗證。

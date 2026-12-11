@@ -9,7 +9,7 @@ function defaultConcealed(kind){return ENEMIES[kind]?.concealedOnSpawn===true}
 function defaultRank(kind){return kind==='boss'?'boss':'normal'}
 function enemyRank(e){return Object.hasOwn(RANKS,e.rank)?e.rank:e.elite?'elite':defaultRank(e.k??e.kind)}
 const THEMES={forest:{name:'森林邊境',road:'#59666d',ground:['#40574d','#354b46'],inner:'#293d35',top:'#617668',bottom:'#182c27',detail:['#516b52','#69836a']},ruins:{name:'灰燼遺跡',road:'#71666a',ground:['#51464a','#423b42'],inner:'#383038',top:'#786a71',bottom:'#261f27',detail:['#6b5559','#9a7770']},desert:{name:'荒漠',road:'#8e795b',ground:['#786141','#665338'],inner:'#56452e',top:'#a38a5e',bottom:'#3c3020',detail:['#9c804f','#c6a16a']},snow:{name:'寒霜',road:'#71848d',ground:['#566c7a','#485b68'],inner:'#3e5362',top:'#92aebc',bottom:'#293a48',detail:['#8099a9','#bacdd5']}};
-const KEY='bd-local-stages-v1', DEFAULT_ID='TD-01', MIN_DIM=2, MAX_DIM=24, MAX_WEAKNESSES=99;
+const KEY='bd-local-stages-v1', DEFAULT_ID='TD-01', TUTORIAL_ID='TR-01', MIN_DIM=2, MAX_DIM=24, MAX_WEAKNESSES=99;
 function validSize(cols,rows){return [cols,rows].every(n=>Number.isInteger(n)&&n>=MIN_DIM&&n<=MAX_DIM)}
 const defaultPath=[[0,2],[1,2],[2,2],[3,2],[3,3],[4,3],[5,3],[6,3],[6,2],[7,2],[8,2],[9,2]];
 function oldKinds(w){return Array.from({length:4+w*2},(_,i)=>w===1&&i===0?'wraith_beast':i===1?'snake':i===2?'bear':w===5&&i%6===0?'boss':w>=3&&i%4===0?'heavy':w>=2&&i%3===0?(i%6===3?'wraith_beast':'fast'):'normal')}
@@ -55,8 +55,26 @@ function validate(s){
  return {schema:7,id:s.id,name:s.name.trim(),theme:s.theme,life:s.life,cols:s.cols,rows:s.rows,roads:s.roads.map(p=>p.slice()),routes:s.routes.map(path=>path.map(p=>p.slice())),waves:s.waves.map(w=>({groups:w.groups.map(e=>({kind:e.kind,rank:e.rank,count:e.count,hp:e.hp,route:e.route,weaknessCount:weaknessTotal(e.weaknesses),weaknesses:e.weaknesses.map(x=>({...x})),concealed:e.concealed}))}))};
 }
 function expand(stage,w){return (stage.waves[w-1]?.groups||[]).flatMap(e=>Array.from({length:e.count},()=>({kind:e.kind,rank:e.rank,hp:e.hp,route:e.route,weaknessCount:weaknessTotal(e.weaknesses),weaknesses:e.weaknesses.map(x=>({...x})),concealed:e.concealed})))}
-function read(){let data=[];try{data=JSON.parse(root.localStorage.getItem(KEY)||'[]')}catch{}if(!Array.isArray(data))return [];const list=[];for(const item of data.slice(0,100)){try{const s=validate(item);if(s.id!==DEFAULT_ID&&!list.some(x=>x.id===s.id))list.push(s)}catch{}}return list}
-function list(){return [defaultStage(),...read()]}
+// 固定教學：原始關卡資料格式不變；每波一個目標，三排道路供移動與換角。
+const TUTORIAL_LESSONS=Object.freeze([
+ Object.freeze({title:'單弱點瞬殺',required:1,hint:'熊妖有一個肉身弱點。先按 Tab 換壁壘，冷卻 3 秒後再切回凱爾，登場十字格涵蓋熊妖即可瞬殺。'}),
+ Object.freeze({title:'多弱點傷害',required:3,hint:'熊妖有三個肉身弱點。反覆換入凱爾三次，每次擊破一個、造成 180 傷害；破完仍須以 J/K 擊倒。'}),
+ Object.freeze({title:'方位與弱點類型',required:1,hint:'狼妖有後方肉身、左側靈魂、右側神性各一個。凱爾無視方位，只能擊破肉身；再用一般傷害擊倒。'}),
+ Object.freeze({title:'隱匿與現身',required:1,hint:'魚妖隱匿時不能被攻擊。讓它對角色首次發動攻擊而現身，再切入凱爾擊破單一肉身弱點。'})
+]);
+function tutorialStage(){
+ const cols=11,rows=5,route=Array.from({length:cols},(_,x)=>[x,2]),roads=Array.from({length:3},(_,r)=>Array.from({length:cols},(_,x)=>[x,r+1])).flat();
+ const w=(type,dir,count)=>({type,dir,count}),group=(kind,hp,weaknesses,concealed=false)=>({kind,rank:'normal',count:1,hp,route:0,weaknesses,concealed});
+ return validate({schema:7,id:TUTORIAL_ID,name:'弱點擊破・凱爾教學',theme:'ruins',life:1,cols,rows,roads,routes:[route],waves:[
+ {groups:[group('bear',1200,[w('body','any',1)])]},
+ {groups:[group('bear',900,[w('body','any',3)])]},
+ {groups:[group('normal',700,[w('body','back',1),w('soul','left',1),w('divine','right',1)])]},
+ {groups:[group('fish',600,[w('body','any',1)],true)]}
+ ]});
+}
+function isBuiltin(id){return id===DEFAULT_ID||id===TUTORIAL_ID}
+function read(){let data=[];try{data=JSON.parse(root.localStorage.getItem(KEY)||'[]')}catch{}if(!Array.isArray(data))return [];const list=[];for(const item of data.slice(0,100)){try{const s=validate(item);if(!isBuiltin(s.id)&&!list.some(x=>x.id===s.id))list.push(s)}catch{}}return list}
+function list(){return [defaultStage(),tutorialStage(),...read()]}
 function get(id){return list().find(s=>s.id===id)||defaultStage()}
 // 僅本機測試權限，並非伺服器身分驗證。正式連線不可相信瀏覽器資料。
 function currentLocalUser(){
@@ -70,8 +88,8 @@ function currentLocalUser(){
 }
 function canEdit(){const u=currentLocalUser();return !!u&&typeof u.name==='string'&&u.name.trim().normalize('NFKC').toLowerCase()==='adm'}
 function requireEditor(){if(!canEdit())throw Error('僅限 ADM 測試帳號編輯關卡')}
-function save(s){requireEditor();s=validate(s);if(s.id===DEFAULT_ID)throw Error('原始測試關卡不可覆蓋，請另存新關卡');const a=read(),i=a.findIndex(x=>x.id===s.id);if(i<0){if(a.length>=100)throw Error('最多保存 100 個自訂關卡');a.push(s)}else a[i]=s;root.localStorage.setItem(KEY,JSON.stringify(a));return s}
-function remove(id){requireEditor();if(id===DEFAULT_ID)throw Error('原始關卡不可刪除');root.localStorage.setItem(KEY,JSON.stringify(read().filter(s=>s.id!==id)))}
+function save(s){requireEditor();s=validate(s);if(isBuiltin(s.id))throw Error('內建關卡不可覆蓋，請另存新關卡');const a=read(),i=a.findIndex(x=>x.id===s.id);if(i<0){if(a.length>=100)throw Error('最多保存 100 個自訂關卡');a.push(s)}else a[i]=s;root.localStorage.setItem(KEY,JSON.stringify(a));return s}
+function remove(id){requireEditor();if(isBuiltin(id))throw Error('內建關卡不可刪除');root.localStorage.setItem(KEY,JSON.stringify(read().filter(s=>s.id!==id)))}
 // 本機魚妖素材包獨立於關卡／玩家存檔；正式素材路徑可直接由 GitHub Pages 提供。
 const FISH_ART_KEY='bd-fish-art-v1', FISH_ACTIONS=['move','attack','death'];
 function validateFishArt(raw){
@@ -86,5 +104,5 @@ function validateFishArt(raw){
 }
 function loadFishArt(){try{return validateFishArt(JSON.parse(root.localStorage.getItem(FISH_ART_KEY)||'null'))}catch{return null}}
 function saveFishArt(raw){requireEditor();const data=validateFishArt(raw);root.localStorage.setItem(FISH_ART_KEY,JSON.stringify(data));return data}
-root.BDStages={loadFishArt,saveFishArt,validateFishArt,ENEMIES,RANKS,defaultRank,enemyRank,THEMES,DEFAULT_ID,defaultStage,validate,expand,list,get,save,remove,oldKinds,findRoute,cellValid,validSize,MIN_DIM,MAX_DIM,MAX_WEAKNESSES,WEAKNESS_TYPES,WEAKNESS_DIRS,weaknessTotal,defaultConcealed,currentLocalUser,canEdit,requireEditor};
+root.BDStages={loadFishArt,saveFishArt,validateFishArt,ENEMIES,RANKS,defaultRank,enemyRank,THEMES,DEFAULT_ID,TUTORIAL_ID,TUTORIAL_LESSONS,isBuiltin,tutorialStage,defaultStage,validate,expand,list,get,save,remove,oldKinds,findRoute,cellValid,validSize,MIN_DIM,MAX_DIM,MAX_WEAKNESSES,WEAKNESS_TYPES,WEAKNESS_DIRS,weaknessTotal,defaultConcealed,currentLocalUser,canEdit,requireEditor};
 })(globalThis);
