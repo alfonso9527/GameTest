@@ -1,4 +1,4 @@
-/* 關卡資料 schema 8（相容 schema 1–7）；純本機測試，無正式通關獎勵。 */
+/* 關卡資料 schema 9（相容 schema 1–8）；純本機測試，無正式通關獎勵。 */
 (function(root){
 'use strict';
 const ENEMIES={normal:{name:'狼妖',hp:240,v:.62,atk:55},fast:{name:'鴉妖',hp:155,v:.95,atk:40},heavy:{name:'野豬妖',hp:650,v:.36,atk:100},wraith_beast:{name:'貓妖',hp:155,v:.85,atk:40},snake:{name:'蛇妖',hp:360,v:.65,atk:70},bear:{name:'熊妖',hp:700,v:.34,atk:110},fish:{name:'魚妖',hp:155,v:.95,atk:40,concealedOnSpawn:true,revealOnAttack:true,provisional:true},boss:{name:'暴君',hp:1500,v:.31,atk:145}};
@@ -36,8 +36,9 @@ function validate(s){
  if(s?.schema===5)s={...s,schema:6,waves:Array.isArray(s.waves)?s.waves.map(w=>({...w,groups:Array.isArray(w?.groups)?w.groups.map(e=>({...e,weaknessCount:0})):w?.groups})):s.waves};
  if(s?.schema===6)s={...s,schema:7,waves:Array.isArray(s.waves)?s.waves.map(w=>({...w,groups:Array.isArray(w?.groups)?w.groups.map(e=>({...e,weaknesses:e.weaknessCount===0?[]:[{type:'body',dir:'any',count:e.weaknessCount}],concealed:defaultConcealed(e.kind)})):w?.groups})):s.waves};
  if(s?.schema===7)s={...s,schema:8,waves:Array.isArray(s.waves)?s.waves.map(w=>({...w,groups:Array.isArray(w?.groups)?w.groups.map(e=>({...e,weaknessCount:Array.isArray(e.weaknesses)&&e.weaknesses.every(x=>x&&Number.isInteger(x.count)&&x.count>=0)?Math.min(MAX_WEAKNESSES,weaknessTotal(e.weaknesses)):NaN})):w?.groups})):s.waves};
+ if(s?.schema===8)s={...s,schema:9,waves:Array.isArray(s.waves)?s.waves.map(w=>({...w,groups:Array.isArray(w?.groups)?w.groups.map(e=>({...e,hpBars:e.rank==='boss'&&e.hp>=2?2:1,weaknessCount:e.rank==='boss'?4:e.weaknessCount})):w?.groups})):s.waves};
  const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
- if(!s||s.schema!==8||typeof s.id!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(s.id)||typeof s.name!=='string'||!s.name.trim()||s.name.length>60||!Object.hasOwn(THEMES,s.theme)||!int(s.life,1,999))throw Error('關卡基本資料無效');
+ if(!s||s.schema!==9||typeof s.id!=='string'||! /^[A-Za-z0-9_-]{1,40}$/.test(s.id)||typeof s.name!=='string'||!s.name.trim()||s.name.length>60||!Object.hasOwn(THEMES,s.theme)||!int(s.life,1,999))throw Error('關卡基本資料無效');
  if(!validSize(s.cols,s.rows))throw Error('橫向、縱向格數須為 2–24 的整數');
  const area=s.cols*s.rows,inMap=p=>cellValid(p,s.cols,s.rows);
  if(!Array.isArray(s.routes)||!int(s.routes.length,1,8))throw Error('入口須為 1–8 個');
@@ -51,10 +52,10 @@ function validate(s){
  }
  for(const start of starts)if(ends.has(start))throw Error('入口與防線不可位於同一格');
  if(!Array.isArray(s.waves)||!int(s.waves.length,1,30))throw Error('波次須為 1–30');
- for(const w of s.waves){if(!w||!Array.isArray(w.groups)||!int(w.groups.length,1,100))throw Error('每波至少一組敵人');let total=0;for(const e of w.groups){if(!e||!Object.hasOwn(ENEMIES,e.kind)||!Object.hasOwn(RANKS,e.rank)||!int(e.count,1,500)||!int(e.hp,1,100000000)||!int(e.route,0,s.routes.length-1))throw Error('敵人種類、階級、數量、生命值或入口無效');if(typeof e.concealed!=='boolean'||!int(e.weaknessCount,0,MAX_WEAKNESSES)||(e.rank!=='normal'&&e.weaknessCount!==0))throw Error('小怪弱點須為 0–4 個，隱匿須為布林值；精英及 Boss 暫不設定一般弱點');total+=e.count}if(total>500)throw Error('每波最多 500 隻')}
- return {schema:8,id:s.id,name:s.name.trim(),theme:s.theme,life:s.life,cols:s.cols,rows:s.rows,roads:s.roads.map(p=>p.slice()),routes:s.routes.map(path=>path.map(p=>p.slice())),waves:s.waves.map(w=>({groups:w.groups.map(e=>({kind:e.kind,rank:e.rank,count:e.count,hp:e.hp,route:e.route,weaknessCount:e.weaknessCount,concealed:e.concealed}))}))};
+ for(const w of s.waves){if(!w||!Array.isArray(w.groups)||!int(w.groups.length,1,100))throw Error('每波至少一組敵人');let total=0;for(const e of w.groups){if(!e||!Object.hasOwn(ENEMIES,e.kind)||!Object.hasOwn(RANKS,e.rank)||!int(e.count,1,500)||!int(e.hp,1,100000000)||!int(e.route,0,s.routes.length-1))throw Error('敵人種類、階級、數量、生命值或入口無效');if(typeof e.concealed!=='boolean'||!int(e.weaknessCount,0,MAX_WEAKNESSES)||(e.rank==='elite'&&e.weaknessCount!==0)||!int(e.hpBars,1,e.rank==='boss'?2:1)||e.hp<e.hpBars)throw Error('弱點須為0–4，精英無弱點；Boss弱點僅火眼金睛有效，血條1–2且總HP不得少於血條數');total+=e.count}if(total>500)throw Error('每波最多 500 隻')}
+ return {schema:9,id:s.id,name:s.name.trim(),theme:s.theme,life:s.life,cols:s.cols,rows:s.rows,roads:s.roads.map(p=>p.slice()),routes:s.routes.map(path=>path.map(p=>p.slice())),waves:s.waves.map(w=>({groups:w.groups.map(e=>({kind:e.kind,rank:e.rank,count:e.count,hp:e.hp,route:e.route,weaknessCount:e.weaknessCount,concealed:e.concealed,hpBars:e.hpBars}))}))};
 }
-function expand(stage,w){return (stage.waves[w-1]?.groups||[]).flatMap(e=>Array.from({length:e.count},()=>({kind:e.kind,rank:e.rank,hp:e.hp,route:e.route,weaknessCount:e.weaknessCount,concealed:e.concealed})))}
+function expand(stage,w){return (stage.waves[w-1]?.groups||[]).flatMap(e=>Array.from({length:e.count},()=>({kind:e.kind,rank:e.rank,hp:e.hp,route:e.route,weaknessCount:e.weaknessCount,concealed:e.concealed,hpBars:e.hpBars})))}
 // 固定教學：原始關卡資料格式不變；每波一個目標，三排道路供移動與換角。
 const TUTORIAL_LESSONS=Object.freeze([
  Object.freeze({title:'單弱點瞬殺',required:1,hint:'熊妖有一個紅色裂痕。按 Tab 換壁壘，冷卻後切回凱爾，十字格內擊破即瞬殺。教學換角冷卻1秒（正式3秒）。'}),
@@ -64,8 +65,8 @@ const TUTORIAL_LESSONS=Object.freeze([
 ]);
 function tutorialStage(){
  const cols=11,rows=5,route=Array.from({length:cols},(_,x)=>[x,2]),roads=Array.from({length:3},(_,r)=>Array.from({length:cols},(_,x)=>[x,r+1])).flat();
- const group=(kind,hp,weaknessCount,concealed=false)=>({kind,rank:'normal',count:1,hp,route:0,weaknessCount,concealed});
- return validate({schema:8,id:TUTORIAL_ID,name:'弱點擊破・凱爾教學',theme:'ruins',life:1,cols,rows,roads,routes:[route],waves:[
+ const group=(kind,hp,weaknessCount,concealed=false)=>({kind,rank:'normal',count:1,hp,route:0,weaknessCount,concealed,hpBars:1});
+ return validate({schema:9,id:TUTORIAL_ID,name:'弱點擊破・凱爾教學',theme:'ruins',life:1,cols,rows,roads,routes:[route],waves:[
  {groups:[group('bear',1200,1)]},
  {groups:[group('bear',900,3)]},
  {groups:[group('normal',1000,2)]},
