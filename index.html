@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>邊境防線｜指揮中心</title><link rel="stylesheet" href="portal.css?v=0.84"><script>
 /* 共用版本檢查：保留其他查詢參數、分頁及玩家存檔。 */
 (function(){
- const page="lobby",current="0.91";
+ const page="lobby",current="0.92";
  let pending=null,redirecting=false;
  function valid(v){return typeof v==='string'&&/^\d{1,4}\.\d{1,4}(?:\.\d{1,4})?$/.test(v)}
  function compare(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return Math.sign(d)}return 0}
@@ -451,7 +451,7 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 .switchSkillNote{font-size:12px;color:#a9c2d0;line-height:1.5}
 @media(max-height:500px){.traitPageNav button{min-height:30px;padding:5px}.switchSkillCard{padding:8px;gap:6px}.switchSkillHead strong{font-size:15px}.switchSkillIcon{flex-basis:40px;height:40px}.switchSkillIcon svg{width:25px;height:25px}.switchSkillField{padding:5px 0}}
 
-/* V0.91: 桌機窄視窗仍保留橫向主結構，內部區域自行適配。 */
+/* V0.92: 桌機窄視窗仍保留橫向主結構，內部區域自行適配。 */
 @media(any-hover:hover) and (min-width:600px){
  body.signedIn{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0}
  .signedIn>header{flex:none;min-height:0;flex-wrap:nowrap;padding:clamp(4px,1.2vh,10px) clamp(8px,3vw,48px);gap:8px}
@@ -477,11 +477,11 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
  body.cultivationOpen .cultivationNav{gap:3px}body.cultivationOpen .cultivationNav button{min-height:24px;padding:3px;font-size:11px}body.cultivationOpen .cultivationNav small{display:none}
 }
 
-/* V0.91：ADM 工具與重置培養並列；窄畫面可換行，不讓右上按鈕溢出。 */
+/* V0.92：ADM 工具與重置培養並列；窄畫面可換行，不讓右上按鈕溢出。 */
 #stageEditor[hidden],#resetAdmProgress[hidden]{display:none!important}
 #stageEditor{white-space:nowrap}
 @media(max-width:860px){body.signedIn>header .identity{flex-wrap:wrap;justify-content:flex-end;min-width:0;gap:4px}body.signedIn>header .identity button{white-space:nowrap;font-size:clamp(10px,1.8vw,13px);padding:4px 6px}body.signedIn>header>div:first-child{flex:none}}
-/* V0.91：特質快速裝配與批次數量，保留原十槽和套裝預覽。 */
+/* V0.92：特質快速裝配與批次數量，保留原十槽和套裝預覽。 */
 .traitPanel .traitQuickActions{gap:5px;align-items:center}
 .traitQuickGroup{display:inline-flex;gap:3px;min-width:0}
 .traitQuickGroup button{white-space:nowrap}
@@ -502,7 +502,7 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 /* 凱爾開發試玩入口與未實裝欄位。 */
 #trainingKyle[hidden]{display:none!important}#trainingTabs{flex-wrap:wrap}#trainingKyle{border-color:#548fdf;color:#b8d6ff}
 .kylePendingList{display:flex;flex-direction:column;gap:6px;min-height:0}.kylePendingRow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px;border:1px solid #456071;background:#15232e;color:#b8cbd7;font-size:clamp(10px,1.2vw,14px)}.kylePendingRow strong{color:#dcebf3}.kylePendingRow small{color:#9fb3c2}.kyleTraitPreview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.kyleTraitPreview .kylePendingRow{justify-content:center;min-height:40px}
-/* V0.91：角色收藏以等比卡片決定每列高度，僅列表垂直捲動。 */
+/* V0.92：角色收藏以等比卡片決定每列高度，僅列表垂直捲動。 */
 #trainingCollection{flex:1 1 0;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
 #trainingCollection[hidden]{display:none!important}
 #trainingCollection .collectionHead,#trainingCollection .collectionNote,#trainingCollection .collectionEmpty{flex:none}
@@ -526,8 +526,8 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 <form id="authForm"><label for="username">玩家帳號</label><input id="username" minlength="3" maxlength="24" required autocomplete="username" placeholder="3–24 字元"><label for="password">測試密碼</label><input id="password" type="password" minlength="8" maxlength="128" required autocomplete="current-password" placeholder="至少 8 個字元"><div id="confirmGroup" hidden><label for="confirmPassword">確認測試密碼</label><input id="confirmPassword" type="password" maxlength="128" autocomplete="new-password"></div><button id="submit" class="primary" type="submit">登入指揮中心</button></form>
 <p id="msg" class="statusLine" role="status" aria-live="polite"></p><p class="notice">本機測試帳號：資料僅存在目前瀏覽器，沒有伺服器身分驗證或跨裝置同步。請使用專用測試密碼，不要使用任何真實帳號的密碼。清除網站資料會刪除本機帳號。</p></section>
 <section id="lobby" class="lobbyShell" hidden><div class="welcome"><div><small class="eyebrow">COMMAND LOBBY</small><h2>指揮中心</h2><div class="accountId" id="accountId"></div></div><span class="muted">本機測試模式</span></div>
-<article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 選擇關卡</p><a href="stage-select.html?v=7" class="btn primary">選擇關卡</a></div></article>
-<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.91</p></section>
+<article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 選擇關卡</p><a href="stage-select.html?v=8" class="btn primary">選擇關卡</a></div></article>
+<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V0.92</p></section>
 <section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingTabs" hidden role="group" aria-label="養成分頁"><button id="trainingCharacters" type="button">角色養成</button><button id="trainingCodex" type="button">敵人圖鑑</button><button id="trainingKyle" type="button" hidden>凱爾培養試玩</button></div><div id="enemyCodex" hidden></div><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid" tabindex="0" role="region" aria-label="角色列表，可上下捲動"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面；上下捲動查看更多角色。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><div id="cultivationFitViewport"><div id="cultivationFitInner"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div></div></div><div id="shopPanel" hidden></div><div id="recruitPanel" hidden></div><div id="squadPanel" hidden></div><div id="traitWorkshop" hidden></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
 </main><div id="routeCurtain" aria-hidden="true"><div class="scan"></div><div class="routeLabel" id="routeLabel">COMMAND CENTER</div></div>
 <script src="stage-data.js?v=8"></script><script src="enemy-codex.js?v=2"></script><script src="cultivation-stats.js?v=4"></script><script>
@@ -649,7 +649,7 @@ function renderSquad(user,selected=null,notice=''){
  const tools=E('div','squadTools'),clear=E('button','','清空編隊'),cancel=E('button','','取消選擇'),launch=E('a','btn primary','使用編隊進入作戰');
  clear.type=cancel.type='button';clear.disabled=!slots.some(Boolean);cancel.disabled=!selected;
  clear.onclick=()=>save(Array(6).fill(null),'已清空編隊');cancel.onclick=()=>renderSquad(user,null,'已取消選擇');
- launch.href='stage-select.html?v=7';if(!slots.some(Boolean)){launch.setAttribute('aria-disabled','true');launch.style.opacity='.45';launch.onclick=e=>{e.preventDefault();renderSquad(user,selected,'請至少編入一名角色')}}tools.append(clear,cancel,launch);root.append(tools,E('p','squadStatus',notice||'編隊變更自動儲存。'));
+ launch.href='stage-select.html?v=8';if(!slots.some(Boolean)){launch.setAttribute('aria-disabled','true');launch.style.opacity='.45';launch.onclick=e=>{e.preventDefault();renderSquad(user,selected,'請至少編入一名角色')}}tools.append(clear,cancel,launch);root.append(tools,E('p','squadStatus',notice||'編隊變更自動儲存。'));
  const poolHead=E('div','squadHead');poolHead.append(E('h3','','已持有角色'),E('span','squadCount',chars.length+' 名'));root.append(poolHead);
  const poolScroll=E('div','squadInventory'),pool=E('div','squadOwned');
  for(const c of chars){const idx=slots.indexOf(c.id),item=E('div','squadPoolCard'+(idx>=0?' inSquad':'')),b=card(c,'squad-pool');b.onclick=()=>{if(valid())renderSquad(user,selected===c.id?null:c.id,selected===c.id?'已取消選擇':'已選擇 '+c.name+'，請點選上方位置')};item.append(b,E('span','squadAssigned',idx>=0?'已編入位置 '+(idx+1):'可編入'));pool.append(item)}
@@ -955,6 +955,12 @@ function nextBreakthrough(c,materials){
 
 // Skill layout only. No skill levels, unlock gates or costs are committed yet.
 const SKILL_ICONS={
+ wukongSwing:'M4 20 20 4 M3 17l4 4 M17 3l4 4 M3 12a9 9 0 0 1 9-9 M12 21a9 9 0 0 0 9-9',
+ wukongThrow:'M7 9h13v4H7Z M10 9v4 M17 9v4 M2 8h3 M1 11h3 M3 15h8 M19 5l4 6-4 6',
+ wukongSea:'M10 2h4v14h-4Z M10 5h4 M10 13h4 M12 16v4 M3 3v9l-2-2 M21 3v9l2-2 M2 21l6-3 4 3 4-3 6 3',
+ wukongBind:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M9 8v8 M15 8v8 M12 2v2 M2 12h2 M20 12h2 M12 20v2',
+ wukongClone:'M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z M6 21v-3a6 6 0 0 1 12 0v3 M4 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z M1 19v-2a4 4 0 0 1 4-4 M20 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z M23 19v-2a4 4 0 0 0-4-4',
+ wukongGiant:'M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z M9 22v-7l-4 3-2-3 6-4h6l6 4-2 3-4-3v7 M12 18v4 M3 9V2 M1 4l2-2 2 2 M21 9V2 M19 4l2-2 2 2',
  kyleNormal:'M3 21l6-6 M5 12l7 7 M8 15l-1-4L18 2l4 0-1 5-10 10-3-2Z M12 11l7-7',
  kyleDraw:'M2 21l5-5 M3 13l6 6 M6 16l-1-4L12 5l3-1-1 4-6 8 M16 3c7 4 8 12-5 18 M19 6c2 4 1 8-4 11',
  kyleTriple:'M2 21l4-4 M3 14l5 5 M6 16L13 9 M8 2c8 3 8 9-1 14 M14 2c8 5 7 12-3 17 M20 4c5 7 1 14-6 18',
@@ -982,16 +988,16 @@ function getSkillSlots(id){
   for(let n=1;n<=4;n++)slots.push(slot('P'+n,'passive','被動技能 '+n+'（待定）'));
   return slots;
  }
- const slots=[slot('J','normal',special?'金箍棒揮擊':'普通攻擊',special?'揮動金箍棒，攻擊自身與朝向前方共橫向兩格、縱向三格內的敵人。':'目前測試戰鬥中的普通攻擊。正式技能說明待設定。',special?'staff':'normal',special?[['傷害','攻擊力 × 100%'],['範圍','2 × 3 格'],['攻擊間隔','0.48 秒']]:[])];
+ const slots=[slot('J','normal',special?'金箍棒揮擊':'普通攻擊',special?'揮動金箍棒，攻擊自身與朝向前方共橫向兩格、縱向三格內的敵人。':'目前測試戰鬥中的普通攻擊。正式技能說明待設定。',special?'wukongSwing':'normal',special?[['傷害','攻擊力 × 100%'],['範圍','2 × 3 格'],['攻擊間隔','0.48 秒']]:[])];
  if(special){
-  slots.push(slot('K','active','金箍棒投擲','向角色面朝的左右方向投出巨大化金箍棒，攻擊前方區域內的敵人，再收回金箍棒。','staff',[['傷害','攻擊力 × 240%'],['冷卻','6 秒'],['方向','左右朝向']]));
-  slots.push(slot('U','active','定海一棒','自天空投下巨大化的金箍棒，使其插入戰場中央，對全場敵人造成攻擊力 1000% 的傷害。','staff',[['傷害','攻擊力 × 1000%'],['範圍','全場'],['落點','戰場中央'],['冷卻','12 秒']]));
-  slots.push(slot('I','active','定身術','以自身所在格為中心，對周圍九宮格（3 × 3）內的敵對目標施加定身效果，使其暫停動作 3 秒。','active',[['範圍','自身為中心 3 × 3 格'],['效果','敵對目標暫停動作'],['持續時間','3 秒'],['冷卻','15 秒']]));
-  slots.push(slot('O','active','身外化身','在可移動的空格上隨機召喚數量不定的孫悟空分身，最少 1 個，最多為可移動格子總數減 2。分身不會移動，並延遲 0.5 秒重現本體的攻擊與技能，持續存在 12 秒。','active',[['召喚位置','隨機可移動空格'],['分身數量','隨機 1 ～（可移動格子數 − 2）'],['移動','不可移動'],['模仿延遲','0.5 秒'],['存在時間','12 秒'],['冷卻','60 秒']]));
+  slots.push(slot('K','active','金箍棒投擲','向角色面朝的左右方向投出巨大化金箍棒，攻擊前方區域內的敵人，再收回金箍棒。','wukongThrow',[['傷害','攻擊力 × 240%'],['冷卻','6 秒'],['方向','左右朝向']]));
+  slots.push(slot('U','active','定海一棒','自天空投下巨大化的金箍棒，使其插入戰場中央，對全場敵人造成攻擊力 1000% 的傷害。','wukongSea',[['傷害','攻擊力 × 1000%'],['範圍','全場'],['落點','戰場中央'],['冷卻','12 秒']]));
+  slots.push(slot('I','active','定身術','以自身所在格為中心，對周圍九宮格（3 × 3）內的敵對目標施加定身效果，使其暫停動作 3 秒。','wukongBind',[['範圍','自身為中心 3 × 3 格'],['效果','敵對目標暫停動作'],['持續時間','3 秒'],['冷卻','15 秒']]));
+  slots.push(slot('O','active','身外化身','在可移動的空格上隨機召喚數量不定的孫悟空分身，最少 1 個，最多為可移動格子總數減 2。分身不會移動，並延遲 0.5 秒重現本體的攻擊與技能，持續存在 12 秒。','wukongClone',[['召喚位置','隨機可移動空格'],['分身數量','隨機 1 ～（可移動格子數 − 2）'],['移動','不可移動'],['模仿延遲','0.5 秒'],['存在時間','12 秒'],['冷卻','60 秒']]));
  }else{
   slots.push(slot('K','active',TEST_SKILL_NAMES[id]||'主動技能（待定）',TEST_SKILL_NAMES[id]?'目前測試技能，正式技能設定待確認。':''));
  }
- slots.push(special?slot('L','ultimate','法天象地','將自身巨大化至與地圖縱向高度等高。若地圖高 3 格，則變為 3 × 3 格大小。變身期間處於無敵狀態，無視地形、僅可左右移動，僅能使用普通攻擊，普攻範圍擴展至全圖，傷害倍率為巨大化倍率 × 100%（例如放大 6 倍時為 600%），禁止施放所有主動技能與限定技。持續時間為放大倍率 × 10 秒；結束後，本場戰鬥無法再次上場，也無法釋放任何技能。','special',[['使用限制','單場限定'],['巨大化尺寸','地圖縱高 × 地圖縱高（格）'],['移動','無視地形，僅限左右'],['狀態','無敵'],['攻擊範圍','全圖'],['普攻傷害','巨大化倍率 × 100%'],['攻擊間隔','維持原本攻擊間隔'],['禁用技能','K／U／I／O／L'],['持續時間','放大倍率 × 10 秒'],['結束代價','本場禁止再次上場及施放技能']]):slot('L','ultimate','限定技（待定）','','special'));
+ slots.push(special?slot('L','ultimate','法天象地','將自身巨大化至與地圖縱向高度等高。若地圖高 3 格，則變為 3 × 3 格大小。變身期間處於無敵狀態，無視地形、僅可左右移動，僅能使用普通攻擊，普攻範圍擴展至全圖，傷害倍率為巨大化倍率 × 100%（例如放大 6 倍時為 600%），禁止施放所有主動技能與限定技。持續時間為放大倍率 × 10 秒；結束後，本場戰鬥無法再次上場，也無法釋放任何技能。','wukongGiant',[['使用限制','單場限定'],['巨大化尺寸','地圖縱高 × 地圖縱高（格）'],['移動','無視地形，僅限左右'],['狀態','無敵'],['攻擊範圍','全圖'],['普攻傷害','巨大化倍率 × 100%'],['攻擊間隔','維持原本攻擊間隔'],['禁用技能','K／U／I／O／L'],['持續時間','放大倍率 × 10 秒'],['結束代價','本場禁止再次上場及施放技能']]):slot('L','ultimate','限定技（待定）','','special'));
  if(special){
   slots.push(slot('P1','passive','大品天仙訣','自身免疫所有負面狀態（Debuff），對所有敵人造成的傷害倍率提升至原本的 1.2 倍。','immortal',[['負面狀態','完全免疫'],['傷害倍率','原傷害 × 1.2（+20%）'],['適用目標','所有敵人']]));
   slots.push(slot('P2','passive','金剛不壞','自身獲得與最大生命值相等的護盾值，並在護盾存在期間，使自身受到的傷害減少 99%。','diamond',[['護盾值','最大生命值 × 100%'],['傷害減免','99%'],['減傷條件','護盾存在期間'],['護盾回充','每場初始化一次（暫定）']]));
@@ -1138,7 +1144,7 @@ function renderAdditionalPanel(character,panel,user,progress){
  }panel.append(steps);
  const unlock=E('div','addUnlock');unlock.append(E('span','','重複角色：'+state.copies+' 個'));
  const next=E('button','primary',state.rank===5?'已達上限':'解鎖附加 '+(state.rank+1));next.type='button';next.disabled=state.rank===5||state.copies<1||preview;next.onclick=()=>act({type:'unlock'});unlock.append(next);panel.append(unlock);
- if(preview&&isSpecial){const test=E('a','btn primary','測試附加 '+state.rank+' 戰鬥效果');test.href='game.html?v=7.85&addPreview='+state.rank;panel.append(test)}
+ if(preview&&isSpecial){const test=E('a','btn primary','測試附加 '+state.rank+' 戰鬥效果');test.href='game.html?v=7.86&addPreview='+state.rank;panel.append(test)}
  queueCultivationFit();return;
  }
  panel.append(E('p','addSlotIntro','選擇附加角色，繼承其培養後的體力與攻擊力。可獨立切換是否使用來源角色的 K 技能。'));
@@ -1278,7 +1284,7 @@ function renderSwitchSkill(character,panel){
  card.style.setProperty('--character-color',character.color||'#83dfcc');
  const head=E('div','switchSkillHead'),icon=E('div','switchSkillIcon');
  icon.append(svgNode('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.6','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}));
- icon.firstChild.append(svgNode('path',{d:'M3 7h16m-4-4 4 4-4 4M21 17H5m4-4-4 4 4 4'}));
+ icon.firstChild.append(svgNode('path',{d:character.id==='sun_wukong_great_sage'?SKILL_ICONS.wukongBind:'M3 7h16m-4-4 4 4-4 4M21 17H5m4-4-4 4 4 4'}));
  const name=E('div');name.append(E('small','','SWITCH SKILL / 專屬切換技'),E('strong','',def?.name||'切換技（待設定）'));head.append(icon,name);card.append(head);
  const fields=E('div','switchSkillFields');
  for(const [label,value] of [['適用角色',character.name],['技能類型','切換上場技能'],['觸發時機',def?.trigger||'角色切換上場時'],['技能效果',def?.effect||'待設定'],['冷卻時間',def?.cooldown??'待設定'],['實裝狀態',def?.status||'尚未接入戰鬥']]){
@@ -1377,7 +1383,7 @@ function renderCultivationPanel(character,tab,message=''){
   const hint=document.createElement('p');hint.className='tierHint';hint.textContent=maxed?'已達最高等級。':c.level===cap?'已達本階上限，必須突破才能繼續升級。':'每級體力及攻擊力 +'+TIER_GROWTH[c.tier]+'；三項速度固定。測試升級免費。';panel.append(hint);
   buttons.append(action('升級 +1','level',c.level>=cap),action('升級 +10','level10',c.level>=cap));
   if(c.level===cap&&c.tier<4){const b=document.createElement('button');b.type='button';b.textContent='前往突破';b.onclick=()=>go('training/'+character.id+'/breakthrough');buttons.append(b)}
-  if(kyle){const test=document.createElement('a');test.className='btn primary';test.href='game.html?v=7.85&kylePreview=1';test.textContent='以目前培養數值進入戰鬥';buttons.append(test)}
+  if(kyle){const test=document.createElement('a');test.className='btn primary';test.href='game.html?v=7.86&kylePreview=1';test.textContent='以目前培養數值進入戰鬥';buttons.append(test)}
   panel.append(buttons);
  }else{
   const preview=nextBreakthrough(c,p.materials);
@@ -1457,7 +1463,7 @@ function renderEnemyCodex(user){
  }root.append(grid,E('p','codexNote','帳號共用・同種類不同階級只算一種。作戰結算時記錄擊敗數（勝負皆可），編輯器直接試玩不計。加成下次作戰生效。門檻與數值為暫定測試設定。'));
 }
 function route(){const user=currentUser(),[pageId,characterId,tabId,subpageId]=location.hash.slice(1).split('/');const page=user?sections.find(x=>x.id===pageId):null;const codex=page?.id==='training'&&characterId==='codex',character=page?.id==='training'&&!codex?selectedCharacter(user,characterId):null;const base=character?(CULTIVATION_TABS.find(t=>t.id===tabId)||CULTIVATION_TABS[0]):null;const tab=base?.id==='trait'?{...base,subpage:subpageId==='switch'?'switch':'loadout'}:base;return {user,page,character,tab,codex,key:user?user.id+':'+(page?.id||'lobby')+(codex?'/codex':character?'/'+character.id+'/'+tab.id+(tab.subpage==='switch'?'/switch':''):''):'login'}}
-function renderNow(state,animate=false){const {user,page,character,tab,key,codex}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('stageEditor').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('trainingTabs').hidden=true;$('trainingKyle').hidden=!canPreviewKyle(user);$('enemyCodex').hidden=true;$('cultivation').hidden=true;$('traitWorkshop').hidden=true;$('squadPanel').hidden=true;$('recruitPanel').hidden=true;$('shopPanel').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){try{grantAdmWukongTestItems(user)}catch(err){console.warn('ADM 測試物資發放失敗',err)}$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.91':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training||page.id==='traits'||page.id==='squad'||page.id==='recruit'||page.id==='shop';$('shopPanel').hidden=page.id!=='shop';$('recruitPanel').hidden=page.id!=='recruit';$('squadPanel').hidden=page.id!=='squad';$('traitWorkshop').hidden=page.id!=='traits';$('trainingTabs').hidden=!training||!!character;$('trainingCharacters').setAttribute('aria-pressed',String(!codex));$('trainingCodex').setAttribute('aria-pressed',String(!!codex));$('enemyCodex').hidden=!codex;$('trainingCollection').hidden=!training||!!character||!!codex;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(codex)renderEnemyCodex(user);else if(training)showCollection(user);else if(page.id==='traits')renderTraitWorkshop(user);else if(page.id==='squad')renderSquad(user);else if(page.id==='recruit')renderRecruit(user);else if(page.id==='shop')renderShop(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
+function renderNow(state,animate=false){const {user,page,character,tab,key,codex}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('stageEditor').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('trainingTabs').hidden=true;$('trainingKyle').hidden=!canPreviewKyle(user);$('enemyCodex').hidden=true;$('cultivation').hidden=true;$('traitWorkshop').hidden=true;$('squadPanel').hidden=true;$('recruitPanel').hidden=true;$('shopPanel').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){try{grantAdmWukongTestItems(user)}catch(err){console.warn('ADM 測試物資發放失敗',err)}$('headerName').textContent=user.name;$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V0.92':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training||page.id==='traits'||page.id==='squad'||page.id==='recruit'||page.id==='shop';$('shopPanel').hidden=page.id!=='shop';$('recruitPanel').hidden=page.id!=='recruit';$('squadPanel').hidden=page.id!=='squad';$('traitWorkshop').hidden=page.id!=='traits';$('trainingTabs').hidden=!training||!!character;$('trainingCharacters').setAttribute('aria-pressed',String(!codex));$('trainingCodex').setAttribute('aria-pressed',String(!!codex));$('enemyCodex').hidden=!codex;$('trainingCollection').hidden=!training||!!character||!!codex;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(codex)renderEnemyCodex(user);else if(training)showCollection(user);else if(page.id==='traits')renderTraitWorkshop(user);else if(page.id==='squad')renderSquad(user);else if(page.id==='recruit')renderRecruit(user);else if(page.id==='shop')renderShop(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
 function clearTransition(){clearTimeout(routeTimer);clearTimeout(curtainTimer);pendingRoute=null;const c=$('routeCurtain');c.style.transition='none';c.classList.remove('cover','exit');void c.offsetWidth;c.style.transition=''}
 function render(){const state=route();if(pendingRoute===state.key)return;if(shownRoute===null||!state.user){clearTransition();renderNow(state,false);return}if(shownRoute===state.key){if(pendingRoute)clearTransition();return}if(state.character&&shownRoute?.startsWith(state.user.id+':training/'+state.character.id+'/')){clearTransition();renderNow(state,true);return}clearTransition();pendingRoute=state.key;const c=$('routeCurtain');$('routeLabel').textContent=state.character?state.character.name+' / CULTIVATION':state.page?state.page.name+' / '+state.page.code:'指揮中心 / COMMAND LOBBY';c.classList.add('cover');routeTimer=setTimeout(()=>{if(route().key!==state.key){pendingRoute=null;render();return}renderNow(state,true);c.classList.remove('cover');c.classList.add('exit');curtainTimer=setTimeout(clearTransition,350)},420)}
 function go(id){if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}render()}
@@ -1465,7 +1471,7 @@ window.addEventListener('popstate',render);
 $('menuGrid').replaceChildren(...sections.map(item=>{const b=document.createElement('button');b.className='menu';b.type='button';for(const [tag,cls,value] of [['span','number',item.code],['strong','',item.name],['span','',item.desc]]){const el=document.createElement(tag);el.className=cls;el.textContent=value;b.append(el)}b.onclick=()=>go(item.id);return b}));
 $('loginTab').onclick=()=>setMode('login');$('registerTab').onclick=()=>setMode('register');
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;$('submit').disabled=true;$('msg').textContent='驗證中…';try{const name=$('username').value.trim(),key=normalizeName(name),password=$('password').value;if(name.length<3||name.length>24||/\s/.test(name))throw Error('請輸入 3–24 個字元且不含空白的帳號。');if(password.length<8)throw Error('測試密碼至少 8 個字元。');let accounts=loadAccounts(),user=accounts.find(a=>a.key===key);if(mode==='register'){if(user)throw Error('此帳號已存在，請登入。');if(password!==$('confirmPassword').value)throw Error('兩次密碼不一致。');const salt=toHex(crypto.getRandomValues(new Uint8Array(16))),hash=await digest(password,salt);accounts=loadAccounts();if(accounts.some(a=>a.key===key))throw Error('此帳號已存在。');user={id:toHex(crypto.getRandomValues(new Uint8Array(16))),name,key,salt,hash,createdAt:new Date().toISOString()};accounts.push(user);localStorage.setItem(ACCOUNTS,JSON.stringify(accounts))}else{if(!user||await digest(password,user.salt)!==user.hash)throw Error('帳號或密碼不正確。')}sessionStorage.setItem(SESSION,user.id);$('authForm').reset();$('msg').textContent='';go(kyleCultivationPreview?'training/kyle/level':'lobby');window.bdCheckVersion?.()}catch(err){$('msg').textContent=err.message||'登入失敗，請確認瀏覽器儲存功能。'}finally{busy=false;$('submit').disabled=false}});
-$('stageEditor').onclick=()=>{if(isAdmTestAccount(currentUser()))location.href='stages.html?v=11'};
+$('stageEditor').onclick=()=>{if(isAdmTestAccount(currentUser()))location.href='stages.html?v=12'};
 $('resetAdmProgress').onclick=()=>{
  const user=currentUser();if(!isAdmTestAccount(user))return;
  if(!confirm('確定將 ADM 的所有角色重置為 Lv.1、零階，突破材料恢復 30？角色收藏及帳號不受影響。'))return;
