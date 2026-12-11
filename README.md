@@ -2,11 +2,11 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.92)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.86)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.92#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.92#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.92#shop)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=0.93)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.87)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=0.93#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=0.93#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=0.93#shop)
 
 ## 新開發對話從這裡開始
 
@@ -66,7 +66,7 @@
 
 2026-12-09：大廳 V0.75、戰鬥 V7.62、關卡編輯器 V4；橫縱各 2–24 格、動態畫布及座標、舊關卡保留 10×6。
 
-2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=8)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
+2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=9)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
 
 2026-12-10：大廳 V0.77、戰鬥 V7.64（入口版本同步），培養特質直接點擊自動填空槽，支援批次設定裝配總數與填滿，保留原十槽和存檔規則。
 
@@ -130,3 +130,6 @@ V0.91／V7.85（2026-12-12）：凱爾技能圖示沿用現有養成 24×24 SVG�
 
 
 V0.92／V7.86（2026-12-12）：齊天大聖技能圖示統一為凱爾既有 24×24 SVG、1.65 線寬、圓角線條與技能類別配色。J 揮棒弧線、K 飛棒速度線、U 巨棒落地、I 定身環及暫停符號、O 三人分身、L 巨人與上升箭頭；切換技同定身圖示，原四被動專屬線條圖示保留，戰鬥 Shift 使用筋斗雲。戰鬥 HUD 與養成同步造型，換角清除大聖專屬圖示；凱爾、其他角色、按鍵、灰階冷卻及透明度、技能效果、數值、動畫與存檔不變。語法、圖示對照及換角資料屬性模擬通過；實際桌機／手機畫面及 Pages 部署待驗證。
+
+
+V0.93／V7.87（2026-12-12）：依使用者要求，齊天大聖日後固定使用 assets/characters/sun_wukong_great_sage/ 原版戰鬥素材（原移動、攻擊、閃避、施法、金箍棒及既有特效路徑）。移除原／新版切換與新版 JSON 匯入介面，wukong-art.js 保留相容介面但不載入、不啟用 thick/，忽略以往厚塗選擇及本機厚塗素材包。原版與厚塗檔案、本機資料均保留，不刪除或覆蓋；厚塗只作歷史備份。後續角色與美術助手不得自行恢復新版或將 thick/ 當成大聖正式美術。既有技能 SVG 圖示、技能效果、數值、動畫時序、其他角色及玩家存檔不變。JavaScript 語法及固定原版模式檢查通過，實際瀏覽器與 Pages 部署待驗證。

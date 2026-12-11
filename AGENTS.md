@@ -41,3 +41,6 @@
 - 普通玩家選關入口使用 stage-select.html（唯讀），ADM 專屬編輯入口在大廳右上（與重置培養並列）。更新戰鬥入口版本時也同步 stage-select.html。stage-data.js 的 canEdit/requireEditor 目前僅本機測試權限；未來正式連線必須改由伺服器驗證管理員與關卡寫入權限，不可把前端隱藏或本機帳號名稱當正式安全邊界。
 
 - 圖鑑 enemy-codex.js 以 bd-enemy-codex-v1:<帳號ID> 保存種類擊敗數；共用 cultivation-stats.js numericStats 第三參數僅在角色最終數值加一次，附加貢獻維持原基礎數值。未來正式服務由伺服器驗證戰鬥與結算。
+
+
+V0.93／V7.87（2026-12-12）：依使用者要求，齊天大聖日後固定使用 assets/characters/sun_wukong_great_sage/ 原版戰鬥素材（原移動、攻擊、閃避、施法、金箍棒及既有特效路徑）。移除原／新版切換與新版 JSON 匯入介面，wukong-art.js 保留相容介面但不載入、不啟用 thick/，忽略以往厚塗選擇及本機厚塗素材包。原版與厚塗檔案、本機資料均保留，不刪除或覆蓋；厚塗只作歷史備份。後續角色與美術助手不得自行恢復新版或將 thick/ 當成大聖正式美術。既有技能 SVG 圖示、技能效果、數值、動畫時序、其他角色及玩家存檔不變。JavaScript 語法及固定原版模式檢查通過，實際瀏覽器與 Pages 部署待驗證。
