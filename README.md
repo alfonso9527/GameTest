@@ -2,11 +2,11 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.03)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.97)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.03#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.03#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.03#shop)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.04)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.98)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.04#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.04#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.04#shop)
 
 ## 新開發對話從這裡開始
 
@@ -66,7 +66,7 @@
 
 2026-12-09：大廳 V0.75、戰鬥 V7.62、關卡編輯器 V4；橫縱各 2–24 格、動態畫布及座標、舊關卡保留 10×6。
 
-2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=19)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
+2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=20)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
 
 2026-12-10：大廳 V0.77、戰鬥 V7.64（入口版本同步），培養特質直接點擊自動填空槽，支援批次設定裝配總數與填滿，保留原十槽和存檔規則。
 
@@ -163,3 +163,6 @@ V1.02／V7.96（2026-12-12）：依使用者新規則，全破後不再永久開
 
 
 V1.03／V7.97（2026-12-12）：火眼金睛 P3 專屬標記改黃色杏仁形眼瞳、紅色瞳孔，已破為分離閉眼線。多弱點 N≥2 轉換 N−1 個（4→3眼＋1紅），N=1 為1眼，無弱點小怪保留原生成1眼；悟空或分身普攻範圍內顯示，離開範圍還原紅色，共用弱點進度保留；金色保護中的一般弱點維持不可轉換或擊破（以新保護規則優先）。每次有效傷害命中暫定擊破1個，含技能及分身，保留普通傷害，不另加弱點傷害；最後一個由悟空擊破即瞬殺小怪（允許隊友先破其他弱點），部分擊破刷新5秒，存活小怪10秒暈眩；無弱點小怪維持命中瞬殺。精英暫維持原不秒殺規則。Boss 新增 schema9（相容1–8）hpBars 1–2，舊Boss預設總HP拆兩條（奇數前條進位），不增加總HP，HP1仍單條；編輯器可設血條及0–4個Boss專屬弱點，舊Boss預設4個，僅火眼金睛可擊破、不套一般弱點暈眩。第一條血全破由悟空強制清空當前血條，正常銜接第二條；第一條以普通傷害耗盡亦使第二條永久不再觸發，其他傷害不溢出至下一條，死亡／圖鑑僅最終條結算一次。Boss HUD 顯示雙分段血條及當前條，第二條不再顯示眼瞳。凱爾、一般弱點傷害與金色恢復、隱匿、原素材不變。新增Boss血條數及Boss弱點預設為此次依需求採用的設計值，可由編輯器修改。程式語法、舊資料遷移、眼瞳數量、Boss血條轉移與第二條鎖定模擬通過；實際桌機／手機畫面及Pages部署待驗證。
+
+
+V1.04／V7.98：使用者確認火眼金睛圖示（金色空心眼框、紅色火焰瞳仁）。將確認圖裁去透明留白，等比製作 64×41 透明 WebP 戰場小圖 assets/ui/wukong_weakness_eye.webp（原圖不覆蓋）；未破專屬弱點使用此圖，保持原22單位槽寬及比例，讀取失敗使用空心金線與紅色火焰Canvas備援，已破保留原分離閉眼。技能、傷害、Boss、其他素材及存檔規則不變。程式語法及繪製分支模擬通過，實際畫面待驗證。
