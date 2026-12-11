@@ -2,11 +2,11 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.04)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.98)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.04#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.04#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.04#shop)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.05)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=7.99)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.05#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.05#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.05#shop)
 
 ## 新開發對話從這裡開始
 
@@ -66,7 +66,7 @@
 
 2026-12-09：大廳 V0.75、戰鬥 V7.62、關卡編輯器 V4；橫縱各 2–24 格、動態畫布及座標、舊關卡保留 10×6。
 
-2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=20)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
+2026-12-09：大廳 V0.76、戰鬥 V7.63、編輯器 V5；選關改為獨立唯讀 [stage-select.html](https://alfonso9527.github.io/GameTest/stage-select.html?v=21)，ADM 從大廳右上進入編輯器，儲存關卡自動出現在本機選關列表。僅本機權限模擬，未提供伺服器安全驗證。
 
 2026-12-10：大廳 V0.77、戰鬥 V7.64（入口版本同步），培養特質直接點擊自動填空槽，支援批次設定裝配總數與填滿，保留原十槽和存檔規則。
 
@@ -166,3 +166,6 @@ V1.03／V7.97（2026-12-12）：火眼金睛 P3 專屬標記改黃色杏仁形�
 
 
 V1.04／V7.98：使用者確認火眼金睛圖示（金色空心眼框、紅色火焰瞳仁）。將確認圖裁去透明留白，等比製作 64×41 透明 WebP 戰場小圖 assets/ui/wukong_weakness_eye.webp（原圖不覆蓋）；未破專屬弱點使用此圖，保持原22單位槽寬及比例，讀取失敗使用空心金線與紅色火焰Canvas備援，已破保留原分離閉眼。技能、傷害、Boss、其他素材及存檔規則不變。程式語法及繪製分支模擬通過，實際畫面待驗證。
+
+
+V1.05／V7.99（2026-12-12）：依使用者澄清，取代 V7.97 的第一條血限定。火眼金睛全破瞬殺每隻 Boss 僅觸發一次，不限當前血條順序。普通傷害清空第一條血不消耗 bossEyeUsed；若第二條才由悟空全破，強制清空第二條，最後一條清空才結算死亡。只有悟空最後有效擊破造成全破時設 bossEyeUsed，後續血條不再顯示或生成專屬弱點。普通傷害換血條時保留該 Boss 尚未用掉的弱點進度及原5秒恢復計時（未指定跨條重置，故沿用同一怪物狀態）。傷害不溢出下一條、總HP、其他角色、原素材及schema9不變。同步養成、編輯器及文件；語法、第一條觸發、普通傷害轉第二條後觸發、部分進度跨條、分身共用與死亡判定模擬通過；實際畫面及部署待驗證。
