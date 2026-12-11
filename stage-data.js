@@ -58,8 +58,8 @@ function expand(stage,w){return (stage.waves[w-1]?.groups||[]).flatMap(e=>Array.
 // 固定教學：原始關卡資料格式不變；每波一個目標，三排道路供移動與換角。
 const TUTORIAL_LESSONS=Object.freeze([
  Object.freeze({title:'單弱點瞬殺',required:1,hint:'熊妖有一個紅色裂痕。按 Tab 換壁壘，冷卻後切回凱爾，十字格內擊破即瞬殺。教學換角冷卻1秒（正式3秒）。'}),
- Object.freeze({title:'多弱點與暈眩',required:3,hint:'熊妖有三個裂痕。每次擊破後5秒內再擊破任一弱點即可重算倒數；每次180傷害及10秒暈眩。全部打開後再以 J/K 擊倒。'}),
- Object.freeze({title:'弱點恢復',required:2,recovery:true,hint:'狼妖有兩個弱點。先擊破一個，等待5秒使一個裂痕閉合（不回血）；再連續擊破，兩次間隔小於5秒，最後擊倒。'}),
+ Object.freeze({title:'多弱點與暈眩',required:3,hint:'熊妖有三個裂痕。每次擊破後5秒內再擊破任一弱點即可重算倒數；每次180傷害及10秒暈眩。全破後10秒內以 J/K 擊倒；逾時弱點全回復並保護15秒，金色轉紅後可再破。'}),
+ Object.freeze({title:'弱點恢復',required:2,recovery:true,hint:'狼妖有兩個弱點。先擊破一個，等待5秒使一個裂痕閉合（不回血）；再連續擊破，兩次間隔小於5秒，全破後10秒內擊倒；逾時會進入15秒金色保護。'}),
  Object.freeze({title:'隱匿與現身',required:1,hint:'魚妖隱匿時不能被攻擊。讓它首次攻擊而現身，再切入凱爾擊破單一弱點。'})
 ]);
 function tutorialStage(){
