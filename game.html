@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>邊境防線</title><script>
 /* 共用版本檢查：保留其他查詢參數、分頁及玩家存檔。 */
 (function(){
- const page="battle",current="8.07";
+ const page="battle",current="8.08";
  let pending=null,redirecting=false;
  function valid(v){return typeof v==='string'&&/^\d{1,4}\.\d{1,4}(?:\.\d{1,4})?$/.test(v)}
  function compare(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return Math.sign(d)}return 0}
@@ -395,8 +395,8 @@ aside .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6
 #gameApp #touchActions .touchButtons button[data-wukong-icon="Shift"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2017h13a3%203%200%200%200%200-6h-1a5%205%200%200%200-9-3%204%204%200%200%200-5%204%203%203%200%200%200%202%205Z%20M2%2020h12%20M2%207h4%22%2F%3E%3C%2Fsvg%3E")}
 @media(pointer:coarse),(max-width:800px){#gameApp #touchActions .touchButtons button[data-kyle-icon]::before,#gameApp #touchActions .touchButtons button[data-wukong-icon]::before{width:23px;height:23px}}
 #overlay>div{max-height:90dvh;overflow:auto;min-width:0}.rewardSettlementNote{color:#f0cb78;font-size:14px;margin:10px 0 6px}.rewardSettlementGrid{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}.rewardSettlementGrid>div{border:1px solid #88764e;color:#f3d897;background:#302d25;padding:7px 10px;border-radius:4px;font-size:13px;overflow-wrap:anywhere}.rewardSettlementError{color:#ffb5ae;font-size:13px;overflow-wrap:anywhere}
-</style><body><div id="gameApp"><header><div><small>TACTICAL DEFENSE · V8.07</small> <small id="stageTitle"></small><small id="battleStatsStatus" style="margin-left:8px;color:#83dfcc" role="status">讀取培養資料中</small><h1>邊境防線</h1></div><div><a id="returnLobby" href="index.html?v=1.19" style="color:#9de6df;margin-right:12px">返回大廳</a><button type="button" id="tacticalToggle" aria-expanded="false">Tab 戰術</button><button type="button" id="kyleArtButton" hidden>凱爾素材</button><button id="full">全螢幕</button><button type="button" id="mobileSeaArt" hidden>素材</button></div><div id="mobileTopControls" hidden></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>護盾 <b id="diamondHud">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div></div><div class="layout"><section><div id="battleSlot"><div id="weaknessLesson" hidden aria-live="polite"><strong id="weaknessLessonTitle"></strong><div id="weaknessLessonHint"></div><div id="weaknessLessonProgress"></div></div><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="bossHealthHud" hidden aria-label="Boss 生命值"></div><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div><div id="giantNotice" hidden><strong>法天象地</strong><span id="giantTimer"></span><div class="giantBar"><i id="giantBarFill"></i></div></div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button><button type="button" id="touchSeaStaff" aria-label="U 定海一棒" hidden><span>定海一棒</span><small id="touchSeaStaffCd">就緒</small></button><button type="button" id="touchBind" aria-label="I 定身術" hidden><span>定身術</span><small id="touchBindCd">就緒</small></button><button type="button" id="touchClone" aria-label="O 身外化身" hidden><span>身外化身</span><small id="touchCloneCd">就緒</small></button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="battleDock"><div id="cards"></div><div id="dockControls"><button id="start" disabled>開始作戰</button><button id="pause">暫停</button><button id="exitBattle" type="button">退出</button></div></div></section><aside id="battleAside"><small>戰術指揮</small><div class="controls" id="battleToolbar"><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><small id="moreStatus" hidden role="status"></small><button type="button" id="seaStaffButton" hidden>U · 定海一棒</button><button type="button" id="bindButton" hidden>I · 定身術</button><button type="button" id="cloneButton" hidden>O · 身外化身</button><button type="button" id="giantButton" hidden>L · 法天象地</button><details id="seaArtPanel" hidden><summary>定海一棒素材預覽</summary><label>角色六幀<input id="seaCastFile" type="file" accept="image/*"></label><label>金箍棒七幀<input id="seaWeaponFile" type="file" accept="image/*"></label><small id="seaArtStatus" role="status"></small></details><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><details id="enemyArtPanel"><summary>小怪動畫素材測試</summary><label>載入小怪素材包（JSON）<input id="enemyArtFile" type="file" accept=".json,application/json"></label><small id="enemyArtStatus" role="status">正在檢查素材；貓妖、蛇妖、熊妖從第一波出場。</small></details><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能／法天象地（悟空）<br>U：定海一棒（悟空）<br>I：定身術（悟空）<br>O：身外化身（悟空）<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main></div><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><div id="rewardResult" role="status" aria-live="polite"></div><button onclick="reset()">再次作戰</button></div></div>
-<dialog id="kyleArtDialog" style="width:min(390px,90vw);background:#1b2936;color:#e5edf8;border:1px solid #65809e;border-radius:8px;padding:16px"><strong>見習劍士－凱爾｜動畫試玩</strong><p id="kyleArtStatus" role="status">檢查正式素材中</p><label>匯入凱爾原圖素材包（JSON）<input id="kyleArtFile" type="file" accept=".json,application/json" style="max-width:100%"></label><p>測試移動、J 普攻、K 拔刀術、L 三重拔刀術、Shift 閃避；使用凱爾正式基礎五維及獨立培養進度，不計圖鑑、不修改收藏。</p><button type="button" id="kyleArtClose">關閉</button></dialog><dialog id="mobileSeaArtDialog"><div class="seaArtDialogHead"><strong>定海一棒素材</strong><button type="button" id="closeSeaArt">關閉</button></div><div id="mobileSeaArtBody"></div></dialog><div id="dragGhost"></div><script src="stage-data.js?v=16"></script><script src="enemy-codex.js?v=2"></script><script src="systems/character-registry.js?v=1"></script><script src="characters/vanguard/character.js?v=1"></script><script src="characters/defender/character.js?v=1"></script><script src="characters/sniper/character.js?v=1"></script><script src="characters/caster/character.js?v=1"></script><script src="characters/medic/character.js?v=1"></script><script src="characters/sun_wukong_great_sage/character.js?v=1"></script><script src="characters/kyle/character.js?v=1"></script><script src="characters/manifest.js?v=1"></script><script src="systems/attachment-skills.js?v=2"></script><script src="cultivation-stats.js?v=5"></script><script src="stage-rewards.js?v=1"></script><script src="wukong-art.js?v=3"></script><script>const {portraits,callSigns,hairColors}=BDCharacters.battleArt();
+</style><body><div id="gameApp"><header><div><small>TACTICAL DEFENSE · V8.08</small> <small id="stageTitle"></small><small id="battleStatsStatus" style="margin-left:8px;color:#83dfcc" role="status">讀取培養資料中</small><h1>邊境防線</h1></div><div><a id="returnLobby" href="index.html?v=1.20" style="color:#9de6df;margin-right:12px">返回大廳</a><button type="button" id="tacticalToggle" aria-expanded="false">Tab 戰術</button><button type="button" id="kyleArtButton" hidden>凱爾素材</button><button id="full">全螢幕</button><button type="button" id="mobileSeaArt" hidden>素材</button></div><div id="mobileTopControls" hidden></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>護盾 <b id="diamondHud">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div></div><div class="layout"><section><div id="battleSlot"><div id="weaknessLesson" hidden aria-live="polite"><strong id="weaknessLessonTitle"></strong><div id="weaknessLessonHint"></div><div id="weaknessLessonProgress"></div></div><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="bossHealthHud" hidden aria-label="Boss 生命值"></div><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div><div id="giantNotice" hidden><strong>法天象地</strong><span id="giantTimer"></span><div class="giantBar"><i id="giantBarFill"></i></div></div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button><button type="button" id="touchSeaStaff" aria-label="U 定海一棒" hidden><span>定海一棒</span><small id="touchSeaStaffCd">就緒</small></button><button type="button" id="touchBind" aria-label="I 定身術" hidden><span>定身術</span><small id="touchBindCd">就緒</small></button><button type="button" id="touchClone" aria-label="O 身外化身" hidden><span>身外化身</span><small id="touchCloneCd">就緒</small></button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="battleDock"><div id="cards"></div><div id="dockControls"><button id="start" disabled>開始作戰</button><button id="pause">暫停</button><button id="exitBattle" type="button">退出</button></div></div></section><aside id="battleAside"><small>戰術指揮</small><div class="controls" id="battleToolbar"><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><small id="moreStatus" hidden role="status"></small><button type="button" id="seaStaffButton" hidden>U · 定海一棒</button><button type="button" id="bindButton" hidden>I · 定身術</button><button type="button" id="cloneButton" hidden>O · 身外化身</button><button type="button" id="giantButton" hidden>L · 法天象地</button><details id="seaArtPanel" hidden><summary>定海一棒素材預覽</summary><label>角色六幀<input id="seaCastFile" type="file" accept="image/*"></label><label>金箍棒七幀<input id="seaWeaponFile" type="file" accept="image/*"></label><small id="seaArtStatus" role="status"></small></details><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><details id="enemyArtPanel"><summary>小怪動畫素材測試</summary><label>載入小怪素材包（JSON）<input id="enemyArtFile" type="file" accept=".json,application/json"></label><small id="enemyArtStatus" role="status">正在檢查素材；貓妖、蛇妖、熊妖從第一波出場。</small></details><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能／法天象地（悟空）<br>U：定海一棒（悟空）<br>I：定身術（悟空）<br>O：身外化身（悟空）<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main></div><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><div id="rewardResult" role="status" aria-live="polite"></div><button onclick="reset()">再次作戰</button></div></div>
+<dialog id="kyleArtDialog" style="width:min(390px,90vw);background:#1b2936;color:#e5edf8;border:1px solid #65809e;border-radius:8px;padding:16px"><strong>見習劍士－凱爾｜動畫試玩</strong><p id="kyleArtStatus" role="status">檢查正式素材中</p><label>匯入凱爾原圖素材包（JSON）<input id="kyleArtFile" type="file" accept=".json,application/json" style="max-width:100%"></label><p>測試移動、J 普攻、K 拔刀術、L 三重拔刀術、Shift 閃避；使用凱爾正式基礎五維及獨立培養進度，不計圖鑑、不修改收藏。</p><button type="button" id="kyleArtClose">關閉</button></dialog><dialog id="mobileSeaArtDialog"><div class="seaArtDialogHead"><strong>定海一棒素材</strong><button type="button" id="closeSeaArt">關閉</button></div><div id="mobileSeaArtBody"></div></dialog><div id="dragGhost"></div><script src="stage-data.js?v=16"></script><script src="enemy-codex.js?v=2"></script><script src="systems/character-registry.js?v=1"></script><script src="characters/vanguard/character.js?v=1"></script><script src="characters/defender/character.js?v=1"></script><script src="characters/sniper/character.js?v=1"></script><script src="characters/caster/character.js?v=1"></script><script src="characters/medic/character.js?v=1"></script><script src="characters/sun_wukong_great_sage/character.js?v=1"></script><script src="characters/kyle/character.js?v=1"></script><script src="characters/manifest.js?v=1"></script><script src="systems/attachment-skills.js?v=3"></script><script src="cultivation-stats.js?v=5"></script><script src="stage-rewards.js?v=1"></script><script src="wukong-art.js?v=3"></script><script>const {portraits,callSigns,hairColors}=BDCharacters.battleArt();
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),W=90,H=90;
 const stage=BDStages.get(new URLSearchParams(location.search).get('stage')),scene=BDStages.THEMES[stage.theme];
 const weaknessTutorial=stage.id===BDStages.TUTORIAL_ID;
@@ -433,7 +433,7 @@ function kyleChargePeriod(u){return moreCooldown(KYLE_SKILL_COOLDOWN,moreCount(u
 function hasKyleAdditional(u,rank){return isKyle(u)&&(types[KYLE_INDEX].additionalRank||0)>=rank}
 function kyleNow(u){return u?.kyleClock??clock}
 function kyleFreeUltimate(u){return hasKyleAdditional(u,3)&&u.kyleEntryFreeUltimate===true}
-function kyleBulletActive(){return !!kyleCast&&hero===kyleCast.owner&&hero.hp>0&&!ended&&hasKyleAdditional(hero,2)}
+function kyleBulletActive(){return !!kyleCast&&hero===kyleCast.owner&&hero.hp>0&&!ended&&(kyleCast.borrowed?kyleCast.bulletTime===true:hasKyleAdditional(hero,2))}
 // 附加4：本場首次成功切入凱爾免換角CD；附加5：再免緊接的下一次成功換角。
 function kyleSwitchCooldown(previous,incoming,now=clock){const k=roster?.[KYLE_INDEX];if(!k||!previous||!incoming||previous===incoming)return SWITCH_COOLDOWN;if(k.kyleNextSwitchFree){k.kyleNextSwitchFree=false;return 0}if(incoming===k&&hasKyleAdditional(k,4)&&!k.kyleFirstSwitchUsed){k.kyleFirstSwitchUsed=true;if(hasKyleAdditional(k,5))k.kyleNextSwitchFree=true;return 0}return SWITCH_COOLDOWN}
 function syncKyleCharges(u,now=kyleNow(u)){
@@ -507,7 +507,7 @@ function initKylePreview(){
  if(!kylePreview&&!battleSquad.includes(KYLE_INDEX)&&!battleSquad.some(index=>Object.values(types[index].borrowedSkills||{}).some(s=>s.id==='kyle')))return;
  const dialog=$('kyleArtDialog'),input=$('kyleArtFile'),button=$('kyleArtButton');
  button.hidden=false;
- if(kylePreview){$('returnLobby').href=weaknessTutorial?'stage-select.html?v=30':'index.html?v=1.19&kylePreview=1#training/kyle/level';$('returnLobby').textContent=weaknessTutorial?'返回選關':'返回凱爾培養'}
+ if(kylePreview){$('returnLobby').href=weaknessTutorial?'stage-select.html?v=31':'index.html?v=1.20&kylePreview=1#training/kyle/level';$('returnLobby').textContent=weaknessTutorial?'返回選關':'返回凱爾培養'}
  button.onclick=()=>dialog.showModal();$('kyleArtClose').onclick=()=>dialog.close();
  input.onchange=async()=>{
   if(!input.files?.[0])return;
@@ -607,8 +607,11 @@ function bindDuration(u){return hasAdditional(u,3)?15:BIND_DURATION}
 function cloneDuration(u){return hasAdditional(u,4)?30:CLONE_DURATION}
 function cloneCooldown(u){return CLONE_COOLDOWN-(hasAdditional(u,4)?20:0)}
 function healReserveWukong(killer){
- const u=roster?.[5];if(!u||u===hero||u.retired||u.hp<=0||killer?.i===5||!killer||!hasAdditional(u,5))return 0;
- const old=u.hp;u.hp=Math.min(types[5].hp,old+types[5].hp*.001);return u.hp-old;
+ if(!killer)return 0;let healed=0;
+ for(const u of roster||[]){if(u===hero||u.retired||u.hp<=0||killer.i===u.i)continue;
+  const enabled=hasAdditional(u,5)||Object.values(types[u.i].borrowedSkills||{}).some(s=>s.id==='sun_wukong_great_sage'&&s.key==='L'&&s.giantRescue);
+  if(!enabled)continue;const old=u.hp;u.hp=Math.min(types[u.i].hp,old+types[u.i].hp*.001);healed+=u.hp-old;
+ }return healed;
 }
 
 // 多做: validate actual inventory and equipped slots; never use preview data.
@@ -658,7 +661,7 @@ function loadBattleSquad(account){
 let codexBattleAccount=null,codexKills=Object.create(null),codexSettled=false;
 const codexTrial=kylePreview||new URLSearchParams(location.search).get('trial')==='1';
 const rewardTrial=codexTrial||new URLSearchParams(location.search).has('addPreview');let rewardSettlement=null;
-function characterAttachments(progress,owned,shared,host){const raw=progress?.additional?.[host],rank=wukongAdditionalRank(progress,host),seen=new Set(),skills={},bonus={hp:0,attack:0};for(const [key,req] of [['U',1],['I',3],['O',5]]){const v=raw?.slots?.[key],id=v?.id;if(rank<req||!id||id===host||!owned.includes(id)||seen.has(id)||!BATTLE_CHARACTER_IDS.includes(id))continue;let c;try{c=shared.characterProgress(progress,id)}catch{continue}if(c.level!==120||c.tier!==4)continue;seen.add(id);const b=shared.numericStats(id,c);bonus.hp+=b.hp;bonus.attack+=b.attack;const selected=BDAttachmentSkills.resolve(v);if(selected)skills[key]=selected}return {bonus,skills}}
+function characterAttachments(progress,owned,shared,host){const raw=progress?.additional?.[host],rank=wukongAdditionalRank(progress,host),seen=new Set(),skills={},bonus={hp:0,attack:0};for(const [key,req] of [['U',1],['I',3],['O',5]]){const v=raw?.slots?.[key],id=v?.id;if(rank<req||!id||id===host||!owned.includes(id)||seen.has(id)||!BATTLE_CHARACTER_IDS.includes(id))continue;let c;try{c=shared.characterProgress(progress,id)}catch{continue}if(c.level!==120||c.tier!==4)continue;seen.add(id);const b=shared.numericStats(id,c);bonus.hp+=b.hp;bonus.attack+=b.attack;const selected=BDAttachmentSkills.resolve(v,progress);if(selected)skills[key]=selected}return {bonus,skills}}
 function syncBattleStats(){
  if(kylePreview){
   const shared=globalThis.CultivationStats;let c={level:1,tier:0},b=null,error=null,addRank=0;
@@ -1155,23 +1158,23 @@ function updateBindUI(){
 /* O: 身外化身. Every accepted main action is echoed once by each live clone. */
 const CLONE_DURATION=12,CLONE_COOLDOWN=60,CLONE_DELAY=.5;
 function cloneTile(x,y){return Math.floor(x/W)+','+Math.floor(y/H)}
-function cloneSpawnPlan(u,random=Math.random){
+function cloneSpawnPlan(u,random=Math.random,forceMax=hasAdditional(u,4)){
  const tiles=[...ground].map(k=>k.split(',').map(Number)).map(([x,y])=>({x:(x+.5)*W,y:(y+.5)*H})).filter(p=>walkable(p.x,p.y));
  const occupied=new Set([cloneTile(u.x,u.y)]);
  for(const e of enemies)if(e.hp>0){const [x,y]=pos(e);occupied.add(cloneTile(x,y))}
  for(const c of clones)if(clock<c.expires)occupied.add(cloneTile(c.x,c.y));
  const free=tiles.filter(p=>!occupied.has(cloneTile(p.x,p.y))),max=Math.min(Math.max(0,tiles.length-2),free.length);
  if(!max)return [];
- const count=hasAdditional(u,4)?max:1+Math.floor(random()*max);
+ const count=forceMax?max:1+Math.floor(random()*max);
  // Partial Fisher-Yates sampling, no duplicated tiles.
  for(let k=0;k<count;k++){const j=k+Math.floor(random()*(free.length-k));[free[k],free[j]]=[free[j],free[k]]}
  return free.slice(0,count);
 }
-function startClones(u,key='O',borrowed=false){
+function startClones(u,key='O',borrowed=null){
  if(!u||u.clone||u.retired||giantActive(u)||u[MORE_FIELDS[key]]>0||clones.length)return false;
- const plan=cloneSpawnPlan(u);
+ const plan=cloneSpawnPlan(u,Math.random,borrowed?borrowed.cloneMax===true:hasAdditional(u,4));
  if(!plan.length){message('身外化身：沒有可召喚的空格');return false}
- applyMoreCooldown(u,key,borrowed?CLONE_COOLDOWN:cloneCooldown(u));u.thickCloneStart=clock;const facing=staffFacing(u),duration=borrowed?CLONE_DURATION:cloneDuration(u);
+ applyMoreCooldown(u,key,borrowed?(borrowed.cooldown??CLONE_COOLDOWN):cloneCooldown(u));u.thickCloneStart=clock;const facing=staffFacing(u),duration=borrowed?(borrowed.cloneDuration??CLONE_DURATION):cloneDuration(u);
  clones=plan.map(p=>({i:u.i,source:u,clone:true,x:p.x,y:p.y,dx:facing,dy:0,spriteFacing:facing,walk:0,anim:-100,bindCd:0,born:clock,expires:clock+duration,staffCast:null,seaCast:null}));
  cloneActions=[];for(const c of clones)burst(c.x,c.y,'#ffe2a1',32);
  message('身外化身：召喚 '+clones.length+' 個分身，持續 '+duration+' 秒');return true;
@@ -1250,16 +1253,16 @@ function giantMoveVector(x,y){return [Math.abs(x)>.001?Math.sign(x):0,0]}
 
 function giantActive(u,now=clock){return !!u&&!u.clone&&!u.retired&&u.giantUsed===true&&now<u.giantUntil}
 function ultimateUnavailable(u){return !u||u.retired||(isKyle(u)?kyleUltimateUnavailable(u):u.i===5?u.giantUsed:ultimateUsed)}
-function startGiant(u){
+function startGiant(u,borrowed=null){
  if(!u||u.clone||u.retired||u.giantUsed||staffActive(u)||seaStaffActive(u))return false;
- u.giantUsed=true;u.giantStart=clock;u.giantUntil=Infinity;u.giantGrowthElapsed=0;u.giantFromX=u.x;u.giantFromY=u.y;const [left,right]=giantBounds();u.giantToX=clamp(u.x,left,right);u.cd=0;u.anim=-100;u.normalTiles=null;u.walk=0;u.dodgeAnim=-100;
+ u.giantUsed=true;u.giantRescue=borrowed?borrowed.giantRescue===true:hasAdditional(u,5);u.giantStart=clock;u.giantUntil=Infinity;u.giantGrowthElapsed=0;u.giantFromX=u.x;u.giantFromY=u.y;const [left,right]=giantBounds();u.giantToX=clamp(u.x,left,right);u.cd=0;u.anim=-100;u.normalTiles=null;u.walk=0;u.dodgeAnim=-100;
  const facing=staffFacing(u);u.dx=facing;u.dy=0;u.spriteFacing=facing;u.dir=facing>0?0:2;cancelDrag();
  // The transformation is not an extra clone or a second deployed character.
  burst(u.x,u.y,'#ffd67a',180);message('法天象地：巨大化中 · 子彈時間');return true;
 }
 function updateGiant(){
  const u=roster?.find(member=>member.giantUsed&&!member.giantEnded&&!member.retired);if(!u||giantGrowing(u)||clock+1e-8<u.giantUntil)return false;
- u.giantEnded=true;const rescued=hasAdditional(u,5)&&u.diamondShield>0&&u.hp>0;
+ u.giantEnded=true;const rescued=u.giantRescue===true&&u.diamondShield>0&&u.hp>0;
  if(rescued){u.diamondShield=0;u.shield=0;u.hp*=.01;u.returnReady=true}else u.retired=true;
  u.normalTiles=null;u.walk=0;u.dodge=0;u.dodgeInvulnUntil=-1;
  if(staffCast?.owner===u)staffCast=null;if(seaStaffCast?.owner===u)seaStaffCast=null;
@@ -1439,19 +1442,19 @@ function borrowedSkill(u,key){
  if(!u||u.clone||!['U','I','O'].includes(key))return null;
  const s=types[u.i].borrowedSkills?.[key],index=BATTLE_CHARACTER_IDS.indexOf(s?.id);
  if(index<0||index===u.i)return null;
- const base=s.key==='O'?CLONE_COOLDOWN:s.key==='U'?SEA_STAFF_COOLDOWN:s.key==='I'?BIND_COOLDOWN:index===KYLE_INDEX?KYLE_SKILL_COOLDOWN:6;
+ const base=s.cooldown??(index===KYLE_INDEX?KYLE_SKILL_COOLDOWN:6);
  return {...s,index,base,field:MORE_FIELDS[key],slot:key};
 }
 function borrowedSkillBlocked(u,s){return !u||!s||s.kind==='passive'||s.kind==='ultimate'&&!!u.borrowedUltimateUsed?.[s.slot]||!phase||paused||ended||tacticalOpen||u.retired||u.hp<=0||u.dodge>0||giantGrowing(u)||giantActive(u)||seaStaffActive(u)||staffActive(u)||!!kyleCast||(s.index===5&&s.key==='K'&&!!staffCast)||(s.index===5&&s.key==='O'&&clones.length>0)||(s.index===5&&s.key==='L'&&u.giantUsed)||(s.key==='U'&&!!seaStaffCast)||(s.index===KYLE_INDEX&&!kyleArt.ready)||(isKyle(u)&&clock-(u.dodgeAnim??-100)<6/KYLE_DODGE_FPS)}
 function useBorrowedSkill(u,key){
  const s=borrowedSkill(u,key);if(borrowedSkillBlocked(u,s)||u[s.field]>1e-9)return false;
- if(s.index===5&&s.key==='O')return startClones(u,key,true);
- if(s.index===5&&s.key==='L'){if(!startGiant(u))return false;u.borrowedUltimateUsed??={};u.borrowedUltimateUsed[key]=true;return true}
+ if(s.index===5&&s.key==='O')return startClones(u,key,s);
+ if(s.index===5&&s.key==='L'){if(!startGiant(u,s))return false;u.borrowedUltimateUsed??={};u.borrowedUltimateUsed[key]=true;return true}
  if(s.kind==='ultimate'){u.borrowedUltimateUsed??={};u.borrowedUltimateUsed[key]=true}else applyMoreCooldown(u,key,s.base);
  u.anim=clock;
- if(s.index===KYLE_INDEX){const facing=staffFacing(u),triple=s.key==='L';kyleCast={owner:u,start:clock,elapsed:0,depth:2,facing,col:Math.floor(u.x/W),row:Math.floor(u.y/H),tiles:kyleSkillTiles(u,facing,2),count:triple?KYLE_TRIPLE_COUNT:1,hitsDone:0,multiplier:KYLE_SKILL_DAMAGE*(triple?KYLE_TRIPLE_MULTIPLIER:1),breakWeakness:false,name:s.name,borrowed:true};u.walk=0}
+ if(s.index===KYLE_INDEX){const facing=staffFacing(u),triple=s.key==='L',depth=s.depth??2;kyleCast={owner:u,start:clock,elapsed:0,depth,facing,col:Math.floor(u.x/W),row:Math.floor(u.y/H),tiles:kyleSkillTiles(u,facing,depth),count:triple?KYLE_TRIPLE_COUNT:1,hitsDone:0,multiplier:KYLE_SKILL_DAMAGE*(triple?KYLE_TRIPLE_MULTIPLIER:1),breakWeakness:false,name:s.name,borrowed:true,bulletTime:s.bulletTime===true};u.walk=0}
  else if(s.index===5&&s.key==='U'){u.walk=0;seaStaffCast=createSeaCast(u)}
- else if(s.index===5&&s.key==='I'){u.thickBindStart=clock;for(const e of enemies){if(e.hp<=0||!bindInRange(u,e)||!canTargetEnemy(u,e))continue;revealTarget(u,e);if(!isBound(e)){e.bindStart=clock;e.bindPoseAttack=e.blocked?Math.max(0,(e.cd-.8)*3):0}e.bindUntil=Math.max(e.bindUntil??-Infinity,clock+BIND_DURATION)}}
+ else if(s.index===5&&s.key==='I'){u.thickBindStart=clock;for(const e of enemies){if(e.hp<=0||!bindInRange(u,e)||!canTargetEnemy(u,e))continue;revealTarget(u,e);if(!isBound(e)){e.bindStart=clock;e.bindPoseAttack=e.blocked?Math.max(0,(e.cd-.8)*3):0}e.bindUntil=Math.max(e.bindUntil??-Infinity,clock+(s.bindDuration??BIND_DURATION))}}
  else if(s.index===5)staffCast=createStaffCast(u);
  else if(s.index===4){u.hp=Math.min(types[u.i].hp,u.hp+450);burst(u.x,u.y,types[u.i].color,65)}
  else{if(s.index===1)u.shield=3;hit(s.index===2?360:175,types[u.i].atk*2.4,s.index===2,s.index);burst(u.x,u.y,types[u.i].color,110)}
@@ -1471,7 +1474,7 @@ window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;i
 $('start').onclick=()=>{if(hero&&!phase&&!ended&&!drag&&selectedUnit===null){phase=true;if(isKyle(hero))hero.kyleEntryFreeUltimate=hasKyleAdditional(hero,3);tacticalOpen=false;keys.clear();clearTouchControls();beginWave();ui()}};
 $('pause').onclick=()=>{if(!phase||ended)return;paused=!paused;keys.clear();clearTouchControls();if(paused)setTacticalOpen(true);$('pause').textContent=paused?'繼續':'暫停';ui()};
 $('tacticalToggle').onclick=()=>setTacticalOpen(!tacticalOpen);
-$('exitBattle').onclick=()=>{if(confirm('確定退出本次作戰並返回大廳？'))location.href=weaknessTutorial?'stage-select.html?v=30':kylePreview?'index.html?v=1.19&kylePreview=1#training/kyle/level':'index.html?v=1.19'};
+$('exitBattle').onclick=()=>{if(confirm('確定退出本次作戰並返回大廳？'))location.href=weaknessTutorial?'stage-select.html?v=31':kylePreview?'index.html?v=1.20&kylePreview=1#training/kyle/level':'index.html?v=1.20'};
 $('speed').onclick=()=>{speed=speed===1?2:1;$('speed').textContent=speed+'×'};
 $('reset').onclick=reset;$('retreat').onclick=()=>{if(!phase){hero=null;message('可以重新拖曳角色。');ui()}};$('mobileRetreat').onclick=()=>$('retreat').click();$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>message('無法全螢幕，仍可正常遊玩。'));else message('此瀏覽器不支援網頁全螢幕，仍可正常遊玩。')};
 
@@ -1597,7 +1600,7 @@ function spawnStageEnemies(dt){
   spawn[route]=1.45;
  }
 }
-function tick(dt,kyleDt=dt){clock+=dt;if(roster?.[KYLE_INDEX]){roster[KYLE_INDEX].kyleClock+=kyleDt;syncKyleCharges(roster[KYLE_INDEX])}for(const e of enemies)recoverEnemyWeakness(e);updateKyleSkill(kyleDt);updateGiant();for(const member of roster)for(const k of ['cd','skillCd','seaStaffCd','bindCd','cloneCd','dodgeCd','shield'])member[k]=Math.max(0,member[k]-(isKyle(member)?kyleDt:dt));if(hero){const u=hero;if(heroMovementLocked(u)){u.walk=0;u.dodge=Math.max(0,u.dodge-dt)}else{let [x,y]=moveVector();if(u.dodge>0){x=u.dx;y=u.dy}else if(x||y)face(x,y);const v=u.dodge>0?types[u.i].dodgeSpeed:types[u.i].moveSpeed;const wasWalking=u.walk,wasDodging=u.dodge>0,oldX=u.x,oldY=u.y,moveDt=wasDodging?Math.min(dt,u.dodge):dt;u.walk=(giantActive(u)?moveGiant(u,x*v*moveDt):moveOnTerrain(u,x*v*moveDt,y*v*moveDt))?Math.hypot(x,y):0;if(wasDodging)cloudDodgeSweep(u,oldX,oldY,u.x,u.y);if(u.walk&&!wasWalking)u.walkStart=clock;u.dodge=Math.max(0,u.dodge-dt);if(keys.has('KeyJ')||touchAttackHeld)attack('J')}}
+function tick(dt,kyleDt=dt){clock+=dt;if(roster?.[KYLE_INDEX]){roster[KYLE_INDEX].kyleClock+=kyleDt;syncKyleCharges(roster[KYLE_INDEX])}for(const e of enemies)recoverEnemyWeakness(e);updateKyleSkill(kyleDt);updateGiant();for(const member of roster)for(const k of ['cd','skillCd','seaStaffCd','bindCd','cloneCd','dodgeCd','shield'])member[k]=Math.max(0,member[k]-((isKyle(member)||kyleBulletActive()&&kyleCast?.owner===member)?kyleDt:dt));if(hero){const u=hero;if(heroMovementLocked(u)){u.walk=0;u.dodge=Math.max(0,u.dodge-dt)}else{let [x,y]=moveVector();if(u.dodge>0){x=u.dx;y=u.dy}else if(x||y)face(x,y);const v=u.dodge>0?types[u.i].dodgeSpeed:types[u.i].moveSpeed;const wasWalking=u.walk,wasDodging=u.dodge>0,oldX=u.x,oldY=u.y,moveDt=wasDodging?Math.min(dt,u.dodge):dt;u.walk=(giantActive(u)?moveGiant(u,x*v*moveDt):moveOnTerrain(u,x*v*moveDt,y*v*moveDt))?Math.hypot(x,y):0;if(wasDodging)cloudDodgeSweep(u,oldX,oldY,u.x,u.y);if(u.walk&&!wasWalking)u.walkStart=clock;u.dodge=Math.max(0,u.dodge-dt);if(keys.has('KeyJ')||touchAttackHeld)attack('J')}}
 if(!phase){fx=fx.filter(f=>(f.t-=dt)>0);return}
 spawnStageEnemies(dt);
 updateConcealmentReveals();

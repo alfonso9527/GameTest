@@ -2,15 +2,15 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.19)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.07)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.19#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.19#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.19#shop)
-- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.19#warehouse)
-- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=30)
-- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=34)
-- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.19#recruit)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.20)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.08)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.20#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.20#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.20#shop)
+- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.20#warehouse)
+- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=31)
+- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=35)
+- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.20#recruit)
 
 ## 新開發對話從這裡開始
 
@@ -215,3 +215,6 @@ V1.18／V8.06（2026-12-12）：附加 U/I/O 由借用K勾選改為來源技能�
 
 
 V1.19／V8.07（2026-12-12）：依使用者指示將身外化身與法天象地改為宿主共用能力，開放選入 U/I/O。分身使用施放者角色索引、模型、能力、原生普攻及可複製主動技能，原地、延遲0.5秒；借用版原始12秒/CD60秒，僅在召喚成功後扣CD，保留同場一組分身的既有限制及不複製限定、分身、借用技；凱爾分身獨立斬擊計時與特效，不影響本體；原型醫療分身只重現特效、不替本體回血（分身無HP）。法天象地改以宿主模型巨大化，沿用地圖縱高、無敵、左右移動、全圖普攻、倍率及持續時間，其他技能/閃避禁用；借用版單場一次、結束宿主退場，不繼承悟空附加5救援。原生悟空規則保留，其他技能與資源存檔不變。凱爾被動仍待解耦。語法及核心接口模擬通過；實際桌機手機動畫/實戰及部署待驗證。
+
+
+V1.20／V8.08（2026-12-12）：借用技能依來源角色實際附加階級（正式作戰開始時快照）繼承該技能對應強化，新增共用 profile/describe，裝配與技能說明同步顯示來源階級。悟空K附加1 CD3、U附加2 CD9、I附加3定身15秒、O附加4固定最大分身數（空格限制）/30秒/CD40、L附加5以宿主現有金剛護盾與生命作再部署代價並在場下依隊友擊殺回血；不免費附送P2護盾。凱爾K/L附加1範圍3×3、附加2子彈時間12%且施放者自身計時正常；附加3限定首次免CD在借用版單場一次且無CD的現行限制下無額外效果，未繼承來源P4解鎖重複施放；附加4/5切換效果不因借用K/L生效。仍使用宿主ATK及多做，不繼承其他被動、附加裝配、切換技或遞迴能力。保留舊存檔與原生技能規則，凱爾被動待解耦。語法與核心參數模擬通過；桌機手機實戰及Pages部署待驗證。
