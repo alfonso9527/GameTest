@@ -2,15 +2,15 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.17)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.05)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.17#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.17#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.17#shop)
-- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.17#warehouse)
-- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=28)
-- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=32)
-- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.17#recruit)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.18)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.06)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.18#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.18#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.18#shop)
+- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.18#warehouse)
+- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=29)
+- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=33)
+- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.18#recruit)
 
 ## 新開發對話從這裡開始
 
@@ -209,3 +209,6 @@ V1.16／V8.04（2026-12-12）：關卡編輯器新增五種通關獎勵（金幣
 
 
 V1.17／V8.05（2026-12-12）：使用者要求先拆角色架構。第一階段將七名角色基本資料、五維、戰鬥名稱/頭像/範圍、稀有度、初始收藏、J/K/L/UIO/四被動靜態說明、切換技說明及五附加說明移至各角色 character.js，systems/character-registry.js 驗證並封存資料，manifest 固定既有索引0–6；index.html、game.html、cultivation-stats.js 共用 registry，技能說明回傳獨立副本以保留動態附加／被動修改。悟空大廳卡面與戰鬥頭像不同仍保留，凱爾素材匯入及舊試玩不變。此次只抽離純資料及查詢，不改技能執行、動態養成分支、成長公式、存檔、獎勵或遊戲規則。新增角色仍需戰鬥接入，不可只註冊資料便宣稱完整可玩；下一階段建立技能執行接口及逐角色遷移。語法、七角色逐欄與舊資料比較、registry 驗證及副本隔離測試通過；桌機／手機實際回歸與 Pages 部署待驗證。
+
+
+V1.18／V8.06（2026-12-12）：附加 U/I/O 由借用K勾選改為來源技能選單。共用 systems/attachment-skills.js 解析 skillKey，舊 useSkill=true 視為K，未選保留原生技能及能力加成；保持已持有、Lv120四階、附加1/3/5、不可自身及同一宿主重複來源資格。已接入所有角色原K、悟空U定海一棒/I定身術、悟空P1–P4（宿主傷害/免疫、護盾、火眼金睛依宿主普攻範圍、閃避），凱爾原生L三段單場一次（每槽獨立）。被動佔槽且常駐、按鈕不施放，不另複製給分身；主動使用宿主ATK與原始CD，限定不受多做，來源其他被動/附加不繼承。未解耦的悟空O/L、凱爾P1–P4及原型未定技能顯示待接入不可選；J為普攻、切換技為事件觸發，不列入。這是第一批移植效果，不是所有技能皆已解耦。保留原生技能及存檔，選單/技能頁與戰鬥顯示同步；語法及選擇/舊存檔相容模擬通過，實際桌機手機戰鬥回歸與部署待驗證。
