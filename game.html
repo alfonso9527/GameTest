@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>邊境防線</title><script>
 /* 共用版本檢查：保留其他查詢參數、分頁及玩家存檔。 */
 (function(){
- const page="battle",current="8.01";
+ const page="battle",current="8.02";
  let pending=null,redirecting=false;
  function valid(v){return typeof v==='string'&&/^\d{1,4}\.\d{1,4}(?:\.\d{1,4})?$/.test(v)}
  function compare(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return Math.sign(d)}return 0}
@@ -394,7 +394,7 @@ aside .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6
 #gameApp #touchActions .touchButtons button[data-wukong-icon="L"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a3%203%200%201%200%200%206%203%203%200%200%200%200-6Z%20M9%2022v-7l-4%203-2-3%206-4h6l6%204-2%203-4-3v7%20M12%2018v4%20M3%209V2%20M1%204l2-2%202%202%20M21%209V2%20M19%204l2-2%202%202%22%2F%3E%3C%2Fsvg%3E")}
 #gameApp #touchActions .touchButtons button[data-wukong-icon="Shift"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2017h13a3%203%200%200%200%200-6h-1a5%205%200%200%200-9-3%204%204%200%200%200-5%204%203%203%200%200%200%202%205Z%20M2%2020h12%20M2%207h4%22%2F%3E%3C%2Fsvg%3E")}
 @media(pointer:coarse),(max-width:800px){#gameApp #touchActions .touchButtons button[data-kyle-icon]::before,#gameApp #touchActions .touchButtons button[data-wukong-icon]::before{width:23px;height:23px}}
-</style><body><div id="gameApp"><header><div><small>TACTICAL DEFENSE · V8.01</small> <small id="stageTitle"></small><small id="battleStatsStatus" style="margin-left:8px;color:#83dfcc" role="status">讀取培養資料中</small><h1>邊境防線</h1></div><div><a id="returnLobby" href="index.html?v=1.10" style="color:#9de6df;margin-right:12px">返回大廳</a><button type="button" id="tacticalToggle" aria-expanded="false">Tab 戰術</button><button type="button" id="kyleArtButton" hidden>凱爾素材</button><button id="full">全螢幕</button><button type="button" id="mobileSeaArt" hidden>素材</button></div><div id="mobileTopControls" hidden></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>護盾 <b id="diamondHud">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div></div><div class="layout"><section><div id="battleSlot"><div id="weaknessLesson" hidden aria-live="polite"><strong id="weaknessLessonTitle"></strong><div id="weaknessLessonHint"></div><div id="weaknessLessonProgress"></div></div><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="bossHealthHud" hidden aria-label="Boss 生命值"></div><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div><div id="giantNotice" hidden><strong>法天象地</strong><span id="giantTimer"></span><div class="giantBar"><i id="giantBarFill"></i></div></div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button><button type="button" id="touchSeaStaff" aria-label="U 定海一棒" hidden><span>定海一棒</span><small id="touchSeaStaffCd">就緒</small></button><button type="button" id="touchBind" aria-label="I 定身術" hidden><span>定身術</span><small id="touchBindCd">就緒</small></button><button type="button" id="touchClone" aria-label="O 身外化身" hidden><span>身外化身</span><small id="touchCloneCd">就緒</small></button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="battleDock"><div id="cards"></div><div id="dockControls"><button id="start" disabled>開始作戰</button><button id="pause">暫停</button><button id="exitBattle" type="button">退出</button></div></div></section><aside id="battleAside"><small>戰術指揮</small><div class="controls" id="battleToolbar"><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><small id="moreStatus" hidden role="status"></small><button type="button" id="seaStaffButton" hidden>U · 定海一棒</button><button type="button" id="bindButton" hidden>I · 定身術</button><button type="button" id="cloneButton" hidden>O · 身外化身</button><button type="button" id="giantButton" hidden>L · 法天象地</button><details id="seaArtPanel" hidden><summary>定海一棒素材預覽</summary><label>角色六幀<input id="seaCastFile" type="file" accept="image/*"></label><label>金箍棒七幀<input id="seaWeaponFile" type="file" accept="image/*"></label><small id="seaArtStatus" role="status"></small></details><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><details id="enemyArtPanel"><summary>小怪動畫素材測試</summary><label>載入小怪素材包（JSON）<input id="enemyArtFile" type="file" accept=".json,application/json"></label><small id="enemyArtStatus" role="status">正在檢查素材；貓妖、蛇妖、熊妖從第一波出場。</small></details><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能／法天象地（悟空）<br>U：定海一棒（悟空）<br>I：定身術（悟空）<br>O：身外化身（悟空）<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main></div><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><button onclick="reset()">再次作戰</button></div></div>
+</style><body><div id="gameApp"><header><div><small>TACTICAL DEFENSE · V8.02</small> <small id="stageTitle"></small><small id="battleStatsStatus" style="margin-left:8px;color:#83dfcc" role="status">讀取培養資料中</small><h1>邊境防線</h1></div><div><a id="returnLobby" href="index.html?v=1.11" style="color:#9de6df;margin-right:12px">返回大廳</a><button type="button" id="tacticalToggle" aria-expanded="false">Tab 戰術</button><button type="button" id="kyleArtButton" hidden>凱爾素材</button><button id="full">全螢幕</button><button type="button" id="mobileSeaArt" hidden>素材</button></div><div id="mobileTopControls" hidden></div></header><main><div class="hud"><div>角色生命 <b id="hp">—</b></div><div>護盾 <b id="diamondHud">—</b></div><div>防線耐久 <b id="life">5</b></div><div>波次 <b id="wave">0/5</b></div><div>擊退 <b id="kills">0</b></div></div><div class="layout"><section><div id="battleSlot"><div id="weaknessLesson" hidden aria-live="polite"><strong id="weaknessLessonTitle"></strong><div id="weaknessLessonHint"></div><div id="weaknessLessonProgress"></div></div><div id="battle"><canvas id="cv" width="900" height="540"></canvas><div id="bossHealthHud" hidden aria-label="Boss 生命值"></div><div id="actionRing"></div><div id="bulletNotice" hidden>子彈時間 · 12%</div><div id="giantNotice" hidden><strong>法天象地</strong><span id="giantTimer"></span><div class="giantBar"><i id="giantBarFill"></i></div></div></div></div><div id="touchMove"><button id="joystick" type="button" aria-label="觸控移動搖桿"><span id="stickKnob"></span></button><small>移動</small></div><div id="touchActions"><div class="touchButtons"><button type="button" id="touchAttack">普攻</button><button type="button" id="touchDodge">閃避</button><button type="button" id="touchSkill">技能</button><button type="button" id="touchUltimate">限定技</button><button type="button" id="touchSeaStaff" aria-label="U 定海一棒" hidden><span>定海一棒</span><small id="touchSeaStaffCd">就緒</small></button><button type="button" id="touchBind" aria-label="I 定身術" hidden><span>定身術</span><small id="touchBindCd">就緒</small></button><button type="button" id="touchClone" aria-label="O 身外化身" hidden><span>身外化身</span><small id="touchCloneCd">就緒</small></button></div><small>戰鬥操作</small></div><p id="touchHint">點選卡牌再點灰色道路部署，亦可拖曳卡牌。橫向遊玩更方便。</p><div id="battleDock"><div id="cards"></div><div id="dockControls"><button id="start" disabled>開始作戰</button><button id="pause">暫停</button><button id="exitBattle" type="button">退出</button></div></div></section><aside id="battleAside"><small>戰術指揮</small><div class="controls" id="battleToolbar"><button id="speed">1×</button><button id="reset">重開</button><button type="button" id="cancelPlacement" hidden>取消部署</button><button id="mobileRetreat" type="button">撤回</button></div><div id="mode"></div><div id="info">拖曳一名角色上場。</div><small id="moreStatus" hidden role="status"></small><button type="button" id="seaStaffButton" hidden>U · 定海一棒</button><button type="button" id="bindButton" hidden>I · 定身術</button><button type="button" id="cloneButton" hidden>O · 身外化身</button><button type="button" id="giantButton" hidden>L · 法天象地</button><details id="seaArtPanel" hidden><summary>定海一棒素材預覽</summary><label>角色六幀<input id="seaCastFile" type="file" accept="image/*"></label><label>金箍棒七幀<input id="seaWeaponFile" type="file" accept="image/*"></label><small id="seaArtStatus" role="status"></small></details><p id="status" class="status"></p><div class="controls"><button id="retreat">準備階段撤回</button></div><details id="enemyArtPanel"><summary>小怪動畫素材測試</summary><label>載入小怪素材包（JSON）<input id="enemyArtFile" type="file" accept=".json,application/json"></label><small id="enemyArtStatus" role="status">正在檢查素材；貓妖、蛇妖、熊妖從第一波出場。</small></details><small id="desktopHelp">WASD / 方向鍵：移動<br>Shift：閃避 <b id="dodgeState">就緒</b><br>J：普通攻擊（可長按）<br>K：一般技能<br>L：單場限定技能／法天象地（悟空）<br>U：定海一棒（悟空）<br>I：定身術（悟空）<br>O：身外化身（悟空）<br>空白鍵：暫停<br>灰色道路可行走／部署<br>深綠地形不可通行 · 玩家與敵人共用道路<br>拖曳角色卡時進入子彈時間（12%）<br>上場角色卡隱藏，下場後恢復顯示<br>拖曳其他角色卡可立即換角，保留血量與冷卻<br>無跳躍，場上限一人</small></aside></div></main></div><div id="overlay"><div><h1 id="result"></h1><p id="summary"></p><button onclick="reset()">再次作戰</button></div></div>
 <dialog id="kyleArtDialog" style="width:min(390px,90vw);background:#1b2936;color:#e5edf8;border:1px solid #65809e;border-radius:8px;padding:16px"><strong>見習劍士－凱爾｜動畫試玩</strong><p id="kyleArtStatus" role="status">檢查正式素材中</p><label>匯入凱爾原圖素材包（JSON）<input id="kyleArtFile" type="file" accept=".json,application/json" style="max-width:100%"></label><p>測試移動、J 普攻、K 拔刀術、L 三重拔刀術、Shift 閃避；使用凱爾正式基礎五維及獨立培養進度，不計圖鑑、不修改收藏。</p><button type="button" id="kyleArtClose">關閉</button></dialog><dialog id="mobileSeaArtDialog"><div class="seaArtDialogHead"><strong>定海一棒素材</strong><button type="button" id="closeSeaArt">關閉</button></div><div id="mobileSeaArtBody"></div></dialog><div id="dragGhost"></div><script src="stage-data.js?v=15"></script><script src="enemy-codex.js?v=2"></script><script src="cultivation-stats.js?v=4"></script><script src="wukong-art.js?v=3"></script><script>const portraits=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2Q2YTY1ZiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNkNmE2NWYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNkOWM0YTQiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNkOWM0YTQiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTcgMjdMMjMgMTIgMjggMzAiIGZpbGw9IiNkOWM0YTQiLz48cGF0aCBkPSJNMjkgNTBMMzkgNDlNNDkgNDlMNTkgNTAiIHN0cm9rZT0iIzM1MzM0MiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjM1IiBjeT0iNTQiIHJ4PSIzIiByeT0iNCIgZmlsbD0iI2Q2YTY1ZiIvPjxlbGxpcHNlIGN4PSI1NCIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiNkNmE2NWYiLz48cGF0aCBkPSJNNDAgNjVRNDQgNjcgNDggNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ExNmU2YSIvPjxwYXRoIGQ9Ik0yNyA3Nkw0NCA5MCA2MSA3NiA2OSAxMDVIMTlaIiBmaWxsPSIjZDZhNjVmIi8+PHBhdGggZD0iTTQ0IDkwVjEwNU0yNyA3NkwxOSAxMDVNNjEgNzZMNjkgMTA1IiBzdHJva2U9IiMyNDMyNDQiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPg==", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iIzc1OWVkNiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiM3NTllZDYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiMzNDQ2NWQiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiMzNDQ2NWQiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTQgMzRWMTdINzBWMzQiIGZpbGw9IiM1MjY3ODMiIHN0cm9rZT0iI2E5YzZlNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiM3NTllZDYiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjNzU5ZWQ2Ii8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iIzc1OWVkNiIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iIzY4Y2JiMCIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiM2OGNiYjAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNlN2U5ZGMiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNlN2U5ZGMiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTggMzFMMjQgNyAzNyAyM001OCAyNEw3MiA4IDczIDM1IiBmaWxsPSIjZTdlOWRjIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiM2OGNiYjAiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjNjhjYmIwIi8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iIzY4Y2JiMCIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2FkODlkZiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNhZDg5ZGYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiM2NTUxOGUiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiM2NTUxOGUiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMTQgMzBMNDMgNCA3NSAzMFoiIGZpbGw9IiMzNDI5NDQiIHN0cm9rZT0iI2FkODlkZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTI5IDUwTDM5IDQ5TTQ5IDQ5TDU5IDUwIiBzdHJva2U9IiMzNTMzNDIiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIzNSIgY3k9IjU0IiByeD0iMyIgcnk9IjQiIGZpbGw9IiNhZDg5ZGYiLz48ZWxsaXBzZSBjeD0iNTQiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjYWQ4OWRmIi8+PHBhdGggZD0iTTQwIDY1UTQ0IDY3IDQ4IDY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMTZlNmEiLz48cGF0aCBkPSJNMjcgNzZMNDQgOTAgNjEgNzYgNjkgMTA1SDE5WiIgZmlsbD0iI2FkODlkZiIvPjxwYXRoIGQ9Ik00NCA5MFYxMDVNMjcgNzZMMTkgMTA1TTYxIDc2TDY5IDEwNSIgc3Ryb2tlPSIjMjQzMjQ0IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCAxMDUiPjxyZWN0IHdpZHRoPSI4OCIgaGVpZ2h0PSIxMDUiIGZpbGw9IiMxODI0MzIiLz48cGF0aCBkPSJNMCA4OUw4OCA0MFYxMDVIMCIgZmlsbD0iI2U2OGZhNiIgb3BhY2l0eT0iLjIzIi8+PHBhdGggZD0iTTggMTA1UTkgNzUgMzEgNzJMNTcgNzJRNzkgNzUgODIgMTA1IiBmaWxsPSIjMjYzMzQ1IiBzdHJva2U9IiNlNjhmYTYiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0zMiA2NlY4Mkw0NCA5MCA1NiA4MlY2NiIgZmlsbD0iI2U4YmRhNSIvPjxwYXRoIGQ9Ik0xNyA0MlExMyAxMyA0NCAxMlE3NyAxMyA3MiA0OEw2NiA3NiAyMCA3NloiIGZpbGw9IiNjODkxYTIiIHN0cm9rZT0iIzIwMjYzMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDM5UTQ0IDIzIDY0IDM5VjU2UTYwIDc2IDQ0IDc4UTI4IDc2IDI0IDU2WiIgZmlsbD0iI2YyZDJiYiIvPjxwYXRoIGQ9Ik0yMCA0MlExNiAxNyA0NCAxN1E3MCAxNyA2OSA0NUw1MyAzMiA0NyA0NSAzOSAzMiAyNSA0NloiIGZpbGw9IiNjODkxYTIiIHN0cm9rZT0iIzMwMzQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48cGF0aCBkPSJNMzQgMTdINTRWMjlIMzRaIiBmaWxsPSIjZjNlOGU1Ii8+PHBhdGggZD0iTTQ0IDE5VjI3TTQwIDIzSDQ4IiBzdHJva2U9IiNlNjhmYTYiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yOSA1MEwzOSA0OU00OSA0OUw1OSA1MCIgc3Ryb2tlPSIjMzUzMzQyIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMzUiIGN5PSI1NCIgcng9IjMiIHJ5PSI0IiBmaWxsPSIjZTY4ZmE2Ii8+PGVsbGlwc2UgY3g9IjU0IiBjeT0iNTQiIHJ4PSIzIiByeT0iNCIgZmlsbD0iI2U2OGZhNiIvPjxwYXRoIGQ9Ik00MCA2NVE0NCA2NyA0OCA2NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTE2ZTZhIi8+PHBhdGggZD0iTTI3IDc2TDQ0IDkwIDYxIDc2IDY5IDEwNUgxOVoiIGZpbGw9IiNlNjhmYTYiLz48cGF0aCBkPSJNNDQgOTBWMTA1TTI3IDc2TDE5IDEwNU02MSA3Nkw2OSAxMDUiIHN0cm9rZT0iIzI0MzI0NCIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+","assets/characters/sun_wukong_great_sage/portrait.webp"],callSigns=["曙光", "壁壘", "青羽", "星紋", "白鈴","齊天大聖孫悟空"],hairColors=["#d9c4a4", "#34465d", "#e7e9dc", "#65518e", "#c891a2","#967347"];
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),W=90,H=90;
 const stage=BDStages.get(new URLSearchParams(location.search).get('stage')),scene=BDStages.THEMES[stage.theme];
@@ -408,9 +408,12 @@ const entries=routes.map(p=>p[0]),defenses=[...new Map(routes.map(p=>[p[p.length
 const entryCells=new Set(entries.map(p=>p.join(','))),defenseCells=new Set(defenses.map(p=>p.join(',')));
 const enemyPath=e=>routes[e.route??0]||routes[0];
 $('stageTitle').textContent=stage.id+' · '+stage.name+' · '+MAP_COLS+'×'+MAP_ROWS;
-const types=[{name:'先鋒',hp:1250,atk:180,rate:.42,range:95,color:'#e5b66c',skill:'旋風斬'},{name:'重裝',hp:2400,atk:140,rate:.55,range:100,color:'#87aaff',skill:'防禦震波'},{name:'狙擊',hp:1000,atk:190,rate:.48,range:290,color:'#65d8a3',skill:'穿透射擊'},{name:'術師',hp:1100,atk:230,rate:.65,range:220,color:'#bd92f4',skill:'能量爆發'},{name:'醫療',hp:1350,atk:150,rate:.48,range:180,color:'#f18da4',skill:'自我治療'},{name:'近戰',hp:1700,atk:220,rate:.48,range:120,color:'#e9bd57',skill:'金箍棒投擲'}];
+const types=[{name:'先鋒',hp:1250,atk:180,rate:.42,range:95,color:'#e5b66c',skill:'旋風斬'},{name:'重裝',hp:2400,atk:140,rate:.55,range:100,color:'#87aaff',skill:'防禦震波'},{name:'狙擊',hp:1000,atk:190,rate:.48,range:290,color:'#65d8a3',skill:'穿透射擊'},{name:'術師',hp:1100,atk:230,rate:.65,range:220,color:'#bd92f4',skill:'能量爆發'},{name:'醫療',hp:1350,atk:150,rate:.48,range:180,color:'#f18da4',skill:'自我治療'},{name:'近戰',hp:1700,atk:220,rate:.48,range:120,color:'#e9bd57',skill:'金箍棒投擲'},{name:'近戰',hp:1250,atk:180,rate:1/2.38,range:95,color:'#548fdf',skill:'拔刀術'}];
 
-const BATTLE_CHARACTER_IDS=['vanguard','defender','sniper','caster','medic','sun_wukong_great_sage'];
+const BATTLE_CHARACTER_IDS=['vanguard','defender','sniper','caster','medic','sun_wukong_great_sage','kyle'];
+const KYLE_INDEX=BATTLE_CHARACTER_IDS.indexOf('kyle');
+function isKyle(u){return !!u&&u.i===KYLE_INDEX}
+portraits.push('assets/characters/kyle/portrait.webp');callSigns.push('見習劍士－凱爾');hairColors.push('#75654e');
 const BATTLE_BASE_TYPES=types.map(t=>({...t,level:1,tier:0,moveSpeed:235,dodgeSpeed:780}));
 let battleStatsNotice='';
 const KYLE_ART_DIR='assets/characters/kyle/';
@@ -423,31 +426,28 @@ const KYLE_SKILL_COOLDOWN=3; // 拔刀術正式冷卻：成功施放時起算。
 const KYLE_SKILL_DAMAGE=1,KYLE_TRIPLE_COUNT=3,KYLE_SIX_COUNT=6,KYLE_TRIPLE_MULTIPLIER=2,KYLE_ULTIMATE_COOLDOWN=18;
 const KYLE_SWITCH_BREAK_PERCENT=100; // 使用者正式確認：弱點強襲倍率為攻擊力 × 100%。
 let kyleCast=null;
-function hasKylePassive(u,tier){return !!u&&kylePreview&&u.i===0&&types[0].tier>=tier}
+function hasKylePassive(u,tier){return isKyle(u)&&types[KYLE_INDEX].tier>=tier}
 function kyleChargeMax(u){return hasKylePassive(u,1)?2:1}
-function hasKyleAdditional(u,rank){return !!u&&kylePreview&&u.i===0&&(types[0].additionalRank||0)>=rank}
+function kyleChargePeriod(u){return moreCooldown(KYLE_SKILL_COOLDOWN,moreCount(u))}
+function hasKyleAdditional(u,rank){return isKyle(u)&&(types[KYLE_INDEX].additionalRank||0)>=rank}
 function kyleNow(u){return u?.kyleClock??clock}
 function kyleFreeUltimate(u){return hasKyleAdditional(u,3)&&u.kyleEntryFreeUltimate===true}
 function kyleBulletActive(){return !!kyleCast&&hero===kyleCast.owner&&hero.hp>0&&!ended&&hasKyleAdditional(hero,2)}
 // 附加4：本場首次成功切入凱爾免換角CD；附加5：再免緊接的下一次成功換角。
-function kyleSwitchCooldown(previous,incoming,now=clock){const k=roster?.[0];if(!kylePreview||!k||!previous||!incoming||previous===incoming)return SWITCH_COOLDOWN;if(k.kyleNextSwitchFree){k.kyleNextSwitchFree=false;return 0}if(incoming===k&&hasKyleAdditional(k,4)&&!k.kyleFirstSwitchUsed){k.kyleFirstSwitchUsed=true;if(hasKyleAdditional(k,5))k.kyleNextSwitchFree=true;return 0}return SWITCH_COOLDOWN}
+function kyleSwitchCooldown(previous,incoming,now=clock){const k=roster?.[KYLE_INDEX];if(!k||!previous||!incoming||previous===incoming)return SWITCH_COOLDOWN;if(k.kyleNextSwitchFree){k.kyleNextSwitchFree=false;return 0}if(incoming===k&&hasKyleAdditional(k,4)&&!k.kyleFirstSwitchUsed){k.kyleFirstSwitchUsed=true;if(hasKyleAdditional(k,5))k.kyleNextSwitchFree=true;return 0}return SWITCH_COOLDOWN}
 function syncKyleCharges(u,now=kyleNow(u)){
- const max=kyleChargeMax(u);if(!Number.isInteger(u.kyleCharges))u.kyleCharges=max;
- if(Number.isFinite(u.kyleRechargeAt)&&now+1e-9>=u.kyleRechargeAt){const gained=1+Math.floor(Math.max(0,now-u.kyleRechargeAt+1e-9)/KYLE_SKILL_COOLDOWN);u.kyleCharges=Math.min(max,u.kyleCharges+gained);u.kyleRechargeAt=u.kyleCharges<max?u.kyleRechargeAt+gained*KYLE_SKILL_COOLDOWN:null}
+ const max=kyleChargeMax(u),period=kyleChargePeriod(u);if(!Number.isInteger(u.kyleCharges))u.kyleCharges=max;
+ if(Number.isFinite(u.kyleRechargeAt)&&now+1e-9>=u.kyleRechargeAt){const gained=1+Math.floor(Math.max(0,now-u.kyleRechargeAt+1e-9)/period);u.kyleCharges=Math.min(max,u.kyleCharges+gained);u.kyleRechargeAt=u.kyleCharges<max?u.kyleRechargeAt+gained*period:null}
  return u.kyleCharges;
 }
 function kyleChargeCooldown(u,now=kyleNow(u)){if(!u)return 0;syncKyleCharges(u,now);return Number.isFinite(u.kyleRechargeAt)?Math.max(0,u.kyleRechargeAt-now):0}
-function spendKyleCharge(u,now=kyleNow(u)){if(syncKyleCharges(u,now)<=0)return false;u.kyleCharges--;if(!Number.isFinite(u.kyleRechargeAt))u.kyleRechargeAt=now+KYLE_SKILL_COOLDOWN;return true}
+function spendKyleCharge(u,now=kyleNow(u),random=Math.random){if(syncKyleCharges(u,now)<=0)return false;u.kyleCharges--;if(!Number.isFinite(u.kyleRechargeAt))u.kyleRechargeAt=now+kyleChargePeriod(u);const n=moreCount(u);if(n>=5){u.moreFirstSkills??=new Set();const eligible=n===10?!u.moreFirstSkills.has('K'):u.moreFirstSkills.size===0;u.moreFirstSkills.add('K');if(eligible&&random()<moreChance(n)){u.kyleCharges=Math.min(kyleChargeMax(u),u.kyleCharges+1);if(u.kyleCharges===kyleChargeMax(u))u.kyleRechargeAt=null;u.moreFlashUntil=clock+2;u.moreLastSkill='K'}}return true}
 function kyleUltimateName(u){return hasKylePassive(u,2)?'六重拔刀術':'三重拔刀術'}
 function kyleUltimateCooldown(u,now=kyleNow(u)){return hasKylePassive(u,4)&&!kyleFreeUltimate(u)?Math.max(0,(u.kyleUltimateReadyAt||0)-now):0}
 function kyleUltimateSpent(u){return !hasKylePassive(u,4)&&!!u.kyleUltimateUsed}
 function kyleUltimateUnavailable(u){return kyleUltimateSpent(u)||kyleUltimateCooldown(u)>1e-9}
 const kyleArt={ready:false,images:{},urls:[]};
-// 僅限獨立試玩：保留正式角色 ID、數值公式與收藏，不將凱爾加入招募池。
-if(kylePreview){
- callSigns[0]='見習劍士－凱爾';
- portraits[0]=KYLE_ART_DIR+'portrait.webp';
-}
+// 正式與獨立試玩皆使用凱爾自己的索引與素材。
 function loadKyleImage(key,src){
  return new Promise((resolve,reject)=>{
   const img=new Image();
@@ -464,11 +464,10 @@ async function installKyleArt(sources,urls=[]){
  const images=await Promise.all(KYLE_ART_KEYS.map(key=>loadKyleImage(key,sources[key])));
  for(const url of kyleArt.urls)URL.revokeObjectURL(url);
  kyleArt.urls=urls;kyleArt.images=Object.fromEntries(KYLE_ART_KEYS.map((key,i)=>[key,images[i]]));
- kyleArt.ready=true;portraits[0]=sources.portrait;
+ kyleArt.ready=true;portraits[KYLE_INDEX]=sources.portrait;
  $('kyleArtStatus').textContent='素材已載入：立繪、移動、普攻、獨立拔刀術／斬擊波及閃避六幀。';
  $('kyleArtButton').textContent='凱爾素材 ✓';
- $('battleStatsStatus').textContent='凱爾素材就緒 · 按開始作戰 · WASD / J / K / L / Shift';
- if(!phase&&!hero)autoDeployKyle();
+ if(kylePreview){$('battleStatsStatus').textContent='凱爾素材就緒 · 按開始作戰 · WASD / J / K / L / Shift';if(!phase&&!hero)autoDeployKyle()}
  ui();
 }
 async function importKyleArt(file){
@@ -498,16 +497,16 @@ function autoDeployKyle(){
  const candidates=[...route.slice(mid),...route.slice(0,mid),...stage.roads];
  for(const [col,row] of candidates){
   const p={x:col*W+W/2,y:row*H+H/2};
-  if(valid(p)&&deployCharacter(0,p)){message(kyleSwitchPreview?'凱爾已部署；開始作戰後 Tab 切換壁壘，再切回凱爾測試弱點強襲。':'凱爾已部署，按開始作戰即可測試移動、普攻、拔刀術、三重拔刀術及閃避。');return true}
+  if(valid(p)&&deployCharacter(KYLE_INDEX,p)){message(kyleSwitchPreview?'凱爾已部署；開始作戰後 Tab 切換壁壘，再切回凱爾測試弱點強襲。':'凱爾已部署，按開始作戰即可測試移動、普攻、拔刀術、三重拔刀術及閃避。');return true}
  }
  $('battleStatsStatus').textContent='凱爾素材就緒 · 本關無合法部署點';
  return false;
 }
 function initKylePreview(){
- if(!kylePreview)return;
+ if(!kylePreview&&!battleSquad.includes(KYLE_INDEX))return;
  const dialog=$('kyleArtDialog'),input=$('kyleArtFile'),button=$('kyleArtButton');
  button.hidden=false;
- $('returnLobby').href=weaknessTutorial?'stage-select.html?v=24':'index.html?v=1.10&kylePreview=1#training/kyle/level';$('returnLobby').textContent=weaknessTutorial?'返回選關':'返回凱爾培養';
+ if(kylePreview){$('returnLobby').href=weaknessTutorial?'stage-select.html?v=25':'index.html?v=1.11&kylePreview=1#training/kyle/level';$('returnLobby').textContent=weaknessTutorial?'返回選關':'返回凱爾培養'}
  button.onclick=()=>dialog.showModal();$('kyleArtClose').onclick=()=>dialog.close();
  input.onchange=async()=>{
   if(!input.files?.[0])return;
@@ -518,7 +517,7 @@ function initKylePreview(){
  };
  input.disabled=true;
  installKyleArt(Object.fromEntries(KYLE_ART_KEYS.map(key=>[key,kyleAssetURL(key)])))
- .catch(err=>{$('battleStatsStatus').textContent='凱爾素材載入失敗：'+err.message;$('kyleArtStatus').textContent='正式素材載入失敗：'+err.message;button.textContent='凱爾素材異常';if(!dialog.open)dialog.showModal()})
+ .catch(err=>{$('battleStatsStatus').textContent='凱爾素材載入失敗：'+err.message;$('kyleArtStatus').textContent='正式素材載入失敗：'+err.message;button.textContent='凱爾素材異常';if(kylePreview&&!dialog.open)dialog.showModal()})
  .finally(()=>{input.disabled=false});
 }
 // 普攻／移動沿用原圖；拔刀術及閃避使用分離後的 512×512 獨立幀，原始檔另行保留。
@@ -630,7 +629,7 @@ function applyMoreCooldown(u,key,base,random=Math.random){
 }
 function updateMoreUI(){
  const u=hero,el=$('moreStatus'),n=moreCount(u);el.hidden=!n;if(!n)return;
- const fields=u.i===5?['K','U','I','O']:['K'];
+ const fields=u.i===5?['K','U','I','O']:isKyle(u)?['K',...Object.keys(types[KYLE_INDEX].borrowedSkills||{})]:['K'];
  const used=u.moreFirstSkills?.size||0,remaining=n===10?fields.filter(k=>!u.moreFirstSkills?.has(k)).length:n>=5&&!used?1:0;
  el.textContent='多做 '+n+' 顆 · CD −'+n*5+'%'+(n>=5?' · 首次刷新剩 '+remaining+' 次':'')+(clock<(u.moreFlashUntil??0)?' · '+u.moreLastSkill+' 已刷新！':'');
 }
@@ -639,27 +638,28 @@ function updateMoreUI(){
 let battleSquad=[];
 function battleSquadIndices(raw,owned,ids){
  const list=raw===null?ids:Array.isArray(raw)?raw.slice(0,6):[];
- return [...new Set(list.filter(id=>owned.includes(id)&&ids.includes(id)))].map(id=>ids.indexOf(id));
+ return [...new Set(list.filter(id=>owned.includes(id)&&ids.includes(id)))].slice(0,6).map(id=>ids.indexOf(id));
 }
 function loadBattleSquad(account){
  const ids=BATTLE_CHARACTER_IDS;
- if(!account)return ids.map((_,i)=>i);
+ if(!account)return ids.slice(0,6).map((_,i)=>i);
  try{
   const raw=localStorage.getItem('bd-squad-v1:'+account.id),ownedRaw=localStorage.getItem('bd-owned-characters-v1:'+account.id);
-  const owned=ownedRaw===null?ids:JSON.parse(ownedRaw);
+  const owned=ownedRaw===null?ids.slice(0,6):JSON.parse(ownedRaw);
   return battleSquadIndices(raw===null?null:JSON.parse(raw),Array.isArray(owned)?owned:[],ids);
  }catch(err){console.warn('編隊資料讀取失敗',err);return []}
 }
 
 let codexBattleAccount=null,codexKills=Object.create(null),codexSettled=false;
 const codexTrial=kylePreview||new URLSearchParams(location.search).get('trial')==='1';
+function kyleAttachments(progress,owned,shared){const raw=progress?.additional?.kyle,rank=wukongAdditionalRank(progress,'kyle'),seen=new Set(),skills={},bonus={hp:0,attack:0};for(const [key,req] of [['U',1],['I',3],['O',5]]){const v=raw?.slots?.[key],id=v?.id;if(rank<req||!id||id==='kyle'||!owned.includes(id)||seen.has(id)||!BATTLE_CHARACTER_IDS.includes(id))continue;let c;try{c=shared.characterProgress(progress,id)}catch{continue}if(c.level!==120||c.tier!==4)continue;seen.add(id);const b=shared.numericStats(id,c);bonus.hp+=b.hp;bonus.attack+=b.attack;if(v.useSkill===true)skills[key]=id}return {bonus,skills}}
 function syncBattleStats(){
  if(kylePreview){
   const shared=globalThis.CultivationStats;let c={level:1,tier:0},b=null,error=null,addRank=0;
   try{if(!weaknessTutorial){const user=shared.getBattleAccount(),p=shared.loadKylePreviewProgress(user);c=shared.characterProgress(p,'kyle');const rank=p.additional?.kyle?.rank;addRank=Number.isInteger(rank)?Math.max(0,Math.min(5,rank)):0}b=shared.numericStats('kyle',c)}catch(err){error=err;c={level:1,tier:0};addRank=0;try{b=shared.numericStats('kyle',c)}catch{}}
-  Object.assign(types[0],BATTLE_BASE_TYPES[0],b?{hp:b.hp,atk:b.attack,rate:b.attackInterval,moveSpeed:b.moveSpeed,dodgeSpeed:b.dodgeSpeed}:{hp:1250,atk:180,rate:1/2.38,moveSpeed:235,dodgeSpeed:780},{name:'動畫試玩',skill:'拔刀術',level:c.level,tier:c.tier,additionalRank:addRank,doMoreCount:0});
+  Object.assign(types[KYLE_INDEX],BATTLE_BASE_TYPES[KYLE_INDEX],b?{hp:b.hp,atk:b.attack,rate:b.attackInterval,moveSpeed:b.moveSpeed,dodgeSpeed:b.dodgeSpeed}:{hp:1250,atk:180,rate:1/2.38,moveSpeed:235,dodgeSpeed:780},{name:'動畫試玩',skill:'拔刀術',level:c.level,tier:c.tier,additionalRank:addRank,doMoreCount:0,borrowedSkills:{}});
   if(weaknessTutorial)Object.assign(types[1],BATTLE_BASE_TYPES[1]);
-  codexBattleAccount=null;battleSquad=kyleSwitchPreview?[0,1]:[0];
+  codexBattleAccount=null;battleSquad=kyleSwitchPreview?[KYLE_INDEX,1]:[KYLE_INDEX];
   $('battleStatsStatus').textContent='凱爾 Lv.'+c.level+' · N 一般／正式五維'+(error?' · 培養讀取失敗':'')+' · 不計圖鑑';
   battleStatsNotice='正在載入凱爾原圖；WASD 移動、J 普攻、K 拔刀術、L '+(c.tier>=2?'六重拔刀術':'三重拔刀術')+'、Shift 閃避。';
   return;
@@ -671,16 +671,16 @@ function syncBattleStats(){
   if(!shared)throw Error('共用能力模組未載入');
   account=shared.getBattleAccount();
   const progress=account?shared.loadProgress(account):{characters:{}};
-  const codexBonus=BDEnemyCodex.bonus(account);
+  const codexBonus=BDEnemyCodex.bonus(account);let owned=[];if(account){try{const raw=JSON.parse(localStorage.getItem('bd-owned-characters-v1:'+account.id)||'[]');if(Array.isArray(raw))owned=raw}catch{}}
   let traitData={};if(account){try{traitData=JSON.parse(localStorage.getItem('bd-traits-v1:'+account.id)||'{}')}catch(err){console.warn('特性資料讀取失敗',err)}}
   snapshot=BATTLE_CHARACTER_IDS.map((id,i)=>{
-   const c=shared.characterProgress(progress,id),b=shared.numericStats(id,c,codexBonus);
-   return {...BATTLE_BASE_TYPES[i],hp:b.hp,atk:b.attack,rate:b.attackInterval,moveSpeed:b.moveSpeed,dodgeSpeed:b.dodgeSpeed,level:c.level,tier:c.tier,additionalRank:wukongAdditionalRank(progress,id),doMoreCount:doMoreCount(traitData,id)};
+   const c=shared.characterProgress(progress,id),a=id==='kyle'?kyleAttachments(progress,owned,shared):{bonus:{hp:0,attack:0},skills:{}},b=shared.numericStats(id,c,codexBonus);
+   return {...BATTLE_BASE_TYPES[i],hp:b.hp+a.bonus.hp,atk:b.attack+a.bonus.attack,rate:b.attackInterval,moveSpeed:b.moveSpeed,dodgeSpeed:b.dodgeSpeed,level:c.level,tier:c.tier,additionalRank:wukongAdditionalRank(progress,id),doMoreCount:doMoreCount(traitData,id),borrowedSkills:a.skills};
   });
  }catch(err){error=err}
  codexBattleAccount=error?null:account;
  battleSquad=loadBattleSquad(account);
- snapshot.forEach((t,i)=>Object.assign(types[i],{additionalRank:0,doMoreCount:0},t));if(preview!==null)types[5].additionalRank=preview;
+ snapshot.forEach((t,i)=>Object.assign(types[i],{additionalRank:0,doMoreCount:0,borrowedSkills:{}},t));if(preview!==null)types[5].additionalRank=preview;
  const status=$('battleStatsStatus');
  status.textContent=(error?'培養讀取失敗 · 基礎數值':account?'培養數值已同步':'未登入 · 基礎數值')+(preview!==null?' · 附加測試 '+preview:'');
  status.style.color=error?'#f0a2a2':'#83dfcc';
@@ -705,10 +705,10 @@ function updateWeaknessLesson(){
 }
 function tutorialWavePassed(){if(!weaknessTutorial)return true;const l=BDStages.TUTORIAL_LESSONS[wave-1];return (tutorialBreakAchieved||tutorialBroken>=l.required)&&(!l.recovery||tutorialRecovered)}
 function message(s){$('status').textContent=s}
-function reset(){tutorialBroken=tutorialDamage=0;tutorialRecovered=false;tutorialBreakAchieved=false;tutorialFailure='';kyleCast=null;syncBattleStats();codexKills=Object.create(null);codexSettled=false;roster=types.map((t,i)=>({i,hp:t.hp,dir:0,dx:1,dy:0,cd:0,skillCd:0,kyleCharges:kylePreview&&i===0&&t.tier>=1?2:1,kyleRechargeAt:null,kyleUltimateUsed:false,kyleUltimateReadyAt:0,kyleClock:0,kyleEntryFreeUltimate:false,kyleFirstSwitchUsed:false,kyleNextSwitchFree:false,seaStaffCd:0,bindCd:0,cloneCd:0,moreFirstSkills:new Set(),moreFlashUntil:0,moreLastSkill:'',giantUsed:false,giantEnded:false,giantUntil:0,giantStart:0,giantGrowthElapsed:0,returnReady:false,returnUsed:false,retired:false,dodgeCd:0,dodge:0,dodgeInvulnUntil:-1,dodgeHits:new Set(),diamondShield:i===5&&t.tier>=2?t.hp:0,debuffs:{},shield:0,anim:-10,walk:0}));hero=null;enemies=[];enemyDeathVisuals=[];catSpawned=snakeSpawned=bearSpawned=0;reportEnemyArt();fx=[];queue=[];staffCast=null;seaStaffCast=null;clones=[];cloneActions=[];wave=0;life=stage.life;kills=0;phase=paused=ended=tacticalOpen=false;clock=nextWave=switchReadyAt=0;spawn=[];ultimateUsed=false;drag=hover=null;speed=1;keys.clear();selectedUnit=null;clearTouchControls();$('dragGhost').style.display='none';$('overlay').style.display='none';$('pause').textContent='暫停';$('speed').textContent='1×';message(battleStatsNotice||(battleSquad.length?'拖曳一名角色至戰場，再開始作戰。':'編隊為空，請返回大廳編入至少一名角色。'));if(kylePreview&&kyleArt.ready){$('battleStatsStatus').textContent='凱爾素材就緒 · 按開始作戰 · WASD / J / K / L / Shift';autoDeployKyle()}ui()}
+function reset(){tutorialBroken=tutorialDamage=0;tutorialRecovered=false;tutorialBreakAchieved=false;tutorialFailure='';kyleCast=null;syncBattleStats();codexKills=Object.create(null);codexSettled=false;roster=types.map((t,i)=>({i,hp:t.hp,dir:0,dx:1,dy:0,cd:0,skillCd:0,kyleCharges:i===KYLE_INDEX&&t.tier>=1?2:1,kyleRechargeAt:null,kyleUltimateUsed:false,kyleUltimateReadyAt:0,kyleClock:0,kyleEntryFreeUltimate:false,kyleFirstSwitchUsed:false,kyleNextSwitchFree:false,seaStaffCd:0,bindCd:0,cloneCd:0,moreFirstSkills:new Set(),moreFlashUntil:0,moreLastSkill:'',giantUsed:false,giantEnded:false,giantUntil:0,giantStart:0,giantGrowthElapsed:0,returnReady:false,returnUsed:false,retired:false,dodgeCd:0,dodge:0,dodgeInvulnUntil:-1,dodgeHits:new Set(),diamondShield:i===5&&t.tier>=2?t.hp:0,debuffs:{},shield:0,anim:-10,walk:0}));hero=null;enemies=[];enemyDeathVisuals=[];catSpawned=snakeSpawned=bearSpawned=0;reportEnemyArt();fx=[];queue=[];staffCast=null;seaStaffCast=null;clones=[];cloneActions=[];wave=0;life=stage.life;kills=0;phase=paused=ended=tacticalOpen=false;clock=nextWave=switchReadyAt=0;spawn=[];ultimateUsed=false;drag=hover=null;speed=1;keys.clear();selectedUnit=null;clearTouchControls();$('dragGhost').style.display='none';$('overlay').style.display='none';$('pause').textContent='暫停';$('speed').textContent='1×';message(battleStatsNotice||(battleSquad.length?'拖曳一名角色至戰場，再開始作戰。':'編隊為空，請返回大廳編入至少一名角色。'));if(kylePreview&&kyleArt.ready){$('battleStatsStatus').textContent='凱爾素材就緒 · 按開始作戰 · WASD / J / K / L / Shift';autoDeployKyle()}ui()}
 // 與培養頁 CARD_RARITY_FRAMES 共用相同資產及輪廓參數；不繪製名稱與數值。
 const BATTLE_CARD_FRAMES={"N":{"src":"assets/ui/card_frames/card_frame_N.png","label":"一般","w":199,"h":282,"opening":"M16 42 L31 54 L58 29 L48 17 H181 L187 24 V247 L169 269 H37 L16 248 Z","outer":"M8 17 L30 2 L49 8 H179 L194 19 L194 262 L182 278 H20 L8 264 V43 L4 29 Z","art":[16,17,171,252]},"MY":{"src":"assets/ui/card_frames/card_frame_MY.png","label":"神話","w":225,"h":320,"opening":"M21 71 L41 84 L76 53 L62 39 H96 L114 49 L134 39 H203 L204 148 C191 153 188 165 174 170 C158 183 140 180 123 193 C111 204 107 215 94 217 C71 219 51 229 21 251 Z","outer":"M7 39 L12 28 L25 24 L18 13 L29 19 L24 5 L51 13 L72 25 L83 22 L96 25 L96 12 L108 23 L115 0 L124 23 L136 13 L132 27 L148 22 L161 15 L190 5 L201 5 L184 20 L207 23 L221 17 L217 37 L214 56 L214 229 L218 245 L218 270 L210 288 L215 298 L199 304 L176 304 L151 305 L130 307 L115 319 L100 307 L73 304 L50 303 L30 304 L16 298 L11 287 L16 269 L9 250 L12 227 L12 156 L9 147 L13 135 L13 80 L7 56 Z","art":[20,38,185,246]}};
-const BATTLE_CARD_RARITIES={"vanguard":"N","defender":"N","sniper":"N","caster":"N","medic":"N","sun_wukong_great_sage":"MY"};
+const BATTLE_CARD_RARITIES={"vanguard":"N","defender":"N","sniper":"N","caster":"N","medic":"N","sun_wukong_great_sage":"MY","kyle":"N"};
 // 編隊／培養頁同款名字牌；只繪製姓名，不繪製定位、等級或血量。
 function battleCardNamePlate(i,prefix){
  const c={id:BATTLE_CHARACTER_IDS[i],rarity:BATTLE_CARD_RARITIES[BATTLE_CHARACTER_IDS[i]],name:callSigns[i]};
@@ -754,7 +754,7 @@ function switchCooling(){return switchCooldownRemaining()>1e-9}
 function cardVisible(i){return battleSquad.includes(i)&&hero?.i!==i}
 function timeScale(){return (giantGrowing(hero)||tacticalOpen||drag||selectedUnit!==null||kyleBulletActive())?BULLET_TIME:speed}
 function kyleSelfTimeScale(){return kyleBulletActive()&&!tacticalOpen&&!drag&&selectedUnit===null?speed:timeScale()}
-function ui(){ updateWeaknessLesson();updateBossHud();const placing=!!drag||selectedUnit!==null,growing=giantGrowing(hero),kyleSlow=kyleBulletActive(),slow=placing||growing||tacticalOpen||kyleSlow;syncMobileLayout(placing);$('battle').classList.toggle('bulletTime',slow);$('bulletNotice').hidden=!slow;$('bulletNotice').textContent=growing?'法天象地 · 子彈時間 12%':kyleSlow?'拔刀術 · 子彈時間 12%':'子彈時間 · 12%';$('cancelPlacement').hidden=selectedUnit===null;$('touchAttack').disabled=!hero||!phase||paused||ended||heroMovementLocked(hero);$('touchSkill').disabled=!hero||!phase||paused||ended||giantActive(hero)||hero.skillCd>0||staffActive(hero)||seaStaffActive(hero);$('touchDodge').disabled=!hero||paused||ended||hero.dodgeCd>0||staffActive(hero)||heroMovementLocked(hero); $('life').textContent=life;$('wave').textContent=wave+'/'+stage.waves.length;$('kills').textContent=kills;$('hp').textContent=hero?Math.ceil(hero.hp)+' / '+types[hero.i].hp:'—';updatePassiveUI();updateMoreUI();$('start').disabled=phase||!hero||ended||placing;$('pause').disabled=!phase||ended;$('mode').textContent=hero?callSigns[hero.i]+' · Lv.'+types[hero.i].level+' · '+types[hero.i].name:'未部署';$('info').textContent=hero?'攻擊力 '+types[hero.i].atk+(hero.i===5?'｜附加 '+(types[5].additionalRank||0):'')+'｜J 普攻 '+(hero.cd>0?hero.cd.toFixed(1)+'s':'就緒')+'｜K '+(kylePreview&&hero.i===0?syncKyleCharges(hero)+'/'+kyleChargeMax(hero)+(kyleChargeCooldown(hero)>0?' · '+kyleChargeCooldown(hero).toFixed(1)+'s':''):giantActive(hero)?'禁用':hero.skillCd>0?hero.skillCd.toFixed(1)+'s':'就緒')+'｜L '+(kylePreview&&hero.i===0&&hasKylePassive(hero,4)?(kyleUltimateCooldown(hero)>0?kyleUltimateCooldown(hero).toFixed(1)+'s':'可用'):ultimateUnavailable(hero)?'已使用':'可用'):'場上僅能有一名角色';updateSeaStaffUI();updateBindUI();updateCloneUI();updateGiantUI();updateSkillIcons();$('dodgeState').textContent=hero&&hero.dodgeCd>0?hero.dodgeCd.toFixed(1)+'s':'就緒';$('retreat').disabled=!hero||phase;$('mobileRetreat').disabled=!hero||phase; if(!drag){const cooling=switchCooling();const html=battleSquad.map(i=>{const t=types[i];return !cardVisible(i)?'':'<button type="button" class="unit '+(roster[i].retired?'retired':selectedUnit===i?'selected':'')+(cooling?' switchCooling':'')+'" style="--c:'+t.color+'" data-unit="'+i+'" aria-label="'+callSigns[i]+'" '+(roster[i].hp<=0||roster[i].retired||giantActive(hero)||seaStaffActive(hero)||ended||cooling?'disabled':'')+'>'+battleCardArt(i)+(cooling?'<span class="switchCountdown" aria-hidden="true"></span>':'')+'</button>'}).join('');if($('cards').dataset.html!==html){$('cards').innerHTML=html;$('cards').dataset.html=html}if(cooling){const seconds=switchCooldownRemaining().toFixed(1)+'s';for(const label of $('cards').querySelectorAll('.switchCountdown'))label.textContent=seconds}}}
+function ui(){ updateWeaknessLesson();updateBossHud();const placing=!!drag||selectedUnit!==null,growing=giantGrowing(hero),kyleSlow=kyleBulletActive(),slow=placing||growing||tacticalOpen||kyleSlow;syncMobileLayout(placing);$('battle').classList.toggle('bulletTime',slow);$('bulletNotice').hidden=!slow;$('bulletNotice').textContent=growing?'法天象地 · 子彈時間 12%':kyleSlow?'拔刀術 · 子彈時間 12%':'子彈時間 · 12%';$('cancelPlacement').hidden=selectedUnit===null;$('touchAttack').disabled=!hero||!phase||paused||ended||heroMovementLocked(hero);$('touchSkill').disabled=!hero||!phase||paused||ended||giantActive(hero)||hero.skillCd>0||staffActive(hero)||seaStaffActive(hero);$('touchDodge').disabled=!hero||paused||ended||hero.dodgeCd>0||staffActive(hero)||heroMovementLocked(hero); $('life').textContent=life;$('wave').textContent=wave+'/'+stage.waves.length;$('kills').textContent=kills;$('hp').textContent=hero?Math.ceil(hero.hp)+' / '+types[hero.i].hp:'—';updatePassiveUI();updateMoreUI();$('start').disabled=phase||!hero||ended||placing;$('pause').disabled=!phase||ended;$('mode').textContent=hero?callSigns[hero.i]+' · Lv.'+types[hero.i].level+' · '+types[hero.i].name:'未部署';$('info').textContent=hero?'攻擊力 '+types[hero.i].atk+(hero.i===5||isKyle(hero)?'｜附加 '+(types[hero.i].additionalRank||0):'')+'｜J 普攻 '+(hero.cd>0?hero.cd.toFixed(1)+'s':'就緒')+'｜K '+(isKyle(hero)?syncKyleCharges(hero)+'/'+kyleChargeMax(hero)+(kyleChargeCooldown(hero)>0?' · '+kyleChargeCooldown(hero).toFixed(1)+'s':''):giantActive(hero)?'禁用':hero.skillCd>0?hero.skillCd.toFixed(1)+'s':'就緒')+'｜L '+(isKyle(hero)&&hasKylePassive(hero,4)?(kyleUltimateCooldown(hero)>0?kyleUltimateCooldown(hero).toFixed(1)+'s':'可用'):ultimateUnavailable(hero)?'已使用':'可用'):'場上僅能有一名角色';updateSeaStaffUI();updateBindUI();updateCloneUI();updateGiantUI();updateSkillIcons();$('dodgeState').textContent=hero&&hero.dodgeCd>0?hero.dodgeCd.toFixed(1)+'s':'就緒';$('retreat').disabled=!hero||phase;$('mobileRetreat').disabled=!hero||phase; if(!drag){const cooling=switchCooling();const html=battleSquad.map(i=>{const t=types[i];return !cardVisible(i)?'':'<button type="button" class="unit '+(roster[i].retired?'retired':selectedUnit===i?'selected':'')+(cooling?' switchCooling':'')+'" style="--c:'+t.color+'" data-unit="'+i+'" aria-label="'+callSigns[i]+'" '+(roster[i].hp<=0||roster[i].retired||i===KYLE_INDEX&&!kyleArt.ready||giantActive(hero)||seaStaffActive(hero)||ended||cooling?'disabled':'')+'>'+battleCardArt(i)+(cooling?'<span class="switchCountdown" aria-hidden="true"></span>':'')+'</button>'}).join('');if($('cards').dataset.html!==html){$('cards').innerHTML=html;$('cards').dataset.html=html}if(cooling){const seconds=switchCooldownRemaining().toFixed(1)+'s';for(const label of $('cards').querySelectorAll('.switchCountdown'))label.textContent=seconds}}}
 function point(e){const r=cv.getBoundingClientRect(),w=cv.clientWidth||r.width,h=cv.clientHeight||r.height;return {x:(e.clientX-r.left-cv.clientLeft)*MAP_WIDTH/w,y:(e.clientY-r.top-cv.clientTop)*MAP_HEIGHT/h}}
 const PLAYER_RADIUS=22;
 const ENEMY_RADIUS=22;
@@ -799,7 +799,7 @@ function kyleSwitchTargets(u,units=enemies){
 const WUKONG_SWITCH_BIND_DURATION=3;
 function triggerSwitchSkill(u,previous){
  if(!phase||!u||u.clone||u.retired||!previous||previous===u)return false;
- if(kylePreview&&u.i===0){let broken=0,instant=0,defeated=0,damage=0;for(const e of kyleSwitchTargets(u)){const before=e.hp,n=breakEnemyWeakness(u,e,1,KYLE_SWITCH_BREAK_PERCENT);if(n){broken+=n;if(e.weaknessInitial===1&&e.hp<=0)instant++;else{damage+=before-e.hp;if(e.hp<=0)defeated++}const [x,y]=pos(e);burst(x,y,'#ff555f',32)}}message('切換技 · 弱點強襲：擊破 '+broken+' 個弱點，瞬殺 '+instant+' 名，傷害 '+Math.round(damage)+'，傷害擊倒 '+defeated+' 名');return true}
+ if(isKyle(u)){let broken=0,instant=0,defeated=0,damage=0;for(const e of kyleSwitchTargets(u)){const before=e.hp,n=breakEnemyWeakness(u,e,1,KYLE_SWITCH_BREAK_PERCENT);if(n){broken+=n;if(e.weaknessInitial===1&&e.hp<=0)instant++;else{damage+=before-e.hp;if(e.hp<=0)defeated++}const [x,y]=pos(e);burst(x,y,'#ff555f',32)}}message('切換技 · 弱點強襲：擊破 '+broken+' 個弱點，瞬殺 '+instant+' 名，傷害 '+Math.round(damage)+'，傷害擊倒 '+defeated+' 名');return true}
  if(u.i!==5)return false;
  let count=0;
  for(const e of enemies){
@@ -813,13 +813,15 @@ function triggerSwitchSkill(u,previous){
 }
 
 function deployCharacter(i,p){
- if(kylePreview&&(!kyleArt.ready||(i!==0&&!(kyleSwitchPreview&&i===1)))){message('請先匯入凱爾原圖素材包。');return false;}
+ if(kylePreview&&i!==KYLE_INDEX&&!(kyleSwitchPreview&&i===1))return false;
+ if(i===KYLE_INDEX&&!kyleArt.ready){message('凱爾素材尚未就緒。');return false;}
  if(ended||(phase&&!tacticalOpen)||switchCooling()||giantActive(hero)||seaStaffActive(hero)||!battleSquad.includes(i)||!valid(p)||!roster[i]||roster[i].hp<=0||roster[i].retired||hero?.i===i)return false;
  const previous=hero;
  if(kyleCast?.owner===previous)kyleCast=null;
+ if(isKyle(previous)&&staffCast?.owner===previous)staffCast=null;
  if(previous){if(previous.returnUsed)previous.retired=true;previous.dodge=0;previous.dodgeInvulnUntil=-1;previous.walk=0;previous.anim=-10;previous.dodgeAnim=-100;previous.normalTiles=null;}
  hero=roster[i];if(hero.returnReady){hero.returnReady=false;hero.returnUsed=true}Object.assign(hero,{x:p.x,y:p.y,safeX:p.x,safeY:p.y,dodge:0,walk:0,anim:-10,dodgeAnim:-100,walkStart:clock,normalTiles:null});
- if(phase&&kylePreview&&hero.i===0)hero.kyleEntryFreeUltimate=hasKyleAdditional(hero,3);
+ if(phase&&isKyle(hero))hero.kyleEntryFreeUltimate=hasKyleAdditional(hero,3);
  if(phase&&previous)switchReadyAt=clock+kyleSwitchCooldown(previous,hero);
  const switched=triggerSwitchSkill(hero,previous);
  for(const e of enemies)e.blocked=false;
@@ -848,7 +850,7 @@ function finish(win){if(ended)return;ended=true;kyleCast=null;tacticalOpen=false
 function moveVector(){const kx=+(keys.has('KeyD')||keys.has('ArrowRight'))- +(keys.has('KeyA')||keys.has('ArrowLeft')),ky=+(keys.has('KeyS')||keys.has('ArrowDown'))- +(keys.has('KeyW')||keys.has('ArrowUp'));const x=kx||ky?kx:touchX,y=kx||ky?ky:touchY,n=Math.hypot(x,y);if(giantActive(hero))return giantMoveVector(x,y);return n?[x/n,y/n]:[0,0]}
 function face(x,y){if(!x&&!y)return;hero.dx=x;hero.dy=y;if(Math.abs(x)>0.001)hero.spriteFacing=x<0?-1:1;hero.dir=Math.abs(x)>=Math.abs(y)?(x>=0?0:2):(y>=0?1:3)}
 function burst(x,y,color,r=45){fx.push({x,y,color,r,t:.35,max:.35})}
-function hit(radius,damage,cone=false){const u=hero,t=types[u.i];let targets=enemies.filter(e=>{if(e.hp<=0||!canTargetEnemy(u,e))return false;const [x,y]=pos(e),dx=x-u.x,dy=y-u.y,d=Math.hypot(dx,dy);return d<=radius&&(!cone||d<35||(dx*u.dx+dy*u.dy)/Math.max(1,d)>.30)}).sort((a,b)=>b.p-a.p);if(cone&&u.i===2)targets=targets.slice(0,1);for(const e of targets){dealEnemyDamage(u,e,damage);const [x,y]=pos(e);burst(x,y,t.color,28)}return targets.length}
+function hit(radius,damage,cone=false,sourceIndex=hero.i){const u=hero,t=types[u.i];let targets=enemies.filter(e=>{if(e.hp<=0||!canTargetEnemy(u,e))return false;const [x,y]=pos(e),dx=x-u.x,dy=y-u.y,d=Math.hypot(dx,dy);return d<=radius&&(!cone||d<35||(dx*u.dx+dy*u.dy)/Math.max(1,d)>.30)}).sort((a,b)=>b.p-a.p);if(cone&&sourceIndex===2)targets=targets.slice(0,1);for(const e of targets){dealEnemyDamage(u,e,damage);const [x,y]=pos(e);burst(x,y,t.color,28)}return targets.length}
 
 const STAFF_WINDUP=.4,STAFF_OUT=.55,STAFF_BACK=.35,STAFF_END=1.6,STAFF_DAMAGE=2.4,STAFF_COOLDOWN=6;
 function forwardProjection(x,y,ox,oy,dx,dy){return (x-ox)*dx+(y-oy)*dy}
@@ -1216,7 +1218,7 @@ function moveGiant(u,dx){
 function giantMoveVector(x,y){return [Math.abs(x)>.001?Math.sign(x):0,0]}
 
 function giantActive(u,now=clock){return !!u&&u.i===5&&!u.clone&&!u.retired&&u.giantUsed===true&&now<u.giantUntil}
-function ultimateUnavailable(u){return !u||u.retired||(kylePreview&&u.i===0?kyleUltimateUnavailable(u):u.i===5?u.giantUsed:ultimateUsed)}
+function ultimateUnavailable(u){return !u||u.retired||(isKyle(u)?kyleUltimateUnavailable(u):u.i===5?u.giantUsed:ultimateUsed)}
 function startGiant(u){
  if(!u||u.i!==5||u.clone||u.retired||u.giantUsed||staffActive(u)||seaStaffActive(u))return false;
  u.giantUsed=true;u.giantStart=clock;u.giantUntil=Infinity;u.giantGrowthElapsed=0;u.giantFromX=u.x;u.giantFromY=u.y;const [left,right]=giantBounds();u.giantToX=clamp(u.x,left,right);u.cd=0;u.anim=-100;u.normalTiles=null;u.walk=0;u.dodgeAnim=-100;
@@ -1399,7 +1401,10 @@ function kyleNormalHit(u,damage){
  }
  return hits;
 }
-function attack(kind){if(kylePreview&&!['J','K','L'].includes(kind))return;if(!hero||!phase||paused||ended||tacticalOpen||hero.dodge>0||hero.retired)return;const u=hero,t=types[u.i];if(kylePreview&&u.i===0){if(kyleCast||clock-(u.dodgeAnim??-100)<6/KYLE_DODGE_FPS)return;if(kind==='K'||kind==='L'){startKyleSkill(u,kind==='L');return}}if(giantGrowing(u)||giantActive(u)&&kind!=='J')return;if(staffActive(u)||seaStaffActive(u))return;if(kind==='J'){if(u.cd>0)return;u.cd=t.rate;u.anim=clock;if(kylePreview&&u.i===0){kyleNormalHit(u,t.atk)}else if(u.i===5){wukongNormalHit(u,t.atk);queueCloneAction(u,'J')}else{hit(t.range,t.atk,true);burst(u.x+u.dx*Math.min(t.range*.65,120),u.y+u.dy*Math.min(t.range*.65,120),t.color,Math.min(t.range*.6,100));}}
+// 凱爾的 U/I/O 可借用合格來源的原生 K；不繼承來源被動、附加或限定技。
+function kyleBorrowedSkill(u,key){if(!isKyle(u))return null;const id=types[KYLE_INDEX].borrowedSkills?.[key],index=BATTLE_CHARACTER_IDS.indexOf(id);return index>=0&&index!==KYLE_INDEX?{index,name:types[index].skill,base:6,field:MORE_FIELDS[key]}:null}
+function useKyleBorrowed(u,key){const s=kyleBorrowedSkill(u,key);if(!s||!s.field||u[s.field]>1e-9||kyleCast||staffActive(u)||staffCast)return false;applyMoreCooldown(u,key,s.base);u.anim=clock;if(s.index===5)staffCast=createStaffCast(u);else if(s.index===4){u.hp=Math.min(types[u.i].hp,u.hp+450);burst(u.x,u.y,types[u.i].color,65)}else{if(s.index===1)u.shield=3;hit(s.index===2?360:175,types[u.i].atk*2.4,s.index===2,s.index);burst(u.x,u.y,types[u.i].color,110)}message(key+' · '+s.name+' 已使用');return true}
+function attack(kind){if(kylePreview&&!['J','K','L'].includes(kind))return;if(!hero||!phase||paused||ended||tacticalOpen||hero.dodge>0||hero.retired)return;const u=hero,t=types[u.i];if(isKyle(u)){if(kyleCast||staffActive(u)||!kyleArt.ready||clock-(u.dodgeAnim??-100)<6/KYLE_DODGE_FPS)return;if(kind==='K'||kind==='L'){startKyleSkill(u,kind==='L');return}if(['U','I','O'].includes(kind)){useKyleBorrowed(u,kind);return}}if(giantGrowing(u)||giantActive(u)&&kind!=='J')return;if(staffActive(u)||seaStaffActive(u))return;if(kind==='J'){if(u.cd>0)return;u.cd=t.rate;u.anim=clock;if(isKyle(u)){kyleNormalHit(u,t.atk)}else if(u.i===5){wukongNormalHit(u,t.atk);queueCloneAction(u,'J')}else{hit(t.range,t.atk,true);burst(u.x+u.dx*Math.min(t.range*.65,120),u.y+u.dy*Math.min(t.range*.65,120),t.color,Math.min(t.range*.6,100));}}
 else if(kind==='K'){if(u.skillCd>0)return;if(u.i===5){if(startStaff(u))queueCloneAction(u,'K');return}applyMoreCooldown(u,'K',6);u.anim=clock;if(u.i===4){u.hp=Math.min(t.hp,u.hp+450);burst(u.x,u.y,t.color,65)}else{if(u.i===1)u.shield=3;hit(u.i===2?360:u.i===5?200:175,t.atk*2.4,u.i===2);burst(u.x,u.y,t.color,110)}message(t.skill+' 已使用')}
 else if(kind==='U'&&u.i===5){if(startSeaStaff(u))queueCloneAction(u,'U')}
 else if(kind==='I'&&u.i===5){if(startBind(u))queueCloneAction(u,'I')}
@@ -1407,13 +1412,13 @@ else if(kind==='O'&&u.i===5){startClones(u)}
 else if(kind==='L'&&u.i===5){startGiant(u)}
 else if(kind==='L'&&!ultimateUsed){ultimateUsed=true;u.anim=clock;hit(260,t.atk*5,false);burst(u.x,u.y,'#ffe18b',260);message('單場限定技能已使用')}
 }
-function dodge(){if(kylePreview&&hero?.i===0&&(!phase||kyleCast||!kyleArt.ready))return;if(!hero||paused||ended||tacticalOpen||hero.dodgeCd>0||staffActive(hero)||heroMovementLocked(hero))return;const v=moveVector();if(v[0]||v[1])face(...v);beginDodgeState(hero);if(kylePreview&&hero.i===0){hero.dodgeFacing=staffFacing(hero);hero.anim=-100;}else burst(hero.x,hero.y,'#9ae9ff',35)}
+function dodge(){if(isKyle(hero)&&(!phase||kyleCast||!kyleArt.ready))return;if(!hero||paused||ended||tacticalOpen||hero.dodgeCd>0||staffActive(hero)||heroMovementLocked(hero))return;const v=moveVector();if(v[0]||v[1])face(...v);beginDodgeState(hero);if(isKyle(hero)){hero.dodgeFacing=staffFacing(hero);hero.anim=-100;}else burst(hero.x,hero.y,'#9ae9ff',35)}
 const controls=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','KeyJ','KeyK','KeyL','KeyU','KeyI','KeyO','Space']);
 window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='Tab'&&phase&&!ended){e.preventDefault();if(!e.repeat)setTacticalOpen(!tacticalOpen);return}if(!controls.has(e.code))return;e.preventDefault();if(e.code==='Space'){if(!e.repeat&&phase&&!ended)$('pause').click();return}if(tacticalOpen)return;keys.add(e.code);if(e.repeat)return;if(e.code.startsWith('Shift'))dodge();if(['KeyJ','KeyK','KeyL','KeyU','KeyI','KeyO'].includes(e.code))attack(e.code.slice(3))});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{if(document.hidden)keys.clear()});
-$('start').onclick=()=>{if(hero&&!phase&&!ended&&!drag&&selectedUnit===null){phase=true;if(kylePreview&&hero.i===0)hero.kyleEntryFreeUltimate=hasKyleAdditional(hero,3);tacticalOpen=false;keys.clear();clearTouchControls();beginWave();ui()}};
+$('start').onclick=()=>{if(hero&&!phase&&!ended&&!drag&&selectedUnit===null){phase=true;if(isKyle(hero))hero.kyleEntryFreeUltimate=hasKyleAdditional(hero,3);tacticalOpen=false;keys.clear();clearTouchControls();beginWave();ui()}};
 $('pause').onclick=()=>{if(!phase||ended)return;paused=!paused;keys.clear();clearTouchControls();if(paused)setTacticalOpen(true);$('pause').textContent=paused?'繼續':'暫停';ui()};
 $('tacticalToggle').onclick=()=>setTacticalOpen(!tacticalOpen);
-$('exitBattle').onclick=()=>{if(confirm('確定退出本次作戰並返回大廳？'))location.href=weaknessTutorial?'stage-select.html?v=24':kylePreview?'index.html?v=1.10&kylePreview=1#training/kyle/level':'index.html?v=1.10'};
+$('exitBattle').onclick=()=>{if(confirm('確定退出本次作戰並返回大廳？'))location.href=weaknessTutorial?'stage-select.html?v=25':kylePreview?'index.html?v=1.11&kylePreview=1#training/kyle/level':'index.html?v=1.11'};
 $('speed').onclick=()=>{speed=speed===1?2:1;$('speed').textContent=speed+'×'};
 $('reset').onclick=reset;$('retreat').onclick=()=>{if(!phase){hero=null;message('可以重新拖曳角色。');ui()}};$('mobileRetreat').onclick=()=>$('retreat').click();$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>message('無法全螢幕，仍可正常遊玩。'));else message('此瀏覽器不支援網頁全螢幕，仍可正常遊玩。')};
 
@@ -1539,7 +1544,7 @@ function spawnStageEnemies(dt){
   spawn[route]=1.45;
  }
 }
-function tick(dt,kyleDt=dt){clock+=dt;if(kylePreview&&roster?.[0]){roster[0].kyleClock+=kyleDt;syncKyleCharges(roster[0])}for(const e of enemies)recoverEnemyWeakness(e);updateKyleSkill(kyleDt);updateGiant();for(const member of roster)for(const k of ['cd','skillCd','seaStaffCd','bindCd','cloneCd','dodgeCd','shield'])member[k]=Math.max(0,member[k]-(kylePreview&&member.i===0?kyleDt:dt));if(hero){const u=hero;if(heroMovementLocked(u)){u.walk=0;u.dodge=Math.max(0,u.dodge-dt)}else{let [x,y]=moveVector();if(u.dodge>0){x=u.dx;y=u.dy}else if(x||y)face(x,y);const v=u.dodge>0?types[u.i].dodgeSpeed:types[u.i].moveSpeed;const wasWalking=u.walk,wasDodging=u.dodge>0,oldX=u.x,oldY=u.y,moveDt=wasDodging?Math.min(dt,u.dodge):dt;u.walk=(giantActive(u)?moveGiant(u,x*v*moveDt):moveOnTerrain(u,x*v*moveDt,y*v*moveDt))?Math.hypot(x,y):0;if(wasDodging)cloudDodgeSweep(u,oldX,oldY,u.x,u.y);if(u.walk&&!wasWalking)u.walkStart=clock;u.dodge=Math.max(0,u.dodge-dt);if(keys.has('KeyJ')||touchAttackHeld)attack('J')}}
+function tick(dt,kyleDt=dt){clock+=dt;if(roster?.[KYLE_INDEX]){roster[KYLE_INDEX].kyleClock+=kyleDt;syncKyleCharges(roster[KYLE_INDEX])}for(const e of enemies)recoverEnemyWeakness(e);updateKyleSkill(kyleDt);updateGiant();for(const member of roster)for(const k of ['cd','skillCd','seaStaffCd','bindCd','cloneCd','dodgeCd','shield'])member[k]=Math.max(0,member[k]-(isKyle(member)?kyleDt:dt));if(hero){const u=hero;if(heroMovementLocked(u)){u.walk=0;u.dodge=Math.max(0,u.dodge-dt)}else{let [x,y]=moveVector();if(u.dodge>0){x=u.dx;y=u.dy}else if(x||y)face(x,y);const v=u.dodge>0?types[u.i].dodgeSpeed:types[u.i].moveSpeed;const wasWalking=u.walk,wasDodging=u.dodge>0,oldX=u.x,oldY=u.y,moveDt=wasDodging?Math.min(dt,u.dodge):dt;u.walk=(giantActive(u)?moveGiant(u,x*v*moveDt):moveOnTerrain(u,x*v*moveDt,y*v*moveDt))?Math.hypot(x,y):0;if(wasDodging)cloudDodgeSweep(u,oldX,oldY,u.x,u.y);if(u.walk&&!wasWalking)u.walkStart=clock;u.dodge=Math.max(0,u.dodge-dt);if(keys.has('KeyJ')||touchAttackHeld)attack('J')}}
 if(!phase){fx=fx.filter(f=>(f.t-=dt)>0);return}
 spawnStageEnemies(dt);
 updateConcealmentReveals();
@@ -1577,7 +1582,7 @@ function drawWukongSprite(x,y,angle,u,scale){
  const facing=u?(name==='skill'?staffFor(u).facing:(u.spriteFacing??(u.dx<0?-1:1))):(Math.cos(angle)<0?-1:1);ctx.scale(scale*facing,scale);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,spriteFrame(a,elapsed)*size,0,size,size,-32,-32,64,64);ctx.restore();return true}
 
 function actor(i,x,y,angle,attack=0,walk=0,enemy=false,buff=false,scale=1,unit=null){
- if(!enemy&&kylePreview&&i===0&&drawKyleSprite(x,y,angle,unit,scale))return;
+ if(!enemy&&i===KYLE_INDEX&&drawKyleSprite(x,y,angle,unit,scale))return;
  if(!enemy&&i===5&&drawWukongSprite(x,y,angle,unit,scale))return;
  const color=enemy?['#c96670','#e5a65d','#a484c5','#ed5f77'][i]:types[i].color;
  const hair=enemy?'#53616c':hairColors[i],step=walk?Math.round(Math.sin(clock*15+i)*3):0;
@@ -1716,7 +1721,7 @@ function draw(){
  const list=enemies.filter(e=>!enemyConcealed(e)||eyeRevealed(e)).map(e=>{const [x,y]=pos(e);return {e,x,y}});if(giantActive(hero))drawGiant(hero);else if(hero)list.push({u:hero,x:hero.x,y:hero.y});for(const c of clones)list.push({u:c,x:c.x,y:c.y});list.sort((a,b)=>a.y-b.y);
  for(const {x,y,u,e} of list){
   if(u?.clone){drawClone(u)}
-  else if(u){const t=types[u.i];groundRing(x,y,PLAYER_RADIUS,'#81e5cd',.85);ctx.save();if(dodgeInvulnerable(u))ctx.globalAlpha=.55;actor(u.i,x,y,Math.atan2(u.dy,u.dx),Math.max(0,1-(clock-u.anim)/.25),u.walk,false,u.shield>0,1,u);ctx.restore();const hpY=kylePreview&&u.i===0?y-54:y-30;px(x-24,hpY,48,5,'#10151e');px(x-23,hpY+1,46*Math.max(0,u.hp/t.hp),3,'#70e5a1');if(hasWukongPassive(u,2)){px(x-24,y-36,48,5,'#10151e');px(x-23,y-35,46*clamp(u.diamondShield/t.hp,0,1),3,'#83dbf4')}}
+  else if(u){const t=types[u.i];groundRing(x,y,PLAYER_RADIUS,'#81e5cd',.85);ctx.save();if(dodgeInvulnerable(u))ctx.globalAlpha=.55;actor(u.i,x,y,Math.atan2(u.dy,u.dx),Math.max(0,1-(clock-u.anim)/.25),u.walk,false,u.shield>0,1,u);ctx.restore();const hpY=isKyle(u)?y-54:y-30;px(x-24,hpY,48,5,'#10151e');px(x-23,hpY+1,46*Math.max(0,u.hp/t.hp),3,'#70e5a1');if(hasWukongPassive(u,2)){px(x-24,y-36,48,5,'#10151e');px(x-23,y-35,46*clamp(u.diamondShield/t.hp,0,1),3,'#83dbf4')}}
   else if(e.k==='fish'){drawFishArt(e,x,y);drawBindRing(e,x,y,.8);drawPassiveEnemy(e,x,y);if(!enemyConcealed(e))drawEnemyRankHud(e,x,y)}
   else{const i=['normal','fast','heavy','boss'].indexOf(e.k==='wraith_beast'?'fast':e.k==='snake'||e.k==='bear'?'heavy':e.k),scale=i===3?1.1:.8,path=enemyPath(e),n=Math.min(path.length-2,Math.floor(e.p)),d=path[n+1],c=path[n];const [action,elapsed]=enemyArtPose(e);if(!drawEnemyArt(e.k,action,elapsed,x,y,enemyFacing(e)))actor(i,x,y,Math.atan2(d[1]-c[1],d[0]-c[0]),isBound(e)?(e.bindPoseAttack||0):isStunned(e)?0:e.blocked?Math.max(0,(e.cd-.8)*3):0,isBound(e)||isStunned(e)||e.blocked||enemyAttacking(e)?0:1,true,false,scale);drawBindRing(e,x,y,scale);drawPassiveEnemy(e,x,y);drawEnemyRankHud(e,x,y)}
  }
@@ -1760,14 +1765,14 @@ function syncMobileLayout(placing){
  $('mobileTopControls').hidden=true;
 }
 function skillIconState(u,key){
- if(kylePreview&&(!u||u.i===0)){
-  if(!['J','K','L','Shift'].includes(key))return {visible:false,label:'待定',ready:0,cd:0,locked:true,state:'未實裝',disabled:true};
+ if(isKyle(u)||kylePreview&&!u){
+  if(!['J','K','L','Shift'].includes(key)){const s=kyleBorrowedSkill(u,key),cd=s?Math.max(0,u[s.field]||0):0,blocked=!s||!phase||paused||ended||tacticalOpen||u.retired||u.dodge>0||!kyleArt.ready||!!kyleCast||staffActive(u)||!!staffCast;return {visible:!!s,label:s?.name||'未裝配',ready:s?clamp(1-cd/moreCooldown(s.base,moreCount(u)),0,1):0,cd,locked:blocked&&cd<=0,state:cd>0?cd.toFixed(1)+'s':blocked?'禁用':'就緒',disabled:blocked||cd>1e-9}}
   const charges=u?syncKyleCharges(u):0,max=u?kyleChargeMax(u):1,recharge=u?kyleChargeCooldown(u):0,recurring=hasKylePassive(u,4);
   const cd=Math.max(0,key==='K'?(charges>0?0:recharge):key==='Shift'?(u?.dodgeCd||0):key==='L'?kyleUltimateCooldown(u):(u?.cd||0));
   const dodging=!!u&&clock-(u.dodgeAnim??-100)<6/KYLE_DODGE_FPS;
   const spent=key==='L'&&!!u&&kyleUltimateSpent(u);
-  const blocked=!u||!phase||paused||ended||tacticalOpen||u.retired||!kyleArt.ready||!!kyleCast||dodging||spent;
-  const total=key==='K'?KYLE_SKILL_COOLDOWN:key==='L'&&recurring?KYLE_ULTIMATE_COOLDOWN:key==='Shift'?1.2:types[0].rate;
+  const blocked=!u||!phase||paused||ended||tacticalOpen||u.retired||!kyleArt.ready||!!kyleCast||staffActive(u)||dodging||spent;
+  const total=key==='K'?kyleChargePeriod(u):key==='L'&&recurring?KYLE_ULTIMATE_COOLDOWN:key==='Shift'?1.2:types[KYLE_INDEX].rate;
   const state=kyleCast?'施放中':spent?'已使用':dodging?'閃避中':blocked?'禁用':key==='L'&&hasKylePassive(u,4)&&kyleFreeUltimate(u)?'首次免CD':key==='K'&&max>1?charges+'/'+max+(recharge>0?' · '+recharge.toFixed(1)+'s':''):cd>0?cd.toFixed(1)+'s':'就緒';
   return {visible:true,label:key==='L'?kyleUltimateName(u):key==='K'?'拔刀術':key==='Shift'?'閃避':'普通攻擊',ready:spent?0:clamp(1-cd/total,0,1),cd,locked:blocked&&cd<=0,state,disabled:blocked||cd>1e-9};
  }
@@ -1786,9 +1791,10 @@ function updateSkillIcons(){
  const icons=[['touchAttack','J','⚔'],['touchDodge','Shift','➶'],['touchSkill','K','✦'],['touchUltimate','L','◆'],['touchSeaStaff','U','⇣'],['touchBind','I','◎'],['touchClone','O','✣']];
  for(const [id,key,glyph] of icons){
   const b=$(id),s=skillIconState(hero,key);
-  b.hidden=!s.visible;b.disabled=s.disabled;b.dataset.icon=glyph;if(kylePreview&&hero?.i===0&&['J','K','L','Shift'].includes(key))b.dataset.kyleIcon=key==='L'&&hasKylePassive(hero,2)?'L6':key;else delete b.dataset.kyleIcon;if(!kylePreview&&hero?.i===5)b.dataset.wukongIcon=key;else delete b.dataset.wukongIcon;b.dataset.key=key==='Shift'?'⇧':key;b.dataset.state=s.state;b.dataset.locked=String(s.locked);
+  b.hidden=!s.visible;b.disabled=s.disabled;b.dataset.icon=glyph;if(isKyle(hero)&&['J','K','L','Shift'].includes(key))b.dataset.kyleIcon=key==='L'&&hasKylePassive(hero,2)?'L6':key;else delete b.dataset.kyleIcon;if(!kylePreview&&hero?.i===5)b.dataset.wukongIcon=key;else delete b.dataset.wukongIcon;b.dataset.key=key==='Shift'?'⇧':key;b.dataset.state=s.state;b.dataset.locked=String(s.locked);
   b.style.setProperty('--ready',(s.ready*100).toFixed(2)+'%');b.style.setProperty('--gray',String(s.locked?1:1-s.ready));b.style.setProperty('--icon-opacity',String(s.locked?.48:.45+.55*s.ready));
   b.title=key+' · '+s.label+' · '+s.state;b.setAttribute('aria-label',b.title);
+  if(isKyle(hero)&&['U','I','O'].includes(key)){const side=$(({U:'seaStaffButton',I:'bindButton',O:'cloneButton'})[key]);side.hidden=!s.visible;side.disabled=s.disabled;side.textContent=key+' · '+s.label+'　'+s.state;const label=b.querySelector('span');if(label)label.textContent=s.label;const small=b.querySelector('small');if(small)small.textContent=s.state}else if(hero?.i===5&&['U','I','O'].includes(key)){const label=b.querySelector('span');if(label)label.textContent=({U:'定海一棒',I:'定身術',O:'身外化身'})[key]}
  }
 }
 function refreshMobileLayout(){if(typeof phase!=='undefined'){ui();fitBattle()}}
