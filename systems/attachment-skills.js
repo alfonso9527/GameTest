@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const W='sun_wukong_great_sage',K='kyle';
-const extra=Object.freeze({[W]:Object.freeze(['U','I','P1','P2','P3','P4']),[K]:Object.freeze(['L'])});
+const extra=Object.freeze({[W]:Object.freeze(['U','I','O','L','P1','P2','P3','P4']),[K]:Object.freeze(['L'])});
 function options(id){return root.BDCharacters.skillSlots(id).filter(s=>s.key!=='J').map(s=>({...s,supported:!!root.BDCharacters.get(id)&&(s.key==='K'||!!extra[id]?.includes(s.key))}))}
 function supported(id,key){return options(id).some(s=>s.key===key&&s.supported)}
 function selected(slot){if(!slot)return null;const key=Object.hasOwn(slot,'skillKey')?slot.skillKey:slot.useSkill===true?'K':null;return typeof key==='string'&&supported(slot.id,key)?key:null}
