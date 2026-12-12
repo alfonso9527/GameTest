@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>邊境防線｜指揮中心</title><link rel="stylesheet" href="portal.css?v=0.84"><script>
 /* 共用版本檢查：保留其他查詢參數、分頁及玩家存檔。 */
 (function(){
- const page="lobby",current="1.13";
+ const page="lobby",current="1.14";
  let pending=null,redirecting=false;
  function valid(v){return typeof v==='string'&&/^\d{1,4}\.\d{1,4}(?:\.\d{1,4})?$/.test(v)}
  function compare(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return Math.sign(d)}return 0}
@@ -530,6 +530,12 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 .recruitBatchItem small{font-size:11px;line-height:1.2;color:#dcebf3;overflow-wrap:anywhere}
 .recruitBatchItem .newCharacter{color:#83dfcc}
 @media(max-width:600px){.recruitBatchGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.recruitBatchItem small{font-size:10px}.identity .goldWallet{padding:3px 5px}}
+/* 金幣商店：既有商城的共用卡片及區域捲動。 */
+.goldShopGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.goldItemSymbol{display:grid;place-items:center;width:48px;height:48px;border:1px solid #d3b46c;background:#302a20;border-radius:6px;color:#f0cb78;font-size:24px;font-weight:bold}
+.goldItemSymbol.breakthrough_material{border-color:#7bb5a9;background:#19342e;color:#a0e2d2}
+.goldShopQty{width:100%;min-width:0;flex:1;text-align:center;padding:3px 2px;font-size:12px}
+@media(max-width:600px){.goldItemSymbol{width:36px;height:36px;font-size:19px}.shopMainTabs button{padding:4px;min-width:0}.recruitRemaining{white-space:normal}}
 </style></head>
 <body><header><div><small class="eyebrow">BORDER DEFENSE / COMMAND NETWORK</small><h1>邊境防線</h1></div><div id="identity" class="identity" hidden><span>指揮官 <strong id="headerName"></strong></span><span class="goldWallet" aria-label="帳號共用金幣">金幣 <strong id="headerGold">—</strong></span><button id="resetAdmProgress" type="button" hidden>重置培養</button><button id="stageEditor" type="button" hidden>關卡編輯器</button><button id="logout" type="button">登出</button></div></header>
 <main>
@@ -538,7 +544,7 @@ body.cultivationOpen .cultivationContent{display:flex;flex-direction:column;min-
 <p id="msg" class="statusLine" role="status" aria-live="polite"></p><p class="notice">本機測試帳號：資料僅存在目前瀏覽器，沒有伺服器身分驗證或跨裝置同步。請使用專用測試密碼，不要使用任何真實帳號的密碼。清除網站資料會刪除本機帳號。</p></section>
 <section id="lobby" class="lobbyShell" hidden><div class="welcome"><div><small class="eyebrow">COMMAND LOBBY</small><h2>指揮中心</h2><div class="accountId" id="accountId"></div></div><span class="muted">本機測試模式</span></div>
 <article class="command"><div><small class="eyebrow">MAIN OPERATION / TD-01</small><h2>邊境防線作戰</h2><p>即時戰術動作塔防 · 選擇關卡</p><a href="stage-select.html?v=26" class="btn primary">選擇關卡</a></div></article>
-<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V1.13</p></section>
+<div id="menuGrid" class="menuGrid"></div><p class="footerNote">COMMAND CENTER · V1.14</p></section>
 <section id="module" hidden><div class="moduleHeader"><div><small id="moduleCode" class="eyebrow"></small><h2 id="moduleTitle"></h2></div><button type="button" id="back">返回大廳</button></div><p id="moduleDescription" class="muted"></p><div id="trainingTabs" hidden role="group" aria-label="養成分頁"><button id="trainingCharacters" type="button">角色養成</button><button id="trainingCodex" type="button">敵人圖鑑</button><button id="trainingKyle" type="button" hidden>凱爾培養試玩</button></div><div id="enemyCodex" hidden></div><div id="trainingCollection" hidden><div class="collectionHead"><h3>已持有角色</h3><span id="collectionCount" class="collectionCount"></span></div><div id="collectionGrid" class="collectionGrid" tabindex="0" role="region" aria-label="角色列表，可上下捲動"></div><p id="collectionEmpty" class="collectionEmpty" hidden>尚未持有角色。</p><p class="collectionNote">點擊角色卡片進入個人培養畫面；上下捲動查看更多角色。</p></div><div id="cultivation" hidden><div class="cultivationLayout"><nav class="cultivationNav" id="cultivationNav" aria-label="角色培養功能"></nav><div class="cultivationProfile" id="cultivationProfile"><img id="cultivationPortrait" alt=""><div class="characterInfo"><small id="cultivationId"></small><h3 id="cultivationName"></h3><p id="cultivationRole"></p><p id="cultivationLevel" style="margin-top:10px;color:#dcebf3"></p></div></div><div class="cultivationContent"><div id="cultivationFitViewport"><div id="cultivationFitInner"><small class="eyebrow" id="cultivationCode"></small><h3 id="cultivationTitle"></h3><div id="cultivationPanel"></div><div id="cultivationPlaceholder" class="placeholder"><small>培養系統 / CULTIVATION</small><p id="cultivationDetail"></p><p class="muted">功能規則尚未設定。</p></div><p id="cultivationMessage" class="statusLine" role="status" aria-live="polite"></p></div></div></div></div></div><div id="shopPanel" hidden></div><div id="recruitPanel" hidden></div><div id="squadPanel" hidden></div><div id="traitWorkshop" hidden></div><div id="modulePlaceholder" class="placeholder"><small class="eyebrow">SYSTEM UNDER DEVELOPMENT</small><h3>功能尚未開放</h3><p id="moduleDetail"></p><button type="button" id="moduleBack">返回指揮中心</button></div></section>
 </main><div id="routeCurtain" aria-hidden="true"><div class="scan"></div><div class="routeLabel" id="routeLabel">COMMAND CENTER</div></div>
 <script src="stage-data.js?v=15"></script><script src="enemy-codex.js?v=2"></script><script src="cultivation-stats.js?v=4"></script><script>
@@ -698,26 +704,34 @@ function applyRecruitTest(p,owned,random=Math.random,catalog=CHARACTER_CATALOG){
  return {rarity,id,duplicate,owned:duplicate?[...owned]:[...owned,id]};
 }
 const RECRUIT_GOLD_COST=100; // 暫定測試價格，與特質商店共用遊戲金幣。
-function applyRecruitGold(p,owned,traits,count,random=Math.random,catalog=CHARACTER_CATALOG){
+function recruitTickets(raw){
+ const n=raw?.recruitTickets??0;
+ if(!Number.isSafeInteger(n)||n<0)throw Error('抽卡券資料格式錯誤');
+ return n;
+}
+function recruitPayment(traits,count){
  if(count!==1&&count!==10)throw Error('僅支援單抽或十連抽');
- const cost=count*RECRUIT_GOLD_COST,gold=traitShopGold(traits);
- if(gold<cost)throw Error('金幣不足');
+ const tickets=Math.min(count,recruitTickets(traits)),cost=(count-tickets)*RECRUIT_GOLD_COST,gold=traitShopGold(traits);
+ return {tickets,cost,ready:gold>=cost};
+}
+function recruitPaymentLabel(q){return [q.tickets?q.tickets.toLocaleString('zh-TW')+' 張券':'',q.cost?q.cost.toLocaleString('zh-TW')+' 金幣':''].filter(Boolean).join(' + ')}
+function applyRecruitGold(p,owned,traits,count,random=Math.random,catalog=CHARACTER_CATALOG){
+ const {tickets,cost,ready}=recruitPayment(traits,count),gold=traitShopGold(traits);
+ if(!ready)throw Error('抽卡券及金幣不足');
  const results=[];let nextOwned=[...owned];
  for(let i=0;i<count;i++){const reward=applyRecruitTest(p,nextOwned,random,catalog);nextOwned=reward.owned;results.push(reward)}
- traits.gold=gold-cost;
- return {results,owned:nextOwned,cost,gold:traits.gold};
+ traits.gold=gold-cost;traits.recruitTickets=recruitTickets(traits)-tickets;
+ return {results,owned:nextOwned,cost,tickets,gold:traits.gold};
 }
-function claimRecruitGold(user,count){
+function claimRecruitGold(user,count,expected=null){
  if(count!==1&&count!==10)throw Error('僅支援單抽或十連抽');
  // 必須讀永久存檔，不從特質試玩預覽取金幣。
  const traits=readTraits(user);
- if(traitShopGold(traits)<count*RECRUIT_GOLD_COST)throw Error('金幣不足');
+ const quote=recruitPayment(traits,count);if(!quote.ready)throw Error('抽卡券及金幣不足');
+ if(expected&&(expected.tickets!==quote.tickets||expected.cost!==quote.cost))throw Error('資源已變更，請重新確認費用');
  const owned=ownedCharacters(user),p=loadProgress(user),result=applyRecruitGold(p,owned,traits,count);
  const entries=[[COLLECTION_PREFIX+user.id,JSON.stringify(result.owned)],[PROGRESS_PREFIX+user.id,JSON.stringify(p)],[TRAIT_STORE+user.id,JSON.stringify(traits)]];
- const before=entries.map(([key])=>localStorage.getItem(key)),written=[];
- // 全批先計算，再同步寫入；一般寫入失敗回復已寫入的欄位。
- try{for(let i=0;i<entries.length;i++){localStorage.setItem(...entries[i]);written.push(i)}}
- catch(err){for(const i of written.reverse()){const key=entries[i][0];if(before[i]===null)localStorage.removeItem(key);else localStorage.setItem(key,before[i])}throw err}
+ commitResourceEntries(entries);
  traitPreviews.delete(user.id);
  return result;
 }
@@ -725,9 +739,9 @@ function claimRecruitGold(user,count){
 function renderRecruit(user,results=[],status=''){
  const root=$('recruitPanel');root.replaceChildren();
  const E=(tag,cls='',label='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=label;return el};
- let gold;try{loadProgress(user);gold=traitShopGold(readTraits(user))}catch(e){root.append(E('p','recruitStatus','招募資料讀取失敗：'+e.message));return}
+ let gold,traits,tickets;try{loadProgress(user);traits=readTraits(user);gold=traitShopGold(traits);tickets=recruitTickets(traits)}catch(e){root.append(E('p','recruitStatus','招募資料讀取失敗：'+e.message));return}
  const catalog=Object.fromEntries(CHARACTER_CATALOG.map(c=>[c.id,c]));
- const header=E('div','recruitHeader'),heading=E('div');heading.append(E('h3','','角色招募 · 測試卡池'),E('p','recruitHint','僅使用免費遊戲金幣，不涉及現金。未實裝階級的基礎機率向下合併；每次皆發放角色。'));header.append(heading,E('span','recruitRemaining','持有金幣 '+gold.toLocaleString('zh-TW')));root.append(header);
+ const header=E('div','recruitHeader'),heading=E('div');heading.append(E('h3','','角色招募 · 測試卡池'),E('p','recruitHint','優先使用抽卡券，不足的張數以免費遊戲金幣支付；不涉及現金。原卡池機率維持不變。'));header.append(heading,E('span','recruitRemaining','金幣 '+gold.toLocaleString('zh-TW')+' ｜ 抽卡券 '+tickets.toLocaleString('zh-TW')));root.append(header);
  const main=E('div','recruitMain'),display=E('div','recruitResult');
  if(results.length===10){
   display.classList.add('recruitBatch');const grid=E('div','recruitBatchGrid');
@@ -746,10 +760,11 @@ function renderRecruit(user,results=[],status=''){
   for(const c of chars){const item=E('div','recruitPoolItem'),art=createRarityArt(c,'','recruit-pool');if(art)item.append(art);item.append(E('span','',c.name));grid.append(item)}
   if(chars.length)pool.append(grid);
  }main.append(display,pool);root.append(main);
- const actions=E('div','recruitActions'),draw=E('button','primary','單抽 · '+RECRUIT_GOLD_COST+' 金幣'),ten=E('button','primary','十連抽 · '+(10*RECRUIT_GOLD_COST).toLocaleString('zh-TW')+' 金幣'),back=E('button','','查看角色收藏');
- draw.type=ten.type=back.type='button';draw.disabled=gold<RECRUIT_GOLD_COST;ten.disabled=gold<10*RECRUIT_GOLD_COST;
- let busy=false;const submit=count=>{if(busy||currentUser()?.id!==user.id||route().page?.id!=='recruit')return;busy=true;draw.disabled=ten.disabled=true;try{const result=claimRecruitGold(user,count);refreshHeaderGold(user);renderRecruit(user,result.results,'已保存 '+count+' 張角色卡，金幣 −'+result.cost.toLocaleString('zh-TW'))}catch(e){refreshHeaderGold(user);renderRecruit(user,[],'取得失敗：'+e.message)}};
- draw.onclick=()=>submit(1);ten.onclick=()=>submit(10);back.onclick=()=>go('training');const note=E('p','recruitStatus',status||(gold<RECRUIT_GOLD_COST?'金幣不足。':'每次費用固定，十連不另設保底。'));note.setAttribute('role','status');actions.append(draw,ten,back,note);root.append(actions);
+ const one=recruitPayment(traits,1),batch=recruitPayment(traits,10);
+ const actions=E('div','recruitActions'),draw=E('button','primary','單抽 · '+recruitPaymentLabel(one)),ten=E('button','primary','十連抽 · '+recruitPaymentLabel(batch)),back=E('button','','查看角色收藏');
+ draw.type=ten.type=back.type='button';draw.disabled=!one.ready;ten.disabled=!batch.ready;
+ let busy=false;const submit=(count,quote)=>{if(busy||currentUser()?.id!==user.id||route().page?.id!=='recruit')return;busy=true;draw.disabled=ten.disabled=true;try{const result=claimRecruitGold(user,count,quote);refreshHeaderGold(user);renderRecruit(user,result.results,'已保存 '+count+' 張角色卡，消耗 '+recruitPaymentLabel(result))}catch(e){refreshHeaderGold(user);renderRecruit(user,[],'取得失敗：'+e.message)}};
+ draw.onclick=()=>submit(1,one);ten.onclick=()=>submit(10,batch);back.onclick=()=>go('training');const note=E('p','recruitStatus',status||(!one.ready?'抽卡券及金幣不足。':'抽卡券優先，費用如按鈕所示，十連無額外保底。'));note.setAttribute('role','status');actions.append(draw,ten,back,note);root.append(actions);
 }
 
 
@@ -809,11 +824,71 @@ function commitTraitShopTrade(user,id,qty){
  if(result.ok){localStorage.setItem(TRAIT_STORE+user.id,JSON.stringify(data));traitPreviews.delete(user.id);refreshHeaderGold(user)}
  return result;
 }
+// 共用資源同步寫入：先計算全部數值，遇一般寫入錯誤回復已成功寫入的欄位。
+function commitResourceEntries(entries){
+ const before=entries.map(([key])=>localStorage.getItem(key)),written=[];
+ try{for(let i=0;i<entries.length;i++){localStorage.setItem(...entries[i]);written.push(i)}}
+ catch(err){for(const i of written.reverse()){const key=entries[i][0];if(before[i]===null)localStorage.removeItem(key);else localStorage.setItem(key,before[i])}throw err}
+}
+const GOLD_SHOP_ITEMS=Object.freeze({
+ recruit_ticket:Object.freeze({name:'抽卡券',unit:'張',price:RECRUIT_GOLD_COST,icon:'券',description:'每張可支付一次角色招募，單抽及十連皆適用。'}),
+ breakthrough_material:Object.freeze({name:'突破材料',unit:'份',price:50,icon:'材',description:'帳號共用材料，用於角色突破。'})
+});
+function goldShopStock(p,t,id){
+ if(id==='recruit_ticket')return recruitTickets(t);
+ if(id==='breakthrough_material'){if(!Number.isSafeInteger(p.materials)||p.materials<0)throw Error('突破材料資料格式錯誤');return p.materials}
+ throw Error('未知商品');
+}
+function goldShopMax(p,t,id){
+ if(!Object.hasOwn(GOLD_SHOP_ITEMS,id))return 0;
+ return Math.min(Math.floor(traitShopGold(t)/GOLD_SHOP_ITEMS[id].price),Number.MAX_SAFE_INTEGER-goldShopStock(p,t,id));
+}
+function applyGoldShopTrade(p,t,id,qty){
+ if(!Object.hasOwn(GOLD_SHOP_ITEMS,id))return {ok:false,error:'未知商品'};
+ if(!Number.isSafeInteger(qty)||qty<1)return {ok:false,error:'數量不合法'};
+ const def=GOLD_SHOP_ITEMS[id],stock=goldShopStock(p,t,id),gold=traitShopGold(t),cost=qty*def.price;
+ if(!Number.isSafeInteger(cost)||cost>gold)return {ok:false,error:'金幣不足'};
+ if(qty>Number.MAX_SAFE_INTEGER-stock)return {ok:false,error:'庫存已達上限'};
+ if(id==='recruit_ticket')t.recruitTickets=stock+qty;else p.materials=stock+qty;
+ t.gold=gold-cost;
+ return {ok:true,id,qty,cost,gold:t.gold,stock:stock+qty};
+}
+function commitGoldShopTrade(user,id,qty){
+ const p=loadProgress(user),t=readTraits(user),r=applyGoldShopTrade(p,t,id,qty);
+ if(r.ok){
+  const entries=[[TRAIT_STORE+user.id,JSON.stringify(t)]];
+  if(id==='breakthrough_material')entries.unshift([PROGRESS_PREFIX+user.id,JSON.stringify(p)]);
+  commitResourceEntries(entries);traitPreviews.delete(user.id);refreshHeaderGold(user);
+ }
+ return r;
+}
+function renderGoldShop(user,notice=''){
+ const root=$('shopPanel'),scroll=root.querySelector('.shopInventory')?.scrollTop||0;root.replaceChildren();root.append(shopMainTabs(user,'gold'));
+ const E=(tag,cls='',label='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=label;return el};
+ let p,t,gold;try{p=loadProgress(user);t=readTraits(user);gold=traitShopGold(t)}catch(e){root.append(E('p','shopStatus','金幣商店讀取失敗：'+e.message));return}
+ const top=E('div','shopTop'),heading=E('div');heading.append(E('h3','','金幣商店'),E('p','','購買帳號共用招募及培養道具。'));
+ const wallet=E('div','shopBalance shopGold');wallet.append(E('span','','持有金幣'),E('strong','',gold.toLocaleString('zh-TW')));top.append(heading,wallet);root.append(top,E('p','shopHint','價格暫定，僅使用遊戲內免費取得的金幣。'));
+ const inventory=E('div','shopInventory'),grid=E('div','shopGrid goldShopGrid');
+ for(const [id,def] of Object.entries(GOLD_SHOP_ITEMS)){
+  const stock=goldShopStock(p,t,id),max=goldShopMax(p,t,id);let qty=max?1:0;
+  const item=E('div','shopItem shopTraitItem'),icon=E('div','shopTraitIcon'),symbol=E('span','goldItemSymbol '+id,def.icon);symbol.setAttribute('aria-hidden','true');icon.append(symbol);
+  const info=E('div','shopItemInfo');info.append(E('strong','',def.name),E('small','','持有 '+stock.toLocaleString('zh-TW')+' '+def.unit),E('p','shopTraitEffect',def.description),E('div','shopPrice shopGold','單價 '+def.price+' 金幣'));
+  const row=E('div','shopQuantity'),minus=E('button','','−'),num=E('input','goldShopQty'),plus=E('button','','+'),all=E('button','','最大'),total=E('div','shopPrice shopGold'),buy=E('button','shopTrade primary');
+  minus.type=plus.type=all.type=buy.type='button';num.type='number';num.min=max?'1':'0';num.max=String(max);num.step='1';num.setAttribute('aria-label',def.name+' 購買數量');minus.setAttribute('aria-label',def.name+' 減少數量');plus.setAttribute('aria-label',def.name+' 增加數量');
+  const refresh=()=>{num.value=String(qty);num.disabled=!max;minus.disabled=qty<=1;plus.disabled=qty>=max;all.disabled=!max||qty===max;total.textContent='合計 '+(qty*def.price).toLocaleString('zh-TW')+' 金幣';buy.disabled=!qty;buy.textContent=qty?'購買 '+qty.toLocaleString('zh-TW')+' '+def.unit:'無法購買'};
+  num.onchange=()=>{const v=Number(num.value);qty=max?Math.max(1,Math.min(max,Number.isFinite(v)?Math.floor(v):1)):0;refresh()};minus.onclick=()=>{qty=Math.max(1,qty-1);refresh()};plus.onclick=()=>{qty=Math.min(max,qty+1);refresh()};all.onclick=()=>{qty=max;refresh()};
+  buy.onclick=()=>{if(currentUser()?.id!==user.id||route().page?.id!=='shop'||qty<1||!buy.isConnected)return;buy.disabled=true;try{const r=commitGoldShopTrade(user,id,qty);renderGoldShop(user,r.ok?'已購買 '+def.name+' × '+r.qty.toLocaleString('zh-TW')+'，消耗 '+r.cost.toLocaleString('zh-TW')+' 金幣':r.error)}catch(e){renderGoldShop(user,'購買失敗：'+e.message)}};
+  row.append(minus,num,plus,all);info.append(row,total,buy);item.append(icon,info);grid.append(item);refresh();
+ }
+ inventory.append(grid);root.append(inventory);inventory.scrollTop=scroll;
+ const footer=E('div','shopFooter'),status=E('p','shopStatus',notice||'購買後立即入庫並自動儲存。');status.setAttribute('role','status');footer.append(status,E('p','shopHint','抽卡券可在招募時使用；突破材料可在正式角色養成頁使用。'));root.append(footer);
+}
+
 function shopMainTabs(user,active){
  const nav=document.createElement('nav');nav.className='shopMainTabs';nav.setAttribute('aria-label','商店分類');
- for(const [key,label] of [['characters','角色碎片商店'],['traits','特質商店']]){
+ for(const [key,label] of [['gold','金幣商店'],['characters','角色碎片商店'],['traits','特質商店']]){
   const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(active===key));
-  b.onclick=()=>{if(currentUser()?.id!==user.id||route().page?.id!=='shop')return;if(key===active)return;if(key==='traits')renderTraitShop(user);else renderShop(user)};
+  b.onclick=()=>{if(currentUser()?.id!==user.id||route().page?.id!=='shop')return;if(key===active)return;if(key==='gold')renderGoldShop(user);else if(key==='traits')renderTraitShop(user);else renderShop(user)};
   nav.append(b);
  }return nav;
 }
@@ -1240,7 +1315,7 @@ function traitInt(v,min,max,fallback=min){return Number.isInteger(v)?Math.max(mi
 function normalizeTraits(raw){const inventory={},materials=traitInt(raw?.materials,0,Number.MAX_SAFE_INTEGER),loadouts={};
  for(const id of Object.keys(TRAIT_DEFS)){const entry=raw?.inventory?.[id]??(id==='do_more'?raw:{});inventory[id]={copies:traitInt(entry?.copies,0,10),level:traitInt(entry?.level,1,10)}}
  for(const id of CHARACTER_CATALOG.map(c=>c.id)){const used={},a=raw?.loadouts?.[id];loadouts[id]=Array.from({length:10},(_,i)=>{const v=Array.isArray(a)?a[i]:null;if(!Object.hasOwn(TRAIT_DEFS,v)|| (used[v]||0)>=inventory[v].copies)return null;used[v]=(used[v]||0)+1;return v})}
- return {inventory,materials,loadouts,gold:traitShopGold(raw),...(raw?.admWukongGrantV1===true?{admWukongGrantV1:true}:{})};
+ return {inventory,materials,loadouts,gold:traitShopGold(raw),recruitTickets:recruitTickets(raw),...(raw?.admWukongGrantV1===true?{admWukongGrantV1:true}:{})};
 }
 function readTraits(user){return normalizeTraits(JSON.parse(localStorage.getItem(TRAIT_STORE+user.id)||'{}'))}
 function refreshHeaderGold(user){try{$('headerGold').textContent=user?traitShopGold(readTraits(user)).toLocaleString('zh-TW'):'—'}catch{$('headerGold').textContent='—'}}
@@ -1460,11 +1535,11 @@ function renderCultivationPanel(character,tab,message=''){
 
 function showCultivation(character,tab){renderCultivationPanel(character,tab);$('cultivationProfile').style.setProperty('--character-color',character.color);$('cultivationPortrait').src=character.fullPortrait||character.portrait;$('cultivationPortrait').alt=character.name;$('cultivationId').textContent=character.id.toUpperCase();$('cultivationName').textContent=character.name;$('cultivationRole').textContent=character.role;$('cultivationCode').textContent=tab.code;$('cultivationTitle').textContent=tab.name;$('cultivationDetail').textContent=tab.detail;$('cultivationNav').replaceChildren(...CULTIVATION_TABS.map(t=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(t.id===tab.id));const label=document.createElement('strong');label.textContent=t.name;const code=document.createElement('small');code.textContent=t.code;b.append(label,code);b.onclick=()=>go('training/'+character.id+'/'+t.id);return b}))}
 const sections=[
- {id:'recruit',code:'01 / RECRUIT',name:'抽卡',desc:'角色招募中心',detail:'使用遊戲金幣單抽或十連，取得角色或重複角色的附加素材。'},
+ {id:'recruit',code:'01 / RECRUIT',name:'抽卡',desc:'角色招募中心',detail:'使用抽卡券及遊戲金幣招募，取得角色或重複角色的附加素材。'},
  {id:'squad',code:'02 / SQUAD',name:'編隊',desc:'管理出戰角色',detail:'拖曳已持有角色至六個編隊位置。'},
  {id:'training',code:'03 / TRAINING',name:'養成',desc:'查看個人已持有角色',detail:'角色收藏'},
  {id:'traits',code:'04 / TRAITS',name:'特質',desc:'特質收集與強化',detail:'帳號共用特質養成中心。'},
- {id:'shop',code:'05 / SHOP',name:'商店',desc:'遊戲內資源與道具',detail:'角色碎片商店與金幣特質商店。'},
+ {id:'shop',code:'05 / SHOP',name:'商店',desc:'遊戲內資源與道具',detail:'金幣商店、角色碎片商店及特質商店。'},
  {id:'events',code:'06 / EVENTS',name:'活動',desc:'活動任務與公告',detail:'預留活動列表、任務與公告。'}
 ];
 function loadAccounts(){const raw=localStorage.getItem(ACCOUNTS);if(!raw)return [];const data=JSON.parse(raw);if(!Array.isArray(data))throw Error('本機帳號資料格式錯誤');return data}
@@ -1504,7 +1579,7 @@ function renderEnemyCodex(user){
  }root.append(grid,E('p','codexNote','帳號共用・同種類不同階級只算一種。作戰結算時記錄擊敗數（勝負皆可），編輯器直接試玩不計。加成下次作戰生效。門檻與數值為暫定測試設定。'));
 }
 function route(){const user=currentUser(),[pageId,characterId,tabId,subpageId]=location.hash.slice(1).split('/');const page=user?sections.find(x=>x.id===pageId):null;const codex=page?.id==='training'&&characterId==='codex',character=page?.id==='training'&&!codex?selectedCharacter(user,characterId):null;const base=character?(CULTIVATION_TABS.find(t=>t.id===tabId)||CULTIVATION_TABS[0]):null;const tab=base?.id==='trait'?{...base,subpage:subpageId==='switch'?'switch':'loadout'}:base;return {user,page,character,tab,codex,key:user?user.id+':'+(page?.id||'lobby')+(codex?'/codex':character?'/'+character.id+'/'+tab.id+(tab.subpage==='switch'?'/switch':''):''):'login'}}
-function renderNow(state,animate=false){const {user,page,character,tab,key,codex}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('stageEditor').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('trainingTabs').hidden=true;$('trainingKyle').hidden=!canPreviewKyle(user);$('enemyCodex').hidden=true;$('cultivation').hidden=true;$('traitWorkshop').hidden=true;$('squadPanel').hidden=true;$('recruitPanel').hidden=true;$('shopPanel').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){try{grantAdmWukongTestItems(user)}catch(err){console.warn('ADM 測試物資發放失敗',err)}$('headerName').textContent=user.name;refreshHeaderGold(user);$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V1.13':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training||page.id==='traits'||page.id==='squad'||page.id==='recruit'||page.id==='shop';$('shopPanel').hidden=page.id!=='shop';$('recruitPanel').hidden=page.id!=='recruit';$('squadPanel').hidden=page.id!=='squad';$('traitWorkshop').hidden=page.id!=='traits';$('trainingTabs').hidden=!training||!!character;$('trainingCharacters').setAttribute('aria-pressed',String(!codex));$('trainingCodex').setAttribute('aria-pressed',String(!!codex));$('enemyCodex').hidden=!codex;$('trainingCollection').hidden=!training||!!character||!!codex;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(codex)renderEnemyCodex(user);else if(training)showCollection(user);else if(page.id==='traits')renderTraitWorkshop(user);else if(page.id==='squad')renderSquad(user);else if(page.id==='recruit')renderRecruit(user);else if(page.id==='shop')renderShop(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
+function renderNow(state,animate=false){const {user,page,character,tab,key,codex}=state;$('auth').hidden=!!user;$('identity').hidden=!user;$('resetAdmProgress').hidden=!isAdmTestAccount(user);$('stageEditor').hidden=!isAdmTestAccount(user);$('lobby').hidden=true;$('module').hidden=true;$('trainingCollection').hidden=true;$('trainingTabs').hidden=true;$('trainingKyle').hidden=!canPreviewKyle(user);$('enemyCodex').hidden=true;$('cultivation').hidden=true;$('traitWorkshop').hidden=true;$('squadPanel').hidden=true;$('recruitPanel').hidden=true;$('shopPanel').hidden=true;$('collectionGrid').replaceChildren();let target=$('auth');if(user){try{grantAdmWukongTestItems(user)}catch(err){console.warn('ADM 測試物資發放失敗',err)}$('headerName').textContent=user.name;refreshHeaderGold(user);$('accountId').textContent='玩家帳號：'+user.name;if(page){target=$('module');$('moduleCode').textContent=character?'03 / CULTIVATION · V1.14':page.code;$('moduleTitle').textContent=character?character.name+'｜培養':page.name;$('moduleDescription').textContent=character?'角色個人培養畫面':page.desc;$('moduleDetail').textContent=page.detail;$('back').textContent=character?'返回角色列表':'返回大廳';const training=page.id==='training';$('modulePlaceholder').hidden=training||page.id==='traits'||page.id==='squad'||page.id==='recruit'||page.id==='shop';$('shopPanel').hidden=page.id!=='shop';$('recruitPanel').hidden=page.id!=='recruit';$('squadPanel').hidden=page.id!=='squad';$('traitWorkshop').hidden=page.id!=='traits';$('trainingTabs').hidden=!training||!!character;$('trainingCharacters').setAttribute('aria-pressed',String(!codex));$('trainingCodex').setAttribute('aria-pressed',String(!!codex));$('enemyCodex').hidden=!codex;$('trainingCollection').hidden=!training||!!character||!!codex;$('cultivation').hidden=!character;if(character)showCultivation(character,tab);else if(codex)renderEnemyCodex(user);else if(training)showCollection(user);else if(page.id==='traits')renderTraitWorkshop(user);else if(page.id==='squad')renderSquad(user);else if(page.id==='recruit')renderRecruit(user);else if(page.id==='shop')renderGoldShop(user)}else target=$('lobby');target.hidden=false}document.body.classList.toggle('signedIn',!!user);document.body.classList.toggle('cultivationOpen',!!character);document.documentElement.classList.toggle('cultivationOpen',!!character);queueCultivationFit();shownRoute=key;if(animate){target.classList.remove('routeEnter');void target.offsetWidth;target.classList.add('routeEnter')}}
 function clearTransition(){clearTimeout(routeTimer);clearTimeout(curtainTimer);pendingRoute=null;const c=$('routeCurtain');c.style.transition='none';c.classList.remove('cover','exit');void c.offsetWidth;c.style.transition=''}
 function render(){const state=route();if(pendingRoute===state.key)return;if(shownRoute===null||!state.user){clearTransition();renderNow(state,false);return}if(shownRoute===state.key){if(pendingRoute)clearTransition();return}if(state.character&&shownRoute?.startsWith(state.user.id+':training/'+state.character.id+'/')){clearTransition();renderNow(state,true);return}clearTransition();pendingRoute=state.key;const c=$('routeCurtain');$('routeLabel').textContent=state.character?state.character.name+' / CULTIVATION':state.page?state.page.name+' / '+state.page.code:'指揮中心 / COMMAND LOBBY';c.classList.add('cover');routeTimer=setTimeout(()=>{if(route().key!==state.key){pendingRoute=null;render();return}renderNow(state,true);c.classList.remove('cover');c.classList.add('exit');curtainTimer=setTimeout(clearTransition,350)},420)}
 function go(id){if(location.hash!=='#'+id){history.pushState(null,'','#'+id)}render()}
