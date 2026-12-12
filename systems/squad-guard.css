@@ -1,0 +1,10 @@
+#squadGuardDialog{box-sizing:border-box;width:min(92vw,480px);max-height:85dvh;overflow:auto;padding:20px;border:1px solid #ff707b;border-radius:8px;background:#16232e;color:#eef5fa;box-shadow:0 12px 45px #000a}
+#squadGuardDialog::backdrop{background:rgba(5,10,16,.83)}
+#squadGuardDialog .guardTitle{margin:0 0 12px;color:#ff9aa1;font-size:20px}
+#squadGuardDialog .guardMessage{font-size:14px;line-height:1.65;margin:0 0 12px;color:#e2ebf1}
+#squadGuardDialog .guardList{margin:0 0 16px;padding:10px 10px 10px 29px;background:#3a232a;border:1px solid #8e414c;border-radius:5px;font-size:14px;line-height:1.7;color:#ffd4d7;overflow-wrap:anywhere}
+#squadGuardDialog .guardConfirm{display:block;width:100%;padding:11px;margin-top:12px;border:1px solid #ff8791;border-radius:5px;background:#73333f;color:#fff;font-weight:bold;cursor:pointer}
+.squadCardBody.squadAttachmentConflict{outline:3px solid #ff414d!important;outline-offset:-3px;animation:squadAttachmentPulse 1.2s ease-in-out infinite;position:relative}
+.squadCardBody.squadAttachmentConflict::after{content:'附加衝突';position:absolute;top:3px;left:3px;right:3px;padding:3px 1px;background:#9a2536;color:#fff;font-size:10px;font-weight:bold;z-index:10;text-align:center;pointer-events:none}
+@keyframes squadAttachmentPulse{0%,100%{box-shadow:inset 0 0 0 3px #ff3546,0 0 8px #ff3546}50%{box-shadow:inset 0 0 0 1px #ff9aa1,0 0 2px #ff3546}}
+@media(prefers-reduced-motion:reduce){.squadCardBody.squadAttachmentConflict{animation:none;box-shadow:inset 0 0 0 3px #ff3546}}

@@ -2,15 +2,15 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.22)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.10)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.22#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.22#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.22#shop)
-- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.22#warehouse)
-- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=33)
-- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=37)
-- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.22#recruit)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.23)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.11)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.23#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.23#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.23#shop)
+- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.23#warehouse)
+- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=34)
+- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=38)
+- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.23#recruit)
 
 ## 新開發對話從這裡開始
 
@@ -224,3 +224,6 @@ V1.21／V8.09（2026-12-12）：修正身外化身存在時借用技能未進入
 
 
 V1.22／V8.10（2026-12-12）：新增同隊附加互斥。宿主與其U/I/O來源不可同時在正式編隊；不論選擇技能、被動或僅能力加成都適用。附加選單禁用同隊來源，正式編隊新增/替換時檢查最終六格及最新存檔，拒絕新增衝突（替換掉衝突角色則可）。未入隊的宿主仍可保存裝配，但其入隊時也檢查。舊存檔保留編隊與裝配，衝突槽暫停技能/被動/HP/ATK，顯示原因，移除隊員或解除裝配即可恢復；戰鬥載入同樣驗證，不需清存檔。仍保留已持有、Lv120四階、附加解鎖、自身及單宿主來源重複限制；不同宿主間共用隊外來源的舊規則不改。教學/凱爾隔離試玩不變。語法與共用衝突判定、實際戰鬥附加計算抽取模擬通過；桌機手機實戰及Pages部署待驗證。
+
+
+V1.23／V8.11（2026-12-12）：正式編隊新增同隊附加衝突遮罩提示，共用 systems/squad-guard.js/css。編隊拒絕新增衝突時列出全部宿主、槽位、來源，紅框慢速脈動標示來源卡（上方編隊及下方收藏），保留原設定；舊衝突在編隊持續標紅，修正後消除。從編隊開始作戰、選關進入一般關卡、直接開啟正式戰鬥及開始按鈕重新驗證，衝突或空編隊時阻擋，選關/戰鬥確認後跳 index.html#squad；遮罩禁止背景操作，直接戰鬥停止更新/部署/開始。已登入但尚未儲存編隊視為空，不再預設全部角色。教學、關卡編輯器trial及附加/凱爾試玩維持原本規則；未登入的舊直接測試仍保留。尊重 reduced-motion，紅框可靜態顯示。存檔不自動刪除。語法及入口與提示資料模擬通過；桌機手機實際視覺及部署待驗證。
