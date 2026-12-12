@@ -39,5 +39,28 @@ function describe(slot,progress){
  return s;
 }
 function hasPassive(entries,id,tier){return Object.values(entries||{}).some(s=>s?.id===id&&s.key==='P'+tier&&s.kind==='passive')}
-root.BDAttachmentSkills=Object.freeze({options,supported,selected,resolve,hasPassive,rankOf,profile,describe});
+// 編隊互斥僅針對同一隊中的宿主和來源，不影響未入隊宿主的保存裝配。
+function sameSquad(squad,host,source){return host!==source&&Array.isArray(squad)&&squad.includes(host)&&squad.includes(source)}
+function squadConflicts(progress,owned,squad,characterProgress){
+ const result=[];
+ if(!Array.isArray(squad))return result;
+ for(const host of new Set(squad.filter(id=>id&&owned.includes(id)))){
+  const raw=progress?.additional?.[host],rank=rankOf(progress,host),seen=new Set();
+  for(const [key,req] of [['U',1],['I',3],['O',5]]){
+   const source=raw?.slots?.[key]?.id;
+   if(rank<req||!source||source===host||!owned.includes(source)||seen.has(source)||!root.BDCharacters.get(source))continue;
+   let c;try{c=characterProgress(progress,source)}catch{continue}
+   if(c.level!==120||c.tier!==4)continue;
+   seen.add(source);
+   if(sameSquad(squad,host,source))result.push({host,source,key});
+  }
+ }
+ return result;
+}
+function newSquadConflicts(progress,owned,before,after,characterProgress){
+ const id=x=>x.host+'|'+x.source+'|'+x.key;
+ const old=new Set(squadConflicts(progress,owned,before,characterProgress).map(id));
+ return squadConflicts(progress,owned,after,characterProgress).filter(x=>!old.has(id(x)));
+}
+root.BDAttachmentSkills=Object.freeze({options,supported,selected,resolve,hasPassive,rankOf,profile,describe,sameSquad,squadConflicts,newSquadConflicts});
 })(globalThis);
