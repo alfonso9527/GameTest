@@ -2,15 +2,15 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.24)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.12)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.24#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.24#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.24#shop)
-- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.24#warehouse)
-- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=35)
-- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=39)
-- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.24#recruit)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.25)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.13)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.25#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.25#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.25#shop)
+- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.25#warehouse)
+- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=36)
+- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=40)
+- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.25#recruit)
 
 ## 新開發對話從這裡開始
 
@@ -233,3 +233,6 @@ V1.23／V8.11（2026-12-12）：正式編隊新增同隊附加衝突遮罩提示
 
 
 2026-12-13｜V2.0 第一批實體拆分（候選 V1.24／V8.12，未合併）：備份 `backup/v1.23-v8.11` 固定 3b84386ffd529009537c03782cabf08e6dadd60d，還原見 docs/RESTORE_BASELINE.md。原第01階段 CI 已成功。兩頁 CSS 移至 styles，主要 classic script 外移為 ui/lobby/app.js、battle/app.js，編隊、招募、商店、倉庫介面宣告移入獨立檔；過渡期仍共用原全域狀態，未改為 ES modules。共用 save/resources/squad、地形工廠及動畫選幀模組獨立，保留原公式、狀態、素材及存檔格式。同步寫入回復不保證跨頁/崩潰原子性。HTML 字元 198420→7889、181663→8193；不是總程式量或 FPS 改善。新增五項回歸測試（29→34），待 CI 及瀏覽器驗證；角色技能、動畫時序、事件、渲染主循環仍未解耦。
+
+
+2026-12-13｜V2.0 戰鬥核心第二批（候選 V1.25／V8.13，基準正式 main `3bc81b56459750ec265630fd5b818c61d475da39`）：V1.24／V8.12 已合併、Pages 及 34 項 Node/桌機/手機冒煙測試成功。新增 battle/core/{state,clock,events}.js、battle/systems/cooldown.js。reset 共用場次初始狀態工廠、玩家/分身/敵人同頁面不同場次唯一 entityId，事件觀察介面接入 battleReset/deployment/switchIn/battleStart/battleEnd/cloneSpawned/enemySpawned/enemyDefeated；事件同步、禁止重入、錯誤隔離，尚不觸發技能/被動。雙時間倍率、frame cap、冷卻遞減、多做公式及刷新移入模組；凱爾充能仍沿用原本判定。既有即時 scalar/state 綁定暫保留，未完成全部引擎解耦。增加6項回歸（34→40）與瀏覽器實體/事件測試；未改技能判定、動畫時序、素材、存檔 schema 或遊戲數值。程式提交 `a93eb8e06cf56525da8ed635db9f140781043316`，語法15段通過，CI及新版部署待驗證；正式 main 未變動。下一步將傷害、弱點及護盾抽離，再接統一技能執行器。舊版備份仍在 backup/v1.23-v8.11；現行穩定 V1.24／V8.12 可由基準 SHA 返回。
