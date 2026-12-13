@@ -2,15 +2,15 @@
 
 2D 俯視角像素風單角色動作塔防遊戲。開發中，尚非正式營運版本。
 
-- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.23)
-- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.11)
-- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.23#training)
-- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.23#squad)
-- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.23#shop)
-- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.23#warehouse)
-- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=34)
-- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=38)
-- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.23#recruit)
+- [遊戲大廳](https://alfonso9527.github.io/GameTest/index.html?v=1.24)
+- [戰鬥測試](https://alfonso9527.github.io/GameTest/game.html?v=8.12)
+- [培養](https://alfonso9527.github.io/GameTest/index.html?v=1.24#training)
+- [編隊](https://alfonso9527.github.io/GameTest/index.html?v=1.24#squad)
+- [商店](https://alfonso9527.github.io/GameTest/index.html?v=1.24#shop)
+- [倉庫](https://alfonso9527.github.io/GameTest/index.html?v=1.24#warehouse)
+- [選關](https://alfonso9527.github.io/GameTest/stage-select.html?v=35)
+- [關卡編輯器（ADM）](https://alfonso9527.github.io/GameTest/stages.html?v=39)
+- [角色招募](https://alfonso9527.github.io/GameTest/index.html?v=1.24#recruit)
 
 ## 新開發對話從這裡開始
 
@@ -230,3 +230,6 @@ V1.23／V8.11（2026-12-12）：正式編隊新增同隊附加衝突遮罩提示
 
 
 2026-12-13｜V2.0 重構第01階段：以 V1.23／V8.11、main `3b84386ffd529009537c03782cabf08e6dadd60d` 為基準，先在 `refactor/v2-foundation` 建立 `tests/baseline.cjs`、`tests/run.cjs` 和重構計畫（docs/REFACTOR_V2.md）。29 項回歸案例以實際模組及抽取戰鬥函式執行通過；仍待 Node runner、持續整合與桌機/手機驗證。無遊戲程式、規則、素材、版本或玩家存檔變更。尚未合併 main。每階段保留相容性，通過測試後逐步合併；不強推。下一階段先統一玩家資料/資源存取接口，再逐步拆戰鬥核心及技能/動畫模組。
+
+
+2026-12-13｜V2.0 第一批實體拆分（候選 V1.24／V8.12，未合併）：備份 `backup/v1.23-v8.11` 固定 3b84386ffd529009537c03782cabf08e6dadd60d，還原見 docs/RESTORE_BASELINE.md。原第01階段 CI 已成功。兩頁 CSS 移至 styles，主要 classic script 外移為 ui/lobby/app.js、battle/app.js，編隊、招募、商店、倉庫介面宣告移入獨立檔；過渡期仍共用原全域狀態，未改為 ES modules。共用 save/resources/squad、地形工廠及動畫選幀模組獨立，保留原公式、狀態、素材及存檔格式。同步寫入回復不保證跨頁/崩潰原子性。HTML 字元 198420→7889、181663→8193；不是總程式量或 FPS 改善。新增五項回歸測試（29→34），待 CI 及瀏覽器驗證；角色技能、動畫時序、事件、渲染主循環仍未解耦。
