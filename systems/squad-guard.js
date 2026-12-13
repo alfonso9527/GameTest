@@ -1,7 +1,7 @@
 /* 共用正式編隊驗證及遮罩；不改寫存檔。 */
 (function(root){
 'use strict';
-const lobby='index.html?v=1.25#squad';
+const lobby='index.html?v=1.26#squad';
 function read(user,store=root.localStorage){
  if(!user?.id)return {owned:[],squad:[],conflicts:[],empty:true};
  const registry=root.BDCharacters,shared=root.CultivationStats;

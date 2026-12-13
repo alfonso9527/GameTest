@@ -33,12 +33,12 @@ async function run(){
     const page=await context.newPage(),errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400&&/\.(js|css)(?:\?|$)/.test(r.url()))errors.push(r.status()+' '+r.url())});
-    await page.goto(base+'stage-select.html?v=36');
+    await page.goto(base+'stage-select.html?v=37');
     await page.locator('.stageCard a').first().click();
     await page.locator('#squadGuardDialog[open]').waitFor({state:'visible'});
     assert.match(await page.locator('#squadGuardDialog').innerText(),/凱爾/);
     await page.locator('#squadGuardDialog button').click();
-    await page.waitForURL('**/index.html?v=1.25#squad');
+    await page.waitForURL('**/index.html?v=1.26#squad');
     await page.locator('#squadPanel:not([hidden]) .squadSlot').first().waitFor({state:'visible'});
     assert.equal(await page.locator('.squadSlots .squadAttachmentConflict').count(),1);
     // 移除來源後應立即取消警示且保存原宿主。
@@ -47,11 +47,11 @@ async function run(){
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bd-squad-v1:smoke-fixture'))),['sun_wukong_great_sage',null,null,null,null,null]);
     // 驗證拆出的四個 UI script 及主要養成頁可正常執行。
     for(const [route,id] of [['shop','shopPanel'],['warehouse','warehousePanel'],['recruit','recruitPanel'],['training','trainingCollection']]){
-     await page.goto(base+'index.html?v=1.25#'+route);
+     await page.goto(base+'index.html?v=1.26#'+route);
      await page.locator('#'+id+':not([hidden])').waitFor({state:'visible'});
      assert.ok((await page.locator('#'+id).innerText()).trim().length>0,route+' 無內容');
     }
-    await page.goto(base+'game.html?v=8.13&stage=TD-01');
+    await page.goto(base+'game.html?v=8.14&stage=TD-01');
     await page.waitForFunction(()=>typeof roster!=='undefined'&&Array.isArray(roster)&&battleSquad.length===1);
     assert.equal(await page.locator('#squadGuardDialog[open]').count(),0);
     await page.evaluate(()=>{window.__smokeEvents=[];for(const type of ['deployment','battleStart','enemySpawned'])battleRuntime.on(type,e=>window.__smokeEvents.push(e));});
@@ -62,6 +62,9 @@ async function run(){
     await page.waitForFunction(()=>window.__smokeEvents.some(e=>e.type==='enemySpawned'));
     const trace=await page.evaluate(()=>({events:window.__smokeEvents,heroId:hero.entityId,ids:roster.map(x=>x.entityId)}));
     assert.equal(new Set(trace.ids).size,trace.ids.length);assert.equal(trace.events[0].type,'deployment');assert.equal(trace.events[0].entityId,trace.heroId);assert.equal(trace.events[1].type,'battleStart');assert.ok(trace.events.some(e=>e.type==='enemySpawned'&&!trace.ids.includes(e.entityId)));
+    // 運行正式 app 適配器，隔離虛構敵人，不寫入戰鬥結算。
+    const mechanics=await page.evaluate(()=>{const e={rank:'normal',hp:10000,weaknessInitial:1,weaknessRemaining:1,concealed:false},u=hero,old=u.hp,shield=u.diamondShield;const dealt=dealEnemyDamage(u,e,1);const x={hp:100,bindUntil:clock+10};BDBattleStatus.bind(x,clock,3,'extend');return {dealt,hp:e.hp,heroUnchanged:u.hp===old&&u.diamondShield===shield,bind:x.bindUntil>=clock+9,modules:!!(BDBattleDamage&&BDBattleWeakness&&BDBattleShield&&BDBattleStatus)}});
+    assert.equal(mechanics.hp,0);assert.equal(mechanics.dealt,10000);assert.ok(mechanics.heroUnchanged&&mechanics.bind&&mechanics.modules);
     assert.deepEqual(errors,[],'頁面執行錯誤');
     console.log('PASS '+(mobile?'mobile landscape':'desktop')+'：選關阻擋、紅框、編隊保存、四個大廳頁、戰鬥部署與開始');
    }finally{await context.close()}
