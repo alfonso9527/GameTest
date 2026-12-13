@@ -44,7 +44,7 @@ function breakEnemyWeakness(u,e,amount,attackPercent,{clock,smallEnemy,canTarget
 }
 // 火眼金睛每次有效傷害命中擊破1個；最後一擊全破才執行瞬殺。無弱點小怪仍可生成1個專屬眼瞳。
 function breakWukongEye(u,e,{clock,hasWukongPassive,wukongEyeEligible,smallEnemy,bossEnemy,stun}){
- if(!hasWukongPassive(u,3)||!wukongEyeEligible(e)||weaknessProtected(e))return false;
+ if(!hasWukongPassive(u,3)||!wukongEyeEligible(e)||weaknessProtected(e,clock))return false;
  if(smallEnemy(e)&&e.weaknessInitial===0)return true;
  if(!(e.weaknessRemaining>0))return false;
  e.weaknessRemaining--;
