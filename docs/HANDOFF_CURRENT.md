@@ -1,9 +1,9 @@
 # 核心系統重構交接（2026-12-13）
-使用繁體中文。接手前先確認 GitHub main 與 PR 最新 SHA，閱讀 AGENTS.md、PROGRESS、RULES、ROADMAP、CHARACTERS、ASSETS、CHANGELOG、CHARACTER_MODULES、REFACTOR_V2。本文件不替代最新程式或使用者指示。
-- 正式版基準：V1.24／V8.12，`3bc81b56459750ec265630fd5b818c61d475da39`，Pages 與 34 項邏輯、桌機/手機 Chromium 冒煙通過。
-- V1.23／V8.11 完整備份：backup/v1.23-v8.11，固定 SHA 3b84386ffd529009537c03782cabf08e6dadd60d；見 RESTORE_BASELINE.md。個人瀏覽器存檔不在 Git 備份。
-- 最新重構：refactor/v2-battle-core，候選 V1.25／V8.13，程式提交 `a93eb8e06cf56525da8ed635db9f140781043316`；CI 待確認，通過後才合併。此文件提交可能是後續 SHA。
-- 第一批拆分已使 index/game HTML 約八千字元；入口 ui/lobby/app.js、battle/app.js 尚集中。第二批已抽離 state reset 工廠、實體 ID、clock、cooldown、events。事件只是觀察，不驅動被動；原生/借用技能仍未共用執行器；即時狀態仍有 legacy 變數。
-- 測試入口：node tests/run.cjs；tests/browser-smoke.cjs 需要 CI 安裝 Playwright。新版 40 項邏輯案例及瀏覽器部署/開始/實體事件觀察待 CI。不能把冒煙測試視為全技能或美術驗證。
-- 下一階段：先抽離傷害、弱點、護盾和控制，再統一技能執行（caster/source/slot/skill）、逐步遷移凱爾及悟空，動畫控制、特效與命中時序分離。每階段保存相容性，禁止擅改數值、素材或存檔。
-- 不強推，不覆蓋其他助手提交；重查 main、使用 PR、CI 全綠後合併。若新對話，直接以 GitHub 最新程式與文件為基準，不必重述整段聊天。
+使用繁體中文。接手先確認 GitHub main、PR、Actions 最新 SHA，讀 AGENTS.md、PROGRESS、RULES、ROADMAP、CHARACTERS、ASSETS、CHANGELOG、CHARACTER_MODULES、REFACTOR_V2。本文件不替代最新程式及使用者指示。
+- 正式基準：V1.25／V8.13，`60f421de90460b49fe015010b2ef9c8885a5f2a3`，Pages、40 項邏輯、桌機/手機 Chromium 冒煙成功。
+- V1.23／V8.11 舊版完整備份：backup/v1.23-v8.11，SHA 3b84386ffd529009537c03782cabf08e6dadd60d，見 RESTORE_BASELINE.md。瀏覽器個人存檔不在 Git 備份。
+- 第三批候選 V1.26／V8.14：refactor/v2-combat-mechanics。damage、weakness、shield、status 已抽離且 app 接入；依賴透過函式參數注入，保留角色專屬規則及教學。首輪程式提交 `9966db200015a6b551c94385478c16ee6cbe8afa`，此文件提交另含火眼金睛保護時鐘補正；CI 待確認，通過後才合併。
+- 既有 HTML、CSS、UI、save/resources/squad、terrain/frame、state/clock/events/cooldown 模組保留。事件僅供觀察，不能驅動被動或遞迴。app 仍有即時全域狀態、技能調度、動畫。
+- node tests/run.cjs（51 項案例）；tests/browser-smoke.cjs 由 CI 安裝 Playwright。基本瀏覽器操作不代表全技能、動畫或實機效能驗證。
+- 下一步：統一技能執行器（caster/source/slot/skill）、原生與借用及分身同路徑，角色事件順序，動畫控制器，先遷移凱爾再悟空。完成後做章節解鎖與通關紀錄，朝第一章完整可玩測試版前進。
+- 不強推、不覆蓋其他助手成果；重查 main，使用 PR，CI 全綠才合併。不要擅改角色數值、素材、存檔或現有玩法。

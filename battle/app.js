@@ -109,7 +109,7 @@ function initKylePreview(){
  if(!kylePreview&&!battleSquad.includes(KYLE_INDEX)&&!battleSquad.some(index=>Object.values(types[index].borrowedSkills||{}).some(s=>s.id==='kyle')))return;
  const dialog=$('kyleArtDialog'),input=$('kyleArtFile'),button=$('kyleArtButton');
  button.hidden=false;
- if(kylePreview){$('returnLobby').href=weaknessTutorial?'stage-select.html?v=36':'index.html?v=1.25&kylePreview=1#training/kyle/level';$('returnLobby').textContent=weaknessTutorial?'返回選關':'返回凱爾培養'}
+ if(kylePreview){$('returnLobby').href=weaknessTutorial?'stage-select.html?v=37':'index.html?v=1.26&kylePreview=1#training/kyle/level';$('returnLobby').textContent=weaknessTutorial?'返回選關':'返回凱爾培養'}
  button.onclick=()=>dialog.showModal();$('kyleArtClose').onclick=()=>dialog.close();
  input.onchange=async()=>{
   if(!input.files?.[0])return;
@@ -212,7 +212,7 @@ function healReserveWukong(killer){
  if(!killer)return 0;let healed=0;
  for(const u of roster||[]){if(u===hero||u.retired||u.hp<=0||killer.i===u.i)continue;
   const enabled=hasAdditional(u,5)||Object.values(types[u.i].borrowedSkills||{}).some(s=>s.id==='sun_wukong_great_sage'&&s.key==='L'&&s.giantRescue);
-  if(!enabled)continue;const old=u.hp;u.hp=Math.min(types[u.i].hp,old+types[u.i].hp*.001);healed+=u.hp-old;
+  if(!enabled)continue;healed+=BDBattleDamage.heal(u,types[u.i].hp*.001,types[u.i].hp);
  }return healed;
 }
 
@@ -299,7 +299,7 @@ function updateWeaknessLesson(){
 function tutorialWavePassed(){if(!weaknessTutorial)return true;const l=BDStages.TUTORIAL_LESSONS[wave-1];return (tutorialBreakAchieved||tutorialBroken>=l.required)&&(!l.recovery||tutorialRecovered)}
 function message(s){$('status').textContent=s}
 function guardFormalBattle(){if(codexTrial||new URLSearchParams(location.search).has('addPreview'))return false;let account;try{account=CultivationStats.getBattleAccount()}catch(e){battleEntryBlocked=true;BDSquadGuard.block({title:'無法讀取帳號',message:e.message,conflicts:[]});return true}if(!account)return false;const problem=BDSquadGuard.issue(account);battleEntryBlocked=!!problem;if(problem)BDSquadGuard.block(problem);return battleEntryBlocked}
-function reset(){battleEntryBlocked=false;tutorialBroken=tutorialDamage=0;tutorialRecovered=false;tutorialBreakAchieved=false;tutorialFailure='';kyleCast=null;syncBattleStats();guardFormalBattle();rewardSettlement=BDStageRewards.createSettlement(stage,codexBattleAccount,{trial:rewardTrial});$('rewardResult').replaceChildren();codexKills=Object.create(null);codexSettled=false;const fresh=battleRuntime.reset(types,{kyleIndex:KYLE_INDEX,diamondShieldFor:(t,i)=>(i===5&&t.tier>=2||BDAttachmentSkills.hasPassive(t.borrowedSkills,'sun_wukong_great_sage',2))?t.hp:0,life:stage.life});({roster,hero,enemies,enemyDeathVisuals}=fresh);catSpawned=snakeSpawned=bearSpawned=0;reportEnemyArt();({fx,queue,staffCast,seaStaffCast,clones,cloneActions,wave,life,kills,phase,paused,ended,tacticalOpen,clock,nextWave,switchReadyAt,spawn,ultimateUsed,drag,hover,speed}=fresh);keys.clear();selectedUnit=fresh.selectedUnit;clearTouchControls();$('dragGhost').style.display='none';$('overlay').style.display='none';$('pause').textContent='暫停';$('speed').textContent='1×';emitBattle('battleReset',{blocked:battleEntryBlocked});message(battleStatsNotice||(battleSquad.length?'拖曳一名角色至戰場，再開始作戰。':'編隊為空，請返回大廳編入至少一名角色。'));if(kylePreview&&kyleArt.ready){$('battleStatsStatus').textContent='凱爾素材就緒 · 按開始作戰 · WASD / J / K / L / Shift';autoDeployKyle()}ui()}
+function reset(){battleEntryBlocked=false;tutorialBroken=tutorialDamage=0;tutorialRecovered=false;tutorialBreakAchieved=false;tutorialFailure='';kyleCast=null;syncBattleStats();guardFormalBattle();rewardSettlement=BDStageRewards.createSettlement(stage,codexBattleAccount,{trial:rewardTrial});$('rewardResult').replaceChildren();codexKills=Object.create(null);codexSettled=false;const fresh=battleRuntime.reset(types,{kyleIndex:KYLE_INDEX,diamondShieldFor:(t,i)=>BDBattleShield.initial(t,i===5&&t.tier>=2||BDAttachmentSkills.hasPassive(t.borrowedSkills,'sun_wukong_great_sage',2)),life:stage.life});({roster,hero,enemies,enemyDeathVisuals}=fresh);catSpawned=snakeSpawned=bearSpawned=0;reportEnemyArt();({fx,queue,staffCast,seaStaffCast,clones,cloneActions,wave,life,kills,phase,paused,ended,tacticalOpen,clock,nextWave,switchReadyAt,spawn,ultimateUsed,drag,hover,speed}=fresh);keys.clear();selectedUnit=fresh.selectedUnit;clearTouchControls();$('dragGhost').style.display='none';$('overlay').style.display='none';$('pause').textContent='暫停';$('speed').textContent='1×';emitBattle('battleReset',{blocked:battleEntryBlocked});message(battleStatsNotice||(battleSquad.length?'拖曳一名角色至戰場，再開始作戰。':'編隊為空，請返回大廳編入至少一名角色。'));if(kylePreview&&kyleArt.ready){$('battleStatsStatus').textContent='凱爾素材就緒 · 按開始作戰 · WASD / J / K / L / Shift';autoDeployKyle()}ui()}
 // 與培養頁 CARD_RARITY_FRAMES 共用相同資產及輪廓參數；不繪製名稱與數值。
 const BATTLE_CARD_FRAMES={"N":{"src":"assets/ui/card_frames/card_frame_N.png","label":"一般","w":199,"h":282,"opening":"M16 42 L31 54 L58 29 L48 17 H181 L187 24 V247 L169 269 H37 L16 248 Z","outer":"M8 17 L30 2 L49 8 H179 L194 19 L194 262 L182 278 H20 L8 264 V43 L4 29 Z","art":[16,17,171,252]},"MY":{"src":"assets/ui/card_frames/card_frame_MY.png","label":"神話","w":225,"h":320,"opening":"M21 71 L41 84 L76 53 L62 39 H96 L114 49 L134 39 H203 L204 148 C191 153 188 165 174 170 C158 183 140 180 123 193 C111 204 107 215 94 217 C71 219 51 229 21 251 Z","outer":"M7 39 L12 28 L25 24 L18 13 L29 19 L24 5 L51 13 L72 25 L83 22 L96 25 L96 12 L108 23 L115 0 L124 23 L136 13 L132 27 L148 22 L161 15 L190 5 L201 5 L184 20 L207 23 L221 17 L217 37 L214 56 L214 229 L218 245 L218 270 L210 288 L215 298 L199 304 L176 304 L151 305 L130 307 L115 319 L100 307 L73 304 L50 303 L30 304 L16 298 L11 287 L16 269 L9 250 L12 227 L12 156 L9 147 L13 135 L13 80 L7 56 Z","art":[20,38,185,246]}};
 const BATTLE_CARD_RARITIES=BDCharacters.ready().rarities;
@@ -381,8 +381,7 @@ function triggerSwitchSkill(u,previous){
  let count=0;
  for(const e of enemies){
   if(!(e.hp>0))continue;
-  if(!isBound(e)){e.bindStart=clock;e.bindPoseAttack=e.blocked?Math.max(0,(e.cd-.8)*3):0}
-  e.bindUntil=Math.max(Number.isFinite(e.bindUntil)?e.bindUntil:-Infinity,clock+WUKONG_SWITCH_BIND_DURATION);
+  BDBattleStatus.bind(e,clock,WUKONG_SWITCH_BIND_DURATION,'extendFinite');
   count++;
  }
  message('切換技 · 定身術：全場定住 '+count+' 名敵人，持續 '+WUKONG_SWITCH_BIND_DURATION+' 秒');
@@ -443,7 +442,7 @@ function moveVector(){const kx=+(keys.has('KeyD')||keys.has('ArrowRight'))- +(ke
 function face(x,y){if(!x&&!y)return;hero.dx=x;hero.dy=y;if(Math.abs(x)>0.001)hero.spriteFacing=x<0?-1:1;hero.dir=Math.abs(x)>=Math.abs(y)?(x>=0?0:2):(y>=0?1:3)}
 function burst(x,y,color,r=45){fx.push({x,y,color,r,t:.35,max:.35})}
 function hit(radius,damage,cone=false,sourceIndex=hero.i){return hitFrom(hero,radius,damage,cone,sourceIndex)}
-function hitFrom(u,radius,damage,cone=false,sourceIndex=u.i){const t=types[u.i];let targets=enemies.filter(e=>{if(e.hp<=0||!canTargetEnemy(u,e))return false;const [x,y]=pos(e),dx=x-u.x,dy=y-u.y,d=Math.hypot(dx,dy);return d<=radius&&(!cone||d<35||(dx*u.dx+dy*u.dy)/Math.max(1,d)>.30)}).sort((a,b)=>b.p-a.p);if(cone&&sourceIndex===2)targets=targets.slice(0,1);for(const e of targets){dealEnemyDamage(u,e,damage);const [x,y]=pos(e);burst(x,y,t.color,28)}return targets.length}
+function hitFrom(u,radius,damage,cone=false,sourceIndex=u.i){return BDBattleDamage.hitFrom(u,radius,damage,cone,sourceIndex,{enemies,canTargetEnemy,pos,dealEnemyDamage,burst,color:types[u.i].color})}
 
 const STAFF_WINDUP=.4,STAFF_OUT=.55,STAFF_BACK=.35,STAFF_END=1.6,STAFF_DAMAGE=2.4,STAFF_COOLDOWN=6;
 function forwardProjection(x,y,ox,oy,dx,dy){return (x-ox)*dx+(y-oy)*dy}
@@ -690,15 +689,13 @@ function startBind(u){
  applyMoreCooldown(u,'I',BIND_COOLDOWN);u.thickBindStart=clock;let count=0;
  for(const e of enemies){if(e.hp<=0||!bindInRange(u,e)||!canTargetEnemy(u,e))continue;
   revealTarget(u,e);
-  if(!isBound(e)){e.bindStart=clock;e.bindPoseAttack=e.blocked?Math.max(0,(e.cd-.8)*3):0}e.bindUntil=clock+bindDuration(u);
+  BDBattleStatus.bind(e,clock,bindDuration(u));
   count++;
  }
  if(!u.clone)message('定身術：定住 '+count+' 名敵人，持續 '+bindDuration(u)+' 秒');return true;
 }
-function isBound(e,now=clock){return Number.isFinite(e.bindUntil)&&now<e.bindUntil}
-function enemyActionDelta(e,dt,now=clock){
- const until=Math.max(e.bindUntil??-Infinity,e.stunUntil??-Infinity);return Math.max(0,Math.min(dt,now-until));
-}
+function isBound(e,now=clock){return BDBattleStatus.isBound(e,now)}
+function enemyActionDelta(e,dt,now=clock){return BDBattleStatus.enemyActionDelta(e,dt,now)}
 function bindVisual(e,now=clock){
  if(!Number.isFinite(e.bindStart)||!Number.isFinite(e.bindUntil))return null;
  const age=now-e.bindStart,after=now-e.bindUntil;if(age<0||after>=BIND_FADE)return null;
@@ -837,13 +834,13 @@ function startGiant(u,borrowed=null){
 function updateGiant(){
  const u=roster?.find(member=>member.giantUsed&&!member.giantEnded&&!member.retired);if(!u||giantGrowing(u)||clock+1e-8<u.giantUntil)return false;
  u.giantEnded=true;const rescued=u.giantRescue===true&&u.diamondShield>0&&u.hp>0;
- if(rescued){u.diamondShield=0;u.shield=0;u.hp*=.01;u.returnReady=true}else u.retired=true;
+ if(rescued){BDBattleShield.clear(u);u.hp*=.01;u.returnReady=true}else u.retired=true;
  u.normalTiles=null;u.walk=0;u.dodge=0;u.dodgeInvulnUntil=-1;
  if(staffCast?.owner===u)staffCast=null;if(seaStaffCast?.owner===u)seaStaffCast=null;
  if(hero===u){hero=null;keys.clear();clearTouchControls();for(const e of enemies)e.blocked=false}
  message(rescued?'附加五：消耗全部護盾及剩餘生命99%，取得一次重新部署資格。':'法天象地結束：'+callSigns[u.i]+' 本場永久退場，請部署其他角色。');return true;
 }
-function damageHero(u,amount){if(!u||u.retired||giantActive(u)||dodgeInvulnerable(u)||!(amount>0))return false;let damage=amount*(u.shield>0?.35:1);if(hasWukongPassive(u,2)&&u.diamondShield>0){damage*=.01;const absorbed=Math.min(u.diamondShield,damage);u.diamondShield=Math.max(0,u.diamondShield-absorbed);damage-=absorbed}u.hp-=damage;return true}
+function damageHero(u,amount){return BDBattleDamage.damageHero(u,amount,{giantActive,dodgeInvulnerable,hasWukongPassive,onDamage:(u,damage,oldShield)=>{emitBattle('damageReceived',{entityId:battleRuntime.idOf(u),damage});if(oldShield>0&&u.diamondShield===0)emitBattle('shieldBroken',{entityId:battleRuntime.idOf(u)})}})}
 function updateGiantUI(){
  const u=hero,active=giantActive(u),growing=giantGrowing(u),remaining=active?(growing?giantDuration():Math.max(0,u.giantUntil-clock)):0;
  const button=$('giantButton'),touch=$('touchUltimate');button.hidden=u?.i!==5;
@@ -867,99 +864,36 @@ function drawGiant(u){
 
 
 /* Wukong P1-P4. Unlocks follow the cultivated breakthrough tier. */
-const CLOUD_STUN_SECONDS=1,CLOUD_EXTRA_INVULN=.5,DODGE_MOVE_SECONDS=.18;
+const {CLOUD_STUN_SECONDS}=BDBattleStatus;
 function hasWukongPassive(u,tier){return !!u&&(u.i===5&&types[5].tier>=tier||!u.clone&&BDAttachmentSkills.hasPassive(types[u.i].borrowedSkills,'sun_wukong_great_sage',tier))}
 function passiveDamageMultiplier(u){return hasWukongPassive(u,1)?1.2:1}
 function smallEnemy(e){return BDStages.enemyRank(e)==='normal'}
 function bossEnemy(e){return BDStages.enemyRank(e)==='boss'}
 // 既有總HP分配至各條，特殊瞬殺與普通傷害均不得溢出至下一條。
-function enemyHealthBars(group){const count=group.hpBars===2&&group.hp>=2?2:1;return count===2?[Math.ceil(group.hp/2),Math.floor(group.hp/2)]:[group.hp]}
-function advanceBossHealthBar(e){if(!bossEnemy(e)||e.hp>0||!Array.isArray(e.hpBars)||e.hpBarIndex+1>=e.hpBars.length)return false;e.hpBarIndex++;e.max=e.hpBars[e.hpBarIndex];e.hp=e.max;if(e.bossEyeUsed){e.weaknessRemaining=0;e.weaknessRecoverAt=null;e.weaknessFullyBrokenUntil=null;e.weaknessProtectedUntil=null}return true}
-function wukongEyeEligible(e){return e.hp>0&&(smallEnemy(e)||bossEnemy(e)&&!e.bossEyeUsed&&e.weaknessInitial>0)}
-function wukongEyeSlots(e){const n=e.weaknessInitial||0;return n<=1?1:n-1}
-function wukongEyeActive(e){return wukongEyeEligible(e)&&!weaknessProtected(e)&&eyeRevealed(e)}
+const {enemyHealthBars}=BDBattleDamage;
+function wukongEyeEligible(e){return BDBattleWeakness.wukongEyeEligible(e,{smallEnemy,bossEnemy})}
+const {wukongEyeSlots}=BDBattleWeakness;
+function wukongEyeActive(e){return BDBattleWeakness.wukongEyeActive(e,clock,{eligible:wukongEyeEligible,eyeRevealed})}
 // 隱匿共用接口：種類設定初始狀態；角色能力／技能可透過破隱接口移除。
-function enemyConcealed(e){return e.concealed===true}
-function breakEnemyConcealment(e){if(!enemyConcealed(e)||e.hp<=0)return false;e.concealed=false;return true}
-function canBreakConcealment(u){return !!u&&(hasWukongPassive(u,3)||u.breakConcealment===true)}
-// 純判定，不可在篩選攻擊範圍前就解除隱匿。
-function canTargetEnemy(u,e){return !enemyConcealed(e)||canBreakConcealment(u)}
-function revealTarget(u,e){return canBreakConcealment(u)&&breakEnemyConcealment(e)}
+const {enemyConcealed,breakEnemyConcealment}=BDBattleStatus;
+function canBreakConcealment(u){return BDBattleStatus.canBreakConcealment(u,hasWukongPassive)}
+function canTargetEnemy(u,e){return BDBattleStatus.canTargetEnemy(u,e,hasWukongPassive)}
+function revealTarget(u,e){return BDBattleStatus.revealTarget(u,e,hasWukongPassive)}
 function updateConcealmentReveals(){
  for(const e of enemies){if(e.hp<=0||!enemyConcealed(e))continue;if(eyeRevealed(e))breakEnemyConcealment(e)}
 }
 // 一般弱點：部分擊破每5秒無新擊破恢復1個；全破10秒存活後全部恢復並保護15秒。每次有效擊破刷新10秒暈眩。
-const WEAKNESS_RECOVERY_SECONDS=5,WEAKNESS_STUN_SECONDS=10,WEAKNESS_PROTECTION_SECONDS=15;
-function weaknessProtected(e,now=clock){return Number.isFinite(e.weaknessProtectedUntil)&&now<e.weaknessProtectedUntil}
-function weaknessProtectionColor(e,now=clock){const t=Math.max(0,Math.min(1,1-(e.weaknessProtectedUntil-now)/WEAKNESS_PROTECTION_SECONDS));return 'rgb(255,'+Math.round(210+(83-210)*t)+','+Math.round(91+(94-91)*t)+')'}
-function recoverEnemyWeakness(e,now=clock){
- if(!(e.hp>0)||e.weaknessInitial<=1||bossEnemy(e)&&e.bossEyeUsed)return false;
- if(Number.isFinite(e.weaknessProtectedUntil)&&now>=e.weaknessProtectedUntil)e.weaknessProtectedUntil=null;
- if(e.weaknessRemaining===0&&Number.isFinite(e.weaknessFullyBrokenUntil)&&now>=e.weaknessFullyBrokenUntil){
-  e.weaknessRemaining=e.weaknessInitial;e.weaknessRecoverAt=null;
-  e.weaknessProtectedUntil=e.weaknessFullyBrokenUntil+WEAKNESS_PROTECTION_SECONDS;e.weaknessFullyBrokenUntil=null;
-  if(now>=e.weaknessProtectedUntil)e.weaknessProtectedUntil=null;
-  if(weaknessTutorial)tutorialBroken=0;
-  return true;
- }
- if(weaknessProtected(e,now)||e.weaknessRemaining<=0||e.weaknessRemaining>=e.weaknessInitial||!Number.isFinite(e.weaknessRecoverAt)||now+1e-9<e.weaknessRecoverAt)return false;
- const restored=Math.min(e.weaknessInitial-e.weaknessRemaining,1+Math.floor(Math.max(0,now-e.weaknessRecoverAt+1e-9)/WEAKNESS_RECOVERY_SECONDS));
- e.weaknessRemaining+=restored;
- e.weaknessRecoverAt=e.weaknessRemaining<e.weaknessInitial?e.weaknessRecoverAt+restored*WEAKNESS_RECOVERY_SECONDS:null;
- if(weaknessTutorial){tutorialBroken=Math.max(0,tutorialBroken-restored);tutorialRecovered=true}
- return true;
-}
-function breakEnemyWeakness(u,e,amount=1,attackPercent=0){
- if(!u||!(e.hp>0)||!smallEnemy(e)||!canTargetEnemy(u,e)||!Number.isInteger(amount)||amount<1||!Number.isInteger(e.weaknessInitial)||e.weaknessInitial<1||e.weaknessInitial>4||!Number.isInteger(e.weaknessRemaining)||!Number.isFinite(attackPercent)||attackPercent<0)return 0;
- recoverEnemyWeakness(e);
- if(e.weaknessRemaining<=0||weaknessProtected(e))return 0;
- // 眼瞳在悟空範圍內為專屬槽位；一般擊破只可處理仍為紅色的槽位。
- if(wukongEyeActive(e)){amount=Math.min(amount,Math.max(0,e.weaknessRemaining-wukongEyeSlots(e)));if(amount<=0)return 0}
- const atk=types[u.i]?.atk;if(e.weaknessInitial>1&&(!Number.isFinite(atk)||atk<0))return 0;
- const broken=Math.min(amount,e.weaknessRemaining);e.weaknessRemaining-=broken;
- revealTarget(u,e);
- const before=e.hp;
- if(e.weaknessInitial===1)e.hp=0;
- else e.hp=Math.max(0,e.hp-atk*broken*attackPercent/100);
- if(e.hp>0){
-  e.stunUntil=Math.max(e.stunUntil??-Infinity,clock+WEAKNESS_STUN_SECONDS);
-  if(e.weaknessRemaining===0){e.weaknessRecoverAt=null;e.weaknessFullyBrokenUntil=clock+WEAKNESS_STUN_SECONDS}
-  else e.weaknessRecoverAt=clock+WEAKNESS_RECOVERY_SECONDS;
- }
- if(weaknessTutorial){tutorialBroken+=broken;if(tutorialBroken>=BDStages.TUTORIAL_LESSONS[wave-1].required)tutorialBreakAchieved=true;if(e.weaknessInitial>1)tutorialDamage+=before-e.hp;updateWeaknessLesson()}
- if(e.hp<=0)healReserveWukong(u);
- return broken;
-}
-// 火眼金睛每次有效傷害命中擊破1個；最後一擊全破才執行瞬殺。無弱點小怪仍可生成1個專屬眼瞳。
-function breakWukongEye(u,e){
- if(!hasWukongPassive(u,3)||!wukongEyeEligible(e)||weaknessProtected(e))return false;
- if(smallEnemy(e)&&e.weaknessInitial===0)return true;
- if(!(e.weaknessRemaining>0))return false;
- e.weaknessRemaining--;
- if(e.weaknessRemaining===0){e.weaknessRecoverAt=null;e.weaknessFullyBrokenUntil=null;if(bossEnemy(e))e.bossEyeUsed=true;return true}
- e.weaknessRecoverAt=clock+WEAKNESS_RECOVERY_SECONDS;
- if(smallEnemy(e))e.stunUntil=Math.max(e.stunUntil??-Infinity,clock+WEAKNESS_STUN_SECONDS);
- return false;
-}
-function dealEnemyDamage(u,e,amount){
- if(e.hp<=0||!canTargetEnemy(u,e)||!(amount>0))return 0;
- revealTarget(u,e);recoverEnemyWeakness(e);
- const old=e.hp,execute=breakWukongEye(u,e);
- e.hp=execute?0:Math.max(0,e.hp-amount*passiveDamageMultiplier(u));
- const dealt=old-e.hp;
- if(e.hp<=0&&!advanceBossHealthBar(e))healReserveWukong(u);
- return dealt;
-}
-function applyHeroDebuff(u,key,duration,now=clock){
- if(!u||u.retired||hasWukongPassive(u,1)||giantActive(u,now)||!(duration>0))return false;
- u.debuffs??={};u.debuffs[key]=Math.max(u.debuffs[key]??-Infinity,now+duration);return true;
-}
-function hasHeroDebuff(u,key,now=clock){return !!u&&!hasWukongPassive(u,1)&&(u.debuffs?.[key]??-Infinity)>now}
-function dodgeInvulnerable(u,now=clock){return !!u&&(u.dodge>0||now<(u.dodgeInvulnUntil??-Infinity))}
-function beginDodgeState(u){
- u.dodge=DODGE_MOVE_SECONDS;u.dodgeAnim=clock;u.dodgeCd=1.2;
- u.dodgeInvulnUntil=clock+DODGE_MOVE_SECONDS+(hasWukongPassive(u,4)?CLOUD_EXTRA_INVULN:0);u.dodgeHits=new Set();
-}
+const {WEAKNESS_RECOVERY_SECONDS,WEAKNESS_STUN_SECONDS,WEAKNESS_PROTECTION_SECONDS}=BDBattleWeakness;
+function weaknessProtected(e,now=clock){return BDBattleWeakness.weaknessProtected(e,now)}
+function weaknessProtectionColor(e,now=clock){return BDBattleWeakness.weaknessProtectionColor(e,now)}
+function recoverEnemyWeakness(e,now=clock){return BDBattleWeakness.recoverEnemyWeakness(e,now,{bossEnemy,onRecovery:(kind,restored)=>{if(!weaknessTutorial)return;if(kind==='full')tutorialBroken=0;else{tutorialBroken=Math.max(0,tutorialBroken-restored);tutorialRecovered=true}}})}
+function breakEnemyWeakness(u,e,amount=1,attackPercent=0){return BDBattleWeakness.breakEnemyWeakness(u,e,amount,attackPercent,{clock,smallEnemy,canTargetEnemy,recover:recoverEnemyWeakness,wukongEyeActive,wukongEyeSlots,attackOf:u=>types[u.i]?.atk,revealTarget,healReserveWukong,stun:BDBattleStatus.stun,onBreak:(e,broken,before)=>{if(weaknessTutorial){tutorialBroken+=broken;if(tutorialBroken>=BDStages.TUTORIAL_LESSONS[wave-1].required)tutorialBreakAchieved=true;if(e.weaknessInitial>1)tutorialDamage+=before-e.hp;updateWeaknessLesson()}emitBattle('weaknessBroken',{sourceId:battleRuntime.idOf(u),entityId:battleRuntime.idOf(e),count:broken,damage:before-e.hp})}})}
+function breakWukongEye(u,e){return BDBattleWeakness.breakWukongEye(u,e,{clock,hasWukongPassive,wukongEyeEligible,smallEnemy,bossEnemy,stun:BDBattleStatus.stun})}
+function dealEnemyDamage(u,e,amount){return BDBattleDamage.dealEnemyDamage(u,e,amount,{canTargetEnemy,revealTarget,recoverEnemyWeakness,breakWukongEye,passiveDamageMultiplier,bossEnemy,healReserveWukong,onDamage:(u,e,dealt,execute)=>emitBattle('damageDealt',{sourceId:battleRuntime.idOf(u),entityId:battleRuntime.idOf(e),damage:dealt,execute})})}
+function applyHeroDebuff(u,key,duration,now=clock){return BDBattleStatus.applyHeroDebuff(u,key,duration,now,{hasWukongPassive,giantActive})}
+function hasHeroDebuff(u,key,now=clock){return BDBattleStatus.hasHeroDebuff(u,key,now,hasWukongPassive)}
+function dodgeInvulnerable(u,now=clock){return BDBattleStatus.dodgeInvulnerable(u,now)}
+function beginDodgeState(u){return BDBattleStatus.beginDodgeState(u,clock,hasWukongPassive)}
 function distanceToSegment(px,py,ax,ay,bx,by){
  const dx=bx-ax,dy=by-ay,len=dx*dx+dy*dy,t=len?clamp(((px-ax)*dx+(py-ay)*dy)/len,0,1):0;
  return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
@@ -969,11 +903,11 @@ function cloudDodgeSweep(u,ax,ay,bx,by){
  u.dodgeHits??=new Set();let hits=0;
  for(const e of enemies){if(e.hp<=0||!smallEnemy(e)||!canTargetEnemy(u,e)||u.dodgeHits.has(e))continue;
   const [x,y]=pos(e);if(distanceToSegment(x,y,ax,ay,bx,by)>PLAYER_RADIUS+ENEMY_RADIUS)continue;
-  revealTarget(u,e);u.dodgeHits.add(e);e.stunUntil=Math.max(e.stunUntil??-Infinity,clock+CLOUD_STUN_SECONDS);hits++;
+  revealTarget(u,e);u.dodgeHits.add(e);BDBattleStatus.stun(e,clock,CLOUD_STUN_SECONDS);hits++;
  }
  return hits;
 }
-function isStunned(e,now=clock){return (e.stunUntil??-Infinity)>now}
+function isStunned(e,now=clock){return BDBattleStatus.isStunned(e,now)}
 function eyeInNormalRange(u,e){
  if(!hasWukongPassive(u,3))return false;
  if(giantActive(u))return true;
@@ -1028,10 +962,10 @@ function executeBorrowedEffect(u,s){
   const cast={owner:u,start:clock,elapsed:0,depth,facing,col:Math.floor(u.x/W),row:Math.floor(u.y/H),tiles:kyleSkillTiles(u,facing,depth),count:triple?KYLE_TRIPLE_COUNT:1,hitsDone:0,multiplier:KYLE_SKILL_DAMAGE*(triple?KYLE_TRIPLE_MULTIPLIER:1),breakWeakness:false,name:s.name,borrowed:true,bulletTime:s.bulletTime===true};
   if(u.clone){(u.borrowedKyleCasts??=[]).push(cast)}else{kyleCast=cast;u.walk=0}
  }else if(s.index===5&&s.key==='U'){const cast=createSeaCast(u);if(u.clone)u.seaCast=cast;else{u.walk=0;seaStaffCast=cast}}
- else if(s.index===5&&s.key==='I'){u.thickBindStart=clock;for(const e of enemies){if(e.hp<=0||!bindInRange(u,e)||!canTargetEnemy(u,e))continue;revealTarget(u,e);if(!isBound(e)){e.bindStart=clock;e.bindPoseAttack=e.blocked?Math.max(0,(e.cd-.8)*3):0}e.bindUntil=Math.max(e.bindUntil??-Infinity,clock+(s.bindDuration??BIND_DURATION))}}
+ else if(s.index===5&&s.key==='I'){u.thickBindStart=clock;for(const e of enemies){if(e.hp<=0||!bindInRange(u,e)||!canTargetEnemy(u,e))continue;revealTarget(u,e);BDBattleStatus.bind(e,clock,s.bindDuration??BIND_DURATION,'extend')}}
  else if(s.index===5){const cast=createStaffCast(u);if(u.clone)u.staffCast=cast;else staffCast=cast}
- else if(s.index===4){if(!u.clone)u.hp=Math.min(types[u.i].hp,u.hp+450);burst(u.x,u.y,types[u.i].color,65)}
- else{if(s.index===1&&!u.clone)u.shield=3;hitFrom(u,s.index===2?360:175,types[u.i].atk*2.4,s.index===2,s.index);burst(u.x,u.y,types[u.i].color,110)}
+ else if(s.index===4){if(!u.clone)BDBattleDamage.heal(u,450,types[u.i].hp);burst(u.x,u.y,types[u.i].color,65)}
+ else{if(s.index===1&&!u.clone)BDBattleShield.timed(u,3);hitFrom(u,s.index===2?360:175,types[u.i].atk*2.4,s.index===2,s.index);burst(u.x,u.y,types[u.i].color,110)}
 }
 function useBorrowedSkill(u,key){
  const s=borrowedSkill(u,key);if(borrowedSkillBlocked(u,s)||u[s.field]>1e-9)return false;
@@ -1043,7 +977,7 @@ function useBorrowedSkill(u,key){
  message(key+' · '+s.name+' 已使用');return true
 }
 function attack(kind){if(kylePreview&&!['J','K','L'].includes(kind))return;if(!hero||!phase||paused||ended||tacticalOpen||hero.dodge>0||hero.retired)return;const u=hero,t=types[u.i];if(borrowedSkill(u,kind)){useBorrowedSkill(u,kind);return}if(kyleCast?.owner===u)return;if(giantGrowing(u))return;if(giantActive(u)){if(kind==='J'&&u.cd<=0){u.cd=t.rate;u.anim=clock;wukongNormalHit(u,t.atk);queueCloneAction(u,'J')}return}if(isKyle(u)){if(kyleCast||staffActive(u)||!kyleArt.ready||clock-(u.dodgeAnim??-100)<6/KYLE_DODGE_FPS)return;if(kind==='K'||kind==='L'){if(startKyleSkill(u,kind==='L')&&kind==='K')queueCloneAction(u,'K');return}if(['U','I','O'].includes(kind))return}if(giantGrowing(u)||giantActive(u)&&kind!=='J')return;if(staffActive(u)||seaStaffActive(u))return;if(kind==='J'){if(u.cd>0)return;u.cd=t.rate;u.anim=clock;if(isKyle(u)){kyleNormalHit(u,t.atk)}else if(u.i===5){wukongNormalHit(u,t.atk)}else{hit(t.range,t.atk,true);burst(u.x+u.dx*Math.min(t.range*.65,120),u.y+u.dy*Math.min(t.range*.65,120),t.color,Math.min(t.range*.6,100));}queueCloneAction(u,'J')}
-else if(kind==='K'){if(u.skillCd>0)return;if(u.i===5){if(startStaff(u))queueCloneAction(u,'K');return}applyMoreCooldown(u,'K',6);u.anim=clock;if(u.i===4){u.hp=Math.min(t.hp,u.hp+450);burst(u.x,u.y,t.color,65)}else{if(u.i===1)u.shield=3;hit(u.i===2?360:u.i===5?200:175,t.atk*2.4,u.i===2);burst(u.x,u.y,t.color,110)}message(t.skill+' 已使用');queueCloneAction(u,'K')}
+else if(kind==='K'){if(u.skillCd>0)return;if(u.i===5){if(startStaff(u))queueCloneAction(u,'K');return}applyMoreCooldown(u,'K',6);u.anim=clock;if(u.i===4){BDBattleDamage.heal(u,450,t.hp);burst(u.x,u.y,t.color,65)}else{if(u.i===1)BDBattleShield.timed(u,3);hit(u.i===2?360:u.i===5?200:175,t.atk*2.4,u.i===2);burst(u.x,u.y,t.color,110)}message(t.skill+' 已使用');queueCloneAction(u,'K')}
 else if(kind==='U'&&u.i===5){if(startSeaStaff(u))queueCloneAction(u,'U')}
 else if(kind==='I'&&u.i===5){if(startBind(u))queueCloneAction(u,'I')}
 else if(kind==='O'&&u.i===5){startClones(u)}
@@ -1056,7 +990,7 @@ window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;i
 $('start').onclick=()=>{if(hero&&!phase&&!ended&&!drag&&selectedUnit===null){if(guardFormalBattle())return;phase=true;if(isKyle(hero))hero.kyleEntryFreeUltimate=hasKyleAdditional(hero,3);tacticalOpen=false;keys.clear();clearTouchControls();beginWave();emitBattle('battleStart',{entityId:battleRuntime.idOf(hero)});ui()}};
 $('pause').onclick=()=>{if(!phase||ended)return;paused=!paused;keys.clear();clearTouchControls();if(paused)setTacticalOpen(true);$('pause').textContent=paused?'繼續':'暫停';ui()};
 $('tacticalToggle').onclick=()=>setTacticalOpen(!tacticalOpen);
-$('exitBattle').onclick=()=>{if(confirm('確定退出本次作戰並返回大廳？'))location.href=weaknessTutorial?'stage-select.html?v=36':kylePreview?'index.html?v=1.25&kylePreview=1#training/kyle/level':'index.html?v=1.25'};
+$('exitBattle').onclick=()=>{if(confirm('確定退出本次作戰並返回大廳？'))location.href=weaknessTutorial?'stage-select.html?v=37':kylePreview?'index.html?v=1.26&kylePreview=1#training/kyle/level':'index.html?v=1.26'};
 $('speed').onclick=()=>{speed=speed===1?2:1;$('speed').textContent=speed+'×'};
 $('reset').onclick=reset;$('retreat').onclick=()=>{if(!phase){hero=null;message('可以重新拖曳角色。');ui()}};$('mobileRetreat').onclick=()=>$('retreat').click();$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>message('無法全螢幕，仍可正常遊玩。'));else message('此瀏覽器不支援網頁全螢幕，仍可正常遊玩。')};
 
