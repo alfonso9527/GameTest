@@ -1,0 +1,366 @@
+
+/* A fixed viewport, independent of document content height. */
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#10151e;color:#e5edf8;font:15px system-ui,sans-serif}
+body{position:fixed;inset:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:#e5edf8;background:#26374c;border:1px solid #51647b;border-radius:5px;padding:8px 12px;cursor:pointer}button:disabled{opacity:.4;cursor:default}small{color:#91a5be}a{color:#9de6df}
+#gameApp{position:fixed;inset:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));max-width:1700px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;min-width:0;gap:8px;border-bottom:1px solid #344155;padding-bottom:5px}header h1{font-size:20px;letter-spacing:2px;margin:0}header small{font-size:11px}header>div:last-child{display:flex;align-items:center;gap:6px;white-space:nowrap}header a{margin:0!important}
+main{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;gap:6px;overflow:hidden}
+.hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:center}.hud div{font-size:13px;min-width:0}.hud b{font-size:20px;color:#70e5e1;margin-left:4px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,21vw,300px);grid-template-rows:minmax(0,1fr);gap:10px;min-width:0;min-height:0;overflow:hidden}
+.layout>section{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(86px,19vh,156px);gap:8px;min-width:0;min-height:0;overflow:hidden}
+#battleSlot{grid-row:1;grid-column:1;position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;background:#111b27}
+#battle{position:relative;width:0;height:0;flex:none;max-width:100%;max-height:100%}
+#weaknessLesson{position:absolute;z-index:6;top:3px;left:4px;right:4px;max-width:700px;margin:0 auto;background:#142431e8;border:1px solid #668d9c;border-radius:4px;padding:4px 8px;font-size:clamp(10px,1.3vw,14px);line-height:1.3;pointer-events:none;color:#dbeaf0}#weaknessLesson[hidden]{display:none}#weaknessLesson strong{color:#83dfcc}#weaknessLessonProgress{color:#ffc5a4}
+canvas{display:block;width:100%;height:100%;background:#111b27;outline:1px solid #42536a;touch-action:none;image-rendering:pixelated}
+/* Boss 專屬地圖上緣血條；不影響畫布座標或操作。 */
+#bossHealthHud{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:4;width:76%;max-width:620px;display:grid;gap:3px;padding:4px 8px;background:#161118e8;border:1px solid #a96055;border-radius:4px;pointer-events:none}
+#bossHealthHud[hidden]{display:none}.bossHealthTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#ffe4c5;font-size:clamp(9px,1.6vw,14px);line-height:1.15}.bossHealthTitle strong{letter-spacing:1px}.bossHealthTitle span{font-variant-numeric:tabular-nums;color:#f3c6bc}.bossHealthTrack{height:clamp(4px,1vh,9px);background:#3f252a;border:1px solid #7a4242;overflow:hidden;border-radius:2px}.bossHealthTrack i{display:block;height:100%;background:linear-gradient(90deg,#9d302f,#e65d50)}.bossHealthBars{display:flex;gap:3px}.bossHealthBars .bossHealthTrack{flex:1;min-width:0}
+#battle.bossActive #bulletNotice,#battle.bossActive #giantNotice{top:calc(8px + var(--boss-hud-height,0px))}
+@media(pointer:coarse),(max-width:800px){#bossHealthHud{width:82%;padding:3px 5px;gap:2px}.bossHealthTitle{font-size:10px}.bossHealthTrack{height:4px}}
+#actionRing{position:absolute;inset:0;pointer-events:none}#actionRing button{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap}
+#battle.bulletTime{outline:2px solid #a5e9ff;box-shadow:0 0 14px #70d8ff44}#bulletNotice{position:absolute;top:5px;right:5px;pointer-events:none;background:#102a39df;color:#b9efff;border:1px solid #78bdd8;padding:4px 7px;font-weight:bold;font-size:12px}
+#cards{grid-row:2;grid-column:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-width:0;min-height:0;overflow:hidden}
+#cards .unit{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;min-height:0;padding:0 5px 4px;text-align:left;border-top:3px solid var(--c);overflow:hidden;background:linear-gradient(145deg,#27394a,#17212e);touch-action:none;user-select:none;cursor:grab}
+#cards .unit .portrait{display:block;flex:1 1 0;min-height:0;height:0;width:100%;object-fit:contain;background:#182432;pointer-events:none}
+#cards .unit strong{flex:none;font-size:clamp(11px,1.7vh,15px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#cards .unit span{flex:none;font-size:11px;color:#aabed3}#cards .unit span:first-of-type,#cards .unit span:last-child{display:none}
+.cardHp{display:block;height:5px;background:#10151e;border:1px solid #40556a}.cardHp i{display:block;height:100%;background:#70e5a1}
+#cards .unit.selected,#cards .unit.active{outline:2px solid #83dfcc;outline-offset:-2px;background:#294754}
+aside{display:flex;flex-direction:column;min-height:0;min-width:0;gap:9px;overflow:hidden;background:#1b2533;border:1px solid #344155;padding:12px}
+aside .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}aside .controls button{min-width:0;min-height:36px;padding:6px;font-size:14px}
+#mode{color:#f6d78e;font-weight:bold;overflow-wrap:anywhere}#info{font-size:13px}
+#status{flex:0 0 2.8em;min-height:2.8em;margin:0;line-height:1.4;font-size:13px;color:#8de5da;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#desktopHelp{line-height:1.45;font-size:12px;overflow:hidden}#retreat{grid-column:1/-1}
+#touchMove,#touchActions,#touchHint,#mobileRetreat,#cancelPlacement{display:none}
+#touchMove,#touchActions{touch-action:none;user-select:none;-webkit-user-select:none}
+#joystick{width:100px;height:100px;border-radius:50%;border:2px solid #5e91a5;background:radial-gradient(circle,#223b4d,#132330);position:relative;touch-action:none;padding:0;display:grid;place-items:center}
+#joystick:before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px dashed #5e91a5}
+#stickKnob{width:36px;height:36px;background:#83dfcc;border:3px solid #d0fff5;border-radius:50%;pointer-events:none}
+.touchButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%;max-width:180px}.touchButtons button{min-height:42px;min-width:0;padding:5px;font-weight:bold;touch-action:none}.touchButtons button[data-active=true]{background:#83dfcc;color:#122330}
+#overlay{position:fixed;inset:0;background:#0b111acc;display:none;place-items:center;z-index:20}#overlay>div{background:#243448;padding:24px;text-align:center;border:1px solid #65809e;max-width:90%}#dragGhost{position:fixed;pointer-events:none;z-index:10;padding:3px;background:#203448e8;border:2px solid #70e5e1;display:none;border-radius:6px}#dragGhost img{width:62px;display:block}
+[hidden]{display:none!important}
+@media (max-height:650px) and (min-width:801px) and (pointer:fine){#gameApp{gap:4px}header h1{font-size:17px}header small{font-size:10px}header button{padding:5px 8px}.hud b{font-size:17px}aside{padding:8px;gap:6px}#desktopHelp{font-size:11px;line-height:1.25}}
+@media (max-height:480px) and (min-width:801px) and (pointer:fine){#desktopHelp{display:none}#cards .unit span:nth-of-type(2){display:none}aside .controls button{min-height:28px;padding:3px;font-size:12px}}
+@media (pointer:coarse),(max-width:800px){
+ #gameApp{gap:4px;padding:max(4px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
+ header h1{font-size:15px;letter-spacing:1px}header small{font-size:9px}header a,header button{font-size:11px}header button{padding:4px 6px}
+ main{gap:4px}.hud{gap:3px}.hud div{font-size:10px}.hud b{font-size:13px;display:block;margin:0}
+ .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px}
+ .layout>section{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto clamp(54px,12vh,86px);gap:4px}
+ #battleSlot{grid-column:1/-1;grid-row:1}#touchMove{grid-column:1;grid-row:2}#touchActions{grid-column:2;grid-row:2}#touchMove,#touchActions{display:flex;align-items:center;justify-content:center}#touchMove>small,#touchActions>small{display:none}
+ #joystick{width:clamp(70px,17vh,100px);height:clamp(70px,17vh,100px)}
+ #cards{grid-column:1/-1;grid-row:3;gap:3px}#cards .unit{padding:0 2px 3px;border-top-width:2px}#cards .unit strong{font-size:10px;line-height:1.1}#cards .unit span:nth-of-type(2){display:none}#cards .unit .cardHp{height:4px}
+ aside{padding:4px;gap:3px}aside>small,aside>#mode,aside>#info,aside>.controls:last-of-type{display:none}aside .controls{display:flex;gap:3px}aside .controls button{flex:1 1 0;min-height:32px;white-space:nowrap;font-size:11px;padding:4px 2px}#mobileRetreat,#cancelPlacement:not([hidden]){display:block}#status{font-size:10px;line-height:1.2;min-height:2.4em;flex-basis:2.4em}
+}
+@media (orientation:landscape) and (max-height:600px) and (pointer:coarse),(orientation:landscape) and (max-height:600px) and (max-width:800px){
+ .layout>section{grid-template-columns:clamp(70px,13vw,110px) minmax(0,1fr) clamp(90px,17vw,145px);grid-template-rows:minmax(0,1fr) 44px}
+ #battleSlot{grid-column:2;grid-row:1}#touchMove{grid-column:1;grid-row:1}#touchActions{grid-column:3;grid-row:1}#cards{grid-column:1/-1;grid-row:2}
+ #cards .unit{display:grid;grid-template-columns:clamp(22px,5vw,40px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 4px;align-items:center;gap:2px}#cards .unit .portrait{grid-row:1/3;height:100%;width:100%;min-height:0}#cards .unit .cardHp{grid-column:2}#joystick{width:clamp(64px,24vh,96px);height:clamp(64px,24vh,96px)}.touchButtons button{min-height:36px;font-size:11px}
+ aside{flex-direction:row;align-items:center}aside .controls{flex:0 0 auto}aside .controls button{min-height:30px;padding:4px 6px}#status{flex:1 1 0;min-width:0}
+}
+
+/* Mobile battle: preparation cards, combat icon bar, overlay controls.
+   No control takes space away from the battlefield while fighting. */
+@media (pointer:coarse),(max-width:800px){
+ #gameApp{gap:3px;padding:max(3px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+ header{padding-bottom:3px;gap:4px}header h1{font-size:14px}header small{font-size:9px}
+ header>div:nth-child(2){display:flex;align-items:center;gap:5px;white-space:nowrap}
+ .hud{gap:2px}.hud div{font-size:10px;white-space:nowrap}.hud b{font-size:13px}
+ .layout{position:relative;grid-template-rows:minmax(0,1fr) auto;gap:3px}
+ .layout>section{position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(55px,12dvh,88px);gap:3px;overflow:hidden}
+ #battleSlot{grid-column:1;grid-row:1}
+ #cards{grid-column:1;grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+ #cards .unit{display:flex;flex-direction:column;gap:2px}
+ #cards .unit .portrait{flex:1 1 0;width:100%;height:0;min-height:0;grid-row:auto}
+ #cards .unit strong{font-size:10px;line-height:1.1}
+ #cards .unit .cardHp{grid-column:auto}
+ #touchMove,#touchActions{display:none;position:absolute;z-index:5;pointer-events:none;bottom:8px}
+ #touchMove{left:8px}#touchActions{right:8px}
+ #gameApp.inCombat #touchMove,#gameApp.inCombat #touchActions{display:flex}
+ #gameApp.inCombat #joystick,#gameApp.inCombat .touchButtons button{pointer-events:auto}
+ #joystick{width:clamp(66px,24dvh,106px);height:clamp(66px,24dvh,106px);border-color:#b8f7ed88;background:#183b4a30;box-shadow:0 0 0 1px #09141e33}
+ #joystick:before{inset:10px;border-color:#b8f7ed55}
+ #stickKnob{width:35%;height:35%;background:#9be5db75;border:2px solid #d0fff58c;box-shadow:none}
+ .touchButtons{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:none;width:auto}
+ .touchButtons button{width:clamp(42px,15dvh,61px);height:clamp(42px,15dvh,61px);min-height:0;border-radius:50%;padding:2px;border:1px solid #b7e8df88;background:#1d3c4b50;color:#f1fffc;font-size:11px;text-shadow:0 1px 3px #07121c;font-weight:700}
+ .touchButtons button:disabled{opacity:.42}.touchButtons button[data-active=true],.touchButtons button:active{background:#83dfcc88;color:#fff}
+ #gameApp.inCombat .layout>section{grid-template-rows:clamp(34px,9dvh,48px) minmax(0,1fr)}
+ #gameApp.inCombat #battleSlot{grid-row:2}
+ #gameApp.inCombat #cards{grid-row:1;display:flex;justify-content:center;align-items:center;gap:5px;overflow:hidden}
+ #gameApp.inCombat #cards .unit{display:block;flex:0 0 auto;width:clamp(34px,9dvh,48px);height:100%;padding:0;border:1px solid var(--c);border-radius:4px;position:relative;background:#182432}
+ #gameApp.inCombat #cards .unit .portrait{display:block;width:100%;height:100%;object-fit:cover}
+ #gameApp.inCombat #cards .unit strong,#gameApp.inCombat #cards .unit span{display:none}
+ #gameApp.inCombat #cards .unit.active{opacity:1;outline:2px solid #83dfcc;outline-offset:-2px}
+ #gameApp.inCombat #cards .unit:disabled:not(.active){opacity:.32}
+ aside{padding:2px;gap:2px;min-width:0}
+ aside .controls button{min-height:30px;font-size:10px;padding:3px 4px}
+ #status{font-size:10px;min-height:1.3em;flex-basis:1.3em;-webkit-line-clamp:1}
+ #gameApp.inCombat #start,#gameApp.inCombat #mobileRetreat{display:none}
+ #gameApp.inCombat #status{display:none}
+ #gameApp.inCombat.placing #status{display:block}
+}
+@media (orientation:landscape) and (max-height:600px) and (pointer:coarse),(orientation:landscape) and (max-height:600px) and (max-width:800px){
+ #gameApp{grid-template-rows:auto minmax(0,1fr)}
+ header{justify-content:flex-start;min-height:25px;gap:6px;flex-wrap:nowrap}
+ header>div:first-child{flex:none}header>div:first-child h1{font-size:13px;letter-spacing:0}
+ header>div:first-child small{display:none}
+ header>div:nth-child(2){flex:none;margin-left:auto}
+ header>div:nth-child(2) a,header>div:nth-child(2) button{font-size:10px;padding:3px 4px}
+ #mobileTopControls{display:flex;align-items:center;gap:3px;min-width:0;flex:0 1 auto}
+ #mobileTopControls .controls{display:flex;gap:3px}
+ #mobileTopControls button{font-size:10px;white-space:nowrap;padding:3px 6px;min-height:25px;min-width:0}
+ #mobileTopControls #mobileRetreat{display:block}
+ #mobileTopControls #cancelPlacement:not([hidden]){display:block}
+ main{position:relative;grid-template-rows:auto minmax(0,1fr);gap:3px}
+ .hud{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .hud div{font-size:10px;line-height:1.15}.hud b{display:inline;margin-left:2px;font-size:12px}
+ .layout{grid-template-rows:minmax(0,1fr);gap:0}
+ .layout>section{grid-template-rows:minmax(0,1fr) clamp(38px,15dvh,62px);gap:3px}
+ #cards .unit{display:grid;grid-template-columns:minmax(20px,30%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) 3px;gap:2px}
+ #cards .unit .portrait{width:100%;height:100%;grid-row:1/3}
+ #cards .unit strong{font-size:9px;min-width:0}#cards .unit .cardHp{grid-column:2}
+ aside{position:absolute;z-index:4;bottom:calc(clamp(38px,15dvh,62px) + 5px);left:50%;transform:translateX(-50%);background:#10151e99;border:0;padding:2px 5px;max-width:65%;pointer-events:none}
+ aside #status{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #gameApp.inCombat aside{display:none}
+ #gameApp.inCombat.placing aside{display:flex;bottom:5px}
+ /* Combat combines HUD and character icons into one top strip. */
+ #gameApp.inCombat main{grid-template-rows:minmax(0,1fr)}
+ #gameApp.inCombat .hud{position:absolute;top:0;left:0;width:51%;height:clamp(30px,12dvh,42px);display:grid;align-items:center;z-index:3;pointer-events:none}
+ #gameApp.inCombat .hud div{font-size:9px;white-space:normal}
+ #gameApp.inCombat .hud b{display:block;font-size:11px;margin-left:0}
+ #gameApp.inCombat .layout>section{grid-template-rows:clamp(30px,12dvh,42px) minmax(0,1fr);gap:2px}
+ #gameApp.inCombat #cards{justify-self:end;width:49%;gap:3px;justify-content:flex-end}
+ #gameApp.inCombat #cards .unit{width:min(clamp(30px,12dvh,42px),calc((100% - 15px)/6));height:100%}
+ #touchMove,#touchActions{bottom:6px}
+ #joystick{width:clamp(65px,29dvh,96px);height:clamp(65px,29dvh,96px)}
+ .touchButtons{gap:4px}
+ .touchButtons button{width:clamp(38px,17dvh,55px);height:clamp(38px,17dvh,55px)}
+}
+#seaStaffButton{width:100%;margin:5px 0;padding:9px 8px;border-color:#c5a460;color:#ffe2a1;background:linear-gradient(120deg,#443b29,#222b33);text-align:left;font-size:13px}
+#seaStaffButton:disabled{opacity:.55}#seaStaffButton[hidden]{display:none}
+#seaArtPanel{font-size:11px;color:#a9bdca;margin:4px 0;padding:6px;border:1px solid #405769}#seaArtPanel[hidden]{display:none}#seaArtPanel label{display:block;margin-top:5px}#seaArtPanel input{width:100%;min-width:0;font-size:10px}#seaArtPanel summary{cursor:pointer;color:#e9c578}
+
+#touchSeaStaff{border-color:#e9bd57aa;color:#ffe2a1;background:#624b2580;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:10px;gap:3px}
+#touchSeaStaff small{font-size:10px;color:#fff1bc;line-height:1}
+#touchSeaStaff:disabled{opacity:.55}
+#mobileSeaArt{display:none}
+#mobileSeaArtDialog{width:min(420px,90vw);max-height:90dvh;overflow:auto;background:#1b2936;color:#e5edf8;border:1px solid #65809e;padding:12px;border-radius:8px}
+#mobileSeaArtDialog::backdrop{background:#08111bcc}
+.seaArtDialogHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#mobileSeaArtDialog #seaArtPanel{margin-top:10px;font-size:13px}#mobileSeaArtDialog #seaArtPanel input{font-size:13px;margin:6px 0}
+@media (pointer:coarse),(max-width:800px){
+ #mobileSeaArt:not([hidden]){display:inline-block}
+ #touchActions.hasSeaStaff .touchButtons{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #touchActions.hasSeaStaff #touchAttack{grid-column:3;grid-row:2}
+ #touchActions.hasSeaStaff #touchDodge{grid-column:2;grid-row:2}
+ #touchActions.hasSeaStaff #touchSkill{grid-column:2;grid-row:1}
+ #touchActions.hasSeaStaff #touchUltimate{grid-column:1;grid-row:2}
+ #touchActions.hasSeaStaff #touchSeaStaff{grid-column:3;grid-row:1}
+}
+#bindButton{width:100%;padding:8px;border-color:#c5a460;color:#ffe2a1;background:#40372a;text-align:left;font-size:13px}
+#touchBind{border-color:#e9bd57aa;color:#ffe2a1;background:#624b2580;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:11px;gap:3px}
+#touchBind small{font-size:10px;color:#fff1bc;line-height:1}
+#bindButton:disabled,#touchBind:disabled{opacity:.55}
+@media (pointer:coarse),(max-width:800px){#touchActions.hasSeaStaff #touchBind{grid-column:1;grid-row:1}}
+#cloneButton{width:100%;padding:8px;border-color:#c5a460;color:#ffe2a1;background:#40372a;text-align:left;font-size:13px}
+#touchClone{border-color:#e9bd57aa;color:#ffe2a1;background:#624b2580;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:10px;gap:3px}
+#touchClone small{font-size:10px;color:#fff1bc;line-height:1}#cloneButton:disabled,#touchClone:disabled{opacity:.55}
+@media (pointer:coarse),(max-width:800px){
+ #touchActions.hasSeaStaff .touchButtons{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #touchActions.hasSeaStaff #touchClone{grid-column:1;grid-row:1}
+ #touchActions.hasSeaStaff #touchBind{grid-column:2;grid-row:1}
+ #touchActions.hasSeaStaff #touchSkill{grid-column:3;grid-row:1}
+ #touchActions.hasSeaStaff #touchSeaStaff{grid-column:4;grid-row:1}
+ #touchActions.hasSeaStaff #touchUltimate{grid-column:2;grid-row:2}
+ #touchActions.hasSeaStaff #touchDodge{grid-column:3;grid-row:2}
+ #touchActions.hasSeaStaff #touchAttack{grid-column:4;grid-row:2}
+}
+@media (orientation:portrait) and (max-width:520px){#touchActions.hasSeaStaff .touchButtons{gap:4px}#touchActions.hasSeaStaff .touchButtons button{width:clamp(36px,11vw,55px);height:clamp(36px,11vw,55px);font-size:10px}}
+#giantButton{width:100%;padding:8px;border-color:#d5aff4;color:#f3d6ff;background:#3c2d49;text-align:left;font-size:13px}
+#giantNotice{position:absolute;z-index:3;left:8px;top:8px;min-width:140px;padding:6px 10px;pointer-events:none;border:1px solid #e9bd57;background:#201a10e6;color:#ffe2a1;font-size:12px;box-shadow:0 0 12px #e9bd5733}
+#giantNotice strong{margin-right:8px}#giantTimer{font-variant-numeric:tabular-nums}.giantBar{height:4px;margin-top:5px;background:#534327}.giantBar i{height:100%;display:block;background:#ffd67a}
+#touchUltimate.giantKey{border-color:#d5aff4;color:#f3d6ff;background:#55376999;line-height:1.1}
+#touchUltimate.giantKey:disabled{opacity:.65}
+#cards .unit.retired{filter:grayscale(1);opacity:.42}#cards .unit.retired:after{content:'已退場';position:absolute;left:0;right:0;bottom:5px;text-align:center;background:#10151ed9;color:#f1d0d0;font-size:11px;padding:2px}
+@media(pointer:coarse),(max-width:800px){#giantNotice{left:3px;top:3px;padding:4px 6px;min-width:108px;font-size:10px}#giantButton{display:none}}
+#diamondHud{display:block;color:#8be4f5;font-size:11px;font-weight:bold;line-height:1.2}#diamondHud[hidden]{display:none}
+#moreStatus{color:#50c5dc;font-size:12px;line-height:1.4}#moreStatus[hidden]{display:none}
+
+/* V7.71：準備部署、戰鬥、Tab 戰術抽屜共用固定視窗。 */
+#gameApp{--dock-height:clamp(88px,18dvh,150px);--rail-width:132px}
+#gameApp .layout{display:block;position:relative;min-height:0;height:100%;overflow:hidden}
+#gameApp .layout>section{display:block;position:relative;height:100%;width:100%;overflow:hidden}
+#gameApp #battleAside,#gameApp #mobileTopControls,#gameApp #touchHint,#gameApp #mobileSeaArt{display:none!important}
+#gameApp #battleSlot{position:absolute;inset:0 0 calc(var(--dock-height) + 6px) 0;transition:bottom .32s ease,right .32s ease;display:grid;place-items:center}
+#gameApp.inCombat #battleSlot{inset:0 var(--rail-width) 0 0}
+#gameApp.inCombat main{grid-template-rows:auto minmax(0,1fr)}
+#gameApp.inCombat .hud{position:static;width:auto;height:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));pointer-events:none}
+#gameApp #battleDock{position:absolute;z-index:7;bottom:0;left:0;right:0;height:var(--dock-height);display:grid;grid-template-columns:minmax(0,1fr) clamp(88px,14vw,170px);gap:8px;align-items:stretch;padding:4px;background:#111b27e8;border-top:1px solid #4d6375;transform:translateY(0);opacity:1;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s;will-change:transform}
+#gameApp.inCombat:not(.tacticalOpen) #battleDock{transform:translateY(calc(100% + 8px));opacity:0;pointer-events:none}
+#gameApp #cards,#gameApp.inCombat #cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;justify-content:stretch;justify-self:stretch;width:100%;height:100%;gap:5px;overflow:hidden}
+#gameApp #cards .unit,#gameApp.inCombat #cards .unit{display:flex;flex-direction:column;gap:2px;position:relative;width:100%;height:100%;min-width:0;min-height:0;padding:0 4px 3px;border:1px solid #51647b;border-top:3px solid var(--c);border-radius:5px;background:linear-gradient(145deg,#27394a,#17212e)}
+#gameApp #cards .unit .portrait,#gameApp.inCombat #cards .unit .portrait{display:block;flex:1 1 0;height:0;min-height:0;width:100%;object-fit:contain}
+#gameApp #cards .unit strong,#gameApp.inCombat #cards .unit strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:clamp(9px,1.7dvh,14px);line-height:1.1}
+#gameApp #cards .unit span:nth-of-type(2),#gameApp #cards .unit .cardHp{display:block}
+#gameApp #dockControls{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}
+#gameApp #dockControls button{width:100%;min-height:38px;padding:5px;font-weight:700;font-size:clamp(11px,1.6vw,16px)}
+#gameApp #start{display:block;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(120deg,#385a64,#24414f);border-color:#8fc8c5;color:#e3fffc;transition:transform .28s,opacity .24s}
+#gameApp.inCombat #start{display:block;transform:translateY(120%);opacity:0;pointer-events:none}
+#gameApp #pause,#gameApp #exitBattle{display:none}
+#gameApp.inCombat #pause,#gameApp.inCombat #exitBattle{display:block}
+#exitBattle{background:#51333c;border-color:#92575d}
+#gameApp #tacticalToggle{display:none;white-space:nowrap}
+#gameApp.inCombat #tacticalToggle{display:inline-block}
+#gameApp.inCombat #returnLobby{display:none}
+#gameApp #touchActions{position:absolute;z-index:5;right:4px;top:50%;bottom:auto;transform:translateY(-50%) translateX(110%);opacity:0;display:flex;pointer-events:none;transition:transform .3s,opacity .3s}
+#gameApp.inCombat #touchActions{transform:translateY(-50%);opacity:1}
+#gameApp.inCombat.tacticalOpen #touchActions{opacity:0;pointer-events:none;transform:translateY(-50%) translateX(110%)}
+#gameApp #touchActions>small{display:none}
+#gameApp #touchActions .touchButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:auto;max-width:none}
+#gameApp #touchActions .touchButtons button{position:relative;grid-column:auto;grid-row:auto;display:block;width:56px;height:60px;min-height:0;overflow:hidden;border-radius:7px;padding:0;border:1px solid #66858d;background:linear-gradient(to top,#356c73 0%,#356c73 var(--ready,100%),#31373d var(--ready,100%),#31373d 100%);box-shadow:0 2px 5px #050b12aa;font-size:0;color:transparent;text-shadow:none;opacity:1;pointer-events:none;transition:background .08s,border-color .15s}
+#gameApp.inCombat:not(.tacticalOpen) #touchActions .touchButtons button{pointer-events:auto}
+#gameApp #touchActions .touchButtons button:disabled{opacity:1;cursor:default;border-color:#59616b}
+#gameApp #touchActions .touchButtons button[data-locked=true]{background:#34383f;border-color:#4d535c}
+#gameApp #touchActions .touchButtons button[data-active=true]{border-color:#d0fff5}
+#gameApp #touchActions .touchButtons button>span,#gameApp #touchActions .touchButtons button>small{display:none}
+#gameApp #touchActions .touchButtons button::before{content:attr(data-icon);position:absolute;inset:4px 0 auto;text-align:center;font-size:23px;line-height:28px;font-weight:700;color:#e2f5e9;text-shadow:0 1px 2px #0d2228;filter:grayscale(var(--gray,0));opacity:var(--icon-opacity,1)}
+#gameApp #touchActions .touchButtons button::after{content:attr(data-key) " · " attr(data-state);position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:10px;line-height:1.1;color:#fff;font-weight:700;white-space:nowrap}
+#gameApp #touchMove{display:none}
+#gameApp #battleDock[inert]{pointer-events:none}
+@media(pointer:coarse),(max-width:800px){
+ #gameApp{--dock-height:clamp(64px,15dvh,110px);--rail-width:100px}
+ #gameApp #battleDock{grid-template-columns:minmax(0,1fr) 78px;gap:3px;padding:3px}
+ #gameApp #cards,#gameApp.inCombat #cards{gap:2px}
+ #gameApp #cards .unit,#gameApp.inCombat #cards .unit{padding:0 1px 2px;border-top-width:2px}
+ #gameApp #cards .unit span:nth-of-type(2){display:none}
+ #gameApp #dockControls button{min-height:27px;font-size:10px}
+ #gameApp #touchActions .touchButtons{gap:3px}
+ #gameApp #touchActions .touchButtons button{width:44px;height:47px}
+ #gameApp #touchActions .touchButtons button::before{font-size:18px;line-height:23px;top:2px}
+ #gameApp #touchActions .touchButtons button::after{font-size:8px;bottom:4px}
+ #gameApp.inCombat:not(.tacticalOpen) #touchMove{display:flex;position:absolute;bottom:7px;left:7px;z-index:5}
+}
+@media(orientation:landscape) and (max-height:420px){
+ #gameApp{--dock-height:clamp(49px,20dvh,75px);--rail-width:96px}
+ #gameApp #cards .unit,#gameApp.inCombat #cards .unit{display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:minmax(0,1fr) 4px;gap:2px}
+ #gameApp #cards .unit .portrait,#gameApp.inCombat #cards .unit .portrait{height:100%;grid-row:1/3}
+ #gameApp #cards .unit .cardHp{grid-column:2}
+ #gameApp #cards .unit span:nth-of-type(2){display:none}
+ #gameApp #touchActions .touchButtons button{width:42px;height:43px}
+}
+@media(prefers-reduced-motion:reduce){#gameApp #battleDock,#gameApp #battleSlot,#gameApp #start,#gameApp #touchActions{transition:none}}
+
+
+/* V7.71：明確指定同一列，避免舊卡片 grid-row:2 把控制按鈕擠到上方。 */
+#gameApp #battleDock{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(96px,14vw,170px);gap:8px;align-items:stretch}
+#gameApp #battleDock #cards,#gameApp.inCombat #battleDock #cards{grid-row:1;grid-column:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr);justify-items:center;align-items:stretch;gap:5px;height:100%;min-height:0}
+#gameApp #battleDock #dockControls{grid-row:1;grid-column:2;align-self:end;justify-self:end;width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:0}
+#gameApp #battleDock #dockControls button{flex:0 0 auto;width:100%;min-height:38px;max-width:100%}
+#gameApp #battleDock #start{position:absolute;inset:auto 0 0 0}
+#gameApp.inCombat #battleDock #start{visibility:hidden;transition:transform .28s,opacity .24s,visibility 0s .28s}
+#gameApp #battleDock #cards .unit,#gameApp.inCombat #battleDock #cards .unit{display:block;position:relative;height:100%;width:100%;max-width:calc(var(--dock-height)*.88);min-height:0;padding:2px;overflow:hidden}
+#gameApp #battleDock #cards .unit .portrait,#gameApp.inCombat #battleDock #cards .unit .portrait{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+#gameApp #battleDock #cards .unit:disabled{filter:grayscale(1);opacity:.38}
+#gameApp #battleDock #cards .unit.retired:after{content:none}
+@media(pointer:coarse),(max-width:800px){
+ #gameApp #battleDock{grid-template-columns:minmax(0,1fr) 78px;gap:3px}
+ #gameApp #battleDock #cards,#gameApp.inCombat #battleDock #cards{gap:2px}
+ #gameApp #battleDock #cards .unit,#gameApp.inCombat #battleDock #cards .unit{padding:0}
+ #gameApp #battleDock #dockControls{gap:3px}
+ #gameApp #battleDock #dockControls button{min-height:26px;padding:3px;font-size:10px}
+}
+@media(orientation:landscape) and (max-height:420px){
+ #gameApp{--dock-height:clamp(56px,20dvh,75px)}
+ #gameApp #battleDock #dockControls button{min-height:22px;padding:2px}
+}
+
+
+/* V7.71：沿用培養頁原始稀有度框及裁切輪廓，不再加矩形框。 */
+#gameApp #battleDock #cards .unit,#gameApp.inCombat #battleDock #cards .unit{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;max-width:calc(var(--dock-height)*.703125);overflow:visible;outline:none}
+#gameApp #battleDock #cards .unit .battleCardArt{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
+#gameApp #battleDock #cards .unit.selected,#gameApp #battleDock #cards .unit:focus-visible{filter:drop-shadow(0 0 5px #83dfcc);outline:none}
+#gameApp #battleDock #cards .unit:disabled{filter:grayscale(1);opacity:.38}
+#dragGhost.framedGhost{padding:0;background:transparent;border:0;border-radius:0}
+#dragGhost.framedGhost .battleCardArt{display:block;width:76px;height:108px;pointer-events:none}
+
+
+/* V7.71：獨立護盾欄、右側三欄兩排部署卡、固定地圖區。 */
+#gameApp{--deployment-width:clamp(270px,34vw,480px)}
+#gameApp .hud,#gameApp.inCombat .hud{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1.55fr)) repeat(3,minmax(0,1fr));align-items:center;min-height:28px;height:28px;width:100%;gap:6px}
+#gameApp .hud>div,#gameApp.inCombat .hud>div{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,1vw,14px);line-height:1.2}
+#gameApp .hud b,#gameApp.inCombat .hud b{display:inline;font-size:clamp(12px,1.35vw,20px);margin-left:3px;font-variant-numeric:tabular-nums}
+#gameApp #diamondHud{display:inline;color:#8be4f5}
+#gameApp #battleSlot,#gameApp.inCombat.tacticalOpen #battleSlot{inset:0 calc(var(--deployment-width) + 8px) 0 0;transition:right .32s ease}
+#gameApp.inCombat:not(.tacticalOpen) #battleSlot{inset:0 var(--rail-width) 0 0}
+#gameApp #battleDock,#gameApp.inCombat.tacticalOpen #battleDock{inset:0 0 0 auto;width:var(--deployment-width);height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px;background:#111b27ee;border-top:0;border-left:1px solid #4d6375;transform:translateX(0);opacity:1;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s;overflow:hidden}
+#gameApp.inCombat:not(.tacticalOpen) #battleDock{transform:translateX(calc(100% + 8px));opacity:0;pointer-events:none}
+#gameApp #battleDock #cards,#gameApp.inCombat #battleDock #cards{grid-row:1;grid-column:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;justify-items:center;align-items:center;min-height:0;width:100%;height:100%}
+#gameApp #battleDock #cards .unit,#gameApp.inCombat #battleDock #cards .unit{display:block;width:100%;height:100%;max-width:none;min-width:0;min-height:0;padding:0;overflow:visible}
+#gameApp #battleDock #cards .unit .battleCardArt{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+#gameApp #battleDock #dockControls{grid-row:2;grid-column:1;position:relative;display:flex;flex-direction:row;justify-content:flex-end;align-items:end;gap:6px;height:auto;width:100%;min-height:42px}
+#gameApp #battleDock #dockControls button{width:auto;min-width:92px;max-width:100%;min-height:38px}
+#gameApp #battleDock #start{position:relative;inset:auto;margin-left:auto;width:100%;max-width:180px}
+#gameApp.inCombat #battleDock #start{display:none}
+#gameApp.inCombat.tacticalOpen #battleDock #pause,#gameApp.inCombat.tacticalOpen #battleDock #exitBattle{display:block;flex:0 1 46%}
+@media(pointer:coarse),(max-width:800px){
+ #gameApp{--deployment-width:clamp(140px,40vw,280px)}
+ #gameApp .hud,#gameApp.inCombat .hud{gap:3px;min-height:30px;height:30px}
+ #gameApp .hud>div,#gameApp.inCombat .hud>div{font-size:9px;white-space:normal;line-height:1.1}
+ #gameApp .hud b,#gameApp.inCombat .hud b{display:block;font-size:12px;margin-left:0}
+ #gameApp #battleDock,#gameApp.inCombat.tacticalOpen #battleDock{padding:3px;gap:3px}
+ #gameApp #battleDock #cards,#gameApp.inCombat #battleDock #cards{gap:2px}
+ #gameApp #battleDock #dockControls{min-height:28px;gap:3px}
+ #gameApp #battleDock #dockControls button{min-width:0;min-height:26px;padding:3px;font-size:10px}
+}
+@media(orientation:landscape) and (max-height:420px){
+ #gameApp{--deployment-width:clamp(180px,34vw,300px)}
+ #gameApp #battleDock #dockControls{min-height:23px}
+ #gameApp #battleDock #dockControls button{min-height:22px}
+}
+
+
+/* V7.71：全隊共用換角冷卻。覆蓋卡片中央，不改姓名牌。 */
+#gameApp #battleDock #cards .unit .switchCountdown{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#fff;font-size:clamp(15px,2.2vw,30px);font-weight:800;text-shadow:0 2px 4px #000,0 0 8px #000;background:#10151e55}
+#gameApp #battleDock #cards .unit.switchCooling:disabled{opacity:.72;filter:grayscale(1)}
+
+/* V7.71: 桌機與觸控裝置保持相同戰鬥結構，僅縮放尺寸。 */
+#gameApp{--deployment-width:clamp(138px,34vw,480px);--skill-w:clamp(32px,min(4.3vw,10vh),56px);--skill-h:clamp(35px,min(5vw,11vh),60px);--skill-gap:clamp(3px,.45vw,6px);--rail-width:calc(2 * var(--skill-w) + var(--skill-gap) + 12px)}
+#gameApp #touchActions .touchButtons,#gameApp #touchActions.hasSeaStaff .touchButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--skill-h);gap:var(--skill-gap);width:auto;max-width:none}
+#gameApp #touchActions .touchButtons button,#gameApp #touchActions.hasSeaStaff .touchButtons button{grid-row:auto;grid-column:auto;width:var(--skill-w);height:var(--skill-h);min-width:0;min-height:0}
+#gameApp #battleDock #cards .unit .switchCountdown{display:grid}
+#gameApp #battleDock #cards .unit .battleCardArt{min-width:0;min-height:0}
+#gameApp #battleSlot,#gameApp.inCombat.tacticalOpen #battleSlot{inset:0 calc(var(--deployment-width) + 8px) 0 0}
+#gameApp.inCombat:not(.tacticalOpen) #battleSlot{inset:0 var(--rail-width) 0 0}
+@media(any-hover:hover){
+ #gameApp{--deployment-width:clamp(138px,34vw,480px);padding:clamp(4px,1vh,8px) clamp(5px,1vw,10px);gap:clamp(3px,.75vh,6px)}
+ #gameApp header{min-width:0;gap:4px;flex-wrap:nowrap;justify-content:space-between}
+ #gameApp header h1{font-size:clamp(14px,2.5vh,20px)}
+ #gameApp header small{font-size:clamp(9px,1.4vh,11px)}
+ #gameApp header button,#gameApp header a{font-size:clamp(11px,1.8vh,15px);padding:4px 8px}
+ #gameApp .hud,#gameApp.inCombat .hud{height:clamp(28px,5vh,36px);min-height:28px;grid-template-columns:repeat(2,minmax(0,1.55fr)) repeat(3,minmax(0,1fr));align-items:center}
+ #gameApp .hud>div,#gameApp.inCombat .hud>div{white-space:nowrap;font-size:clamp(10px,1vw,14px)}
+ #gameApp .hud b,#gameApp.inCombat .hud b{display:inline;font-size:clamp(12px,1.35vw,20px);margin-left:3px}
+ #gameApp.inCombat:not(.tacticalOpen) #touchMove{display:none}
+ #gameApp #battleDock,#gameApp.inCombat.tacticalOpen #battleDock{width:var(--deployment-width);padding:clamp(3px,.8vh,8px);gap:clamp(3px,.8vh,8px)}
+ #gameApp #battleDock #dockControls button{min-width:0;min-height:clamp(24px,5vh,38px);font-size:clamp(11px,1.8vh,16px)}
+ #gameApp #battleDock #dockControls{min-height:0}
+}
+@media(max-height:420px){#gameApp header small{display:none}#gameApp .hud,#gameApp.inCombat .hud{height:26px;min-height:26px}}
+
+/* 凱爾試玩 HUD：與養成共用線條造型，保留既有冷卻覆蓋及按鍵文字。 */
+#gameApp #touchActions .touchButtons button[data-kyle-icon="J"]::before{content:"";background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2021l6-6%20M5%2012l7%207%20M8%2015l-1-4L18%202l4%200-1%205-10%2010-3-2Z%20M12%2011l7-7%22%2F%3E%3C%2Fsvg%3E");background-size:contain;background-repeat:no-repeat;background-position:center;width:28px;height:28px;left:50%;right:auto;transform:translateX(-50%)}
+#gameApp #touchActions .touchButtons button[data-kyle-icon="K"]::before{content:"";background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2021l5-5%20M3%2013l6%206%20M6%2016l-1-4L12%205l3-1-1%204-6%208%20M16%203c7%204%208%2012-5%2018%20M19%206c2%204%201%208-4%2011%22%2F%3E%3C%2Fsvg%3E");background-size:contain;background-repeat:no-repeat;background-position:center;width:28px;height:28px;left:50%;right:auto;transform:translateX(-50%)}
+#gameApp #touchActions .touchButtons button[data-kyle-icon="L"]::before{content:"";background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2021l4-4%20M3%2014l5%205%20M6%2016L13%209%20M8%202c8%203%208%209-1%2014%20M14%202c8%205%207%2012-3%2017%20M20%204c5%207%201%2014-6%2018%22%2F%3E%3C%2Fsvg%3E");background-size:contain;background-repeat:no-repeat;background-position:center;width:28px;height:28px;left:50%;right:auto;transform:translateX(-50%)}
+#gameApp #touchActions .touchButtons button[data-kyle-icon="L6"]::before{content:"";background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2021l4-4%20M3%2014l5%205%20M6%2016L13%209%20M6%202q9%204%200%2013%20M10%202q9%204%200%2014%20M14%202q9%204%200%2015%20M18%203q7%204%200%2015%20M5%205q4%202-1%207%20M21%207q4%205-2%2012%22%2F%3E%3C%2Fsvg%3E");background-size:contain;background-repeat:no-repeat;background-position:center;width:28px;height:28px;left:50%;right:auto;transform:translateX(-50%)}
+#gameApp #touchActions .touchButtons button[data-kyle-icon="Shift"]::before{content:"";background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h8%20M2%2011h5%20M4%2016h5%20M13%203l8%209-8%209%20M9%205l6%207-6%207%22%2F%3E%3C%2Fsvg%3E");background-size:contain;background-repeat:no-repeat;background-position:center;width:28px;height:28px;left:50%;right:auto;transform:translateX(-50%)}
+/* 大聖 HUD：同凱爾線條規格，角色切換時清除專屬圖示。 */
+#gameApp #touchActions .touchButtons button[data-wukong-icon]::before{content:"";background-size:contain;background-repeat:no-repeat;background-position:center;width:28px;height:28px;left:50%;right:auto;transform:translateX(-50%)}
+#gameApp #touchActions .touchButtons button[data-wukong-icon="J"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020%2020%204%20M3%2017l4%204%20M17%203l4%204%20M3%2012a9%209%200%200%201%209-9%20M12%2021a9%209%200%200%200%209-9%22%2F%3E%3C%2Fsvg%3E")}
+#gameApp #touchActions .touchButtons button[data-wukong-icon="K"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%209h13v4H7Z%20M10%209v4%20M17%209v4%20M2%208h3%20M1%2011h3%20M3%2015h8%20M19%205l4%206-4%206%22%2F%3E%3C%2Fsvg%3E")}
+#gameApp #touchActions .touchButtons button[data-wukong-icon="U"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%202h4v14h-4Z%20M10%205h4%20M10%2013h4%20M12%2016v4%20M3%203v9l-2-2%20M21%203v9l2-2%20M2%2021l6-3%204%203%204-3%206%203%22%2F%3E%3C%2Fsvg%3E")}
+#gameApp #touchActions .touchButtons button[data-wukong-icon="I"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202a10%2010%200%201%200%200%2020%2010%2010%200%200%200%200-20Z%20M9%208v8%20M15%208v8%20M12%202v2%20M2%2012h2%20M20%2012h2%20M12%2020v2%22%2F%3E%3C%2Fsvg%3E")}
+#gameApp #touchActions .touchButtons button[data-wukong-icon="O"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a3%203%200%201%200%200%206%203%203%200%200%200%200-6Z%20M6%2021v-3a6%206%200%200%201%2012%200v3%20M4%208a2%202%200%201%200%200%204%202%202%200%200%200%200-4Z%20M1%2019v-2a4%204%200%200%201%204-4%20M20%208a2%202%200%201%200%200%204%202%202%200%200%200%200-4Z%20M23%2019v-2a4%204%200%200%200-4-4%22%2F%3E%3C%2Fsvg%3E")}
+#gameApp #touchActions .touchButtons button[data-wukong-icon="L"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a3%203%200%201%200%200%206%203%203%200%200%200%200-6Z%20M9%2022v-7l-4%203-2-3%206-4h6l6%204-2%203-4-3v7%20M12%2018v4%20M3%209V2%20M1%204l2-2%202%202%20M21%209V2%20M19%204l2-2%202%202%22%2F%3E%3C%2Fsvg%3E")}
+#gameApp #touchActions .touchButtons button[data-wukong-icon="Shift"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e2f5e9%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2017h13a3%203%200%200%200%200-6h-1a5%205%200%200%200-9-3%204%204%200%200%200-5%204%203%203%200%200%200%202%205Z%20M2%2020h12%20M2%207h4%22%2F%3E%3C%2Fsvg%3E")}
+@media(pointer:coarse),(max-width:800px){#gameApp #touchActions .touchButtons button[data-kyle-icon]::before,#gameApp #touchActions .touchButtons button[data-wukong-icon]::before{width:23px;height:23px}}
+#overlay>div{max-height:90dvh;overflow:auto;min-width:0}.rewardSettlementNote{color:#f0cb78;font-size:14px;margin:10px 0 6px}.rewardSettlementGrid{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}.rewardSettlementGrid>div{border:1px solid #88764e;color:#f3d897;background:#302d25;padding:7px 10px;border-radius:4px;font-size:13px;overflow-wrap:anywhere}.rewardSettlementError{color:#ffb5ae;font-size:13px;overflow-wrap:anywhere}
